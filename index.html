@@ -256,13 +256,36 @@ nav{width:100%;order:3;height:43px;gap:0;justify-content:space-between;margin-to
 @container(max-width:580px){#dragmode button{padding:5px 7px;font-size:.75rem}#dragmode{right:7px;top:5px}#dragmode svg{display:none}}
 
 
+
+/* Trainer mode, callouts and the 12-week plan */
+.trainer{border:1px solid #ffd0be;background:#fff8f4;border-radius:14px;padding:14px 16px;margin:0 0 18px}
+.runrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.runrow>div{flex:1;min-width:104px}.runrow small{display:block;color:var(--muted);font-size:.84rem;font-weight:400}
+.runrow strong{font-size:1.45rem;letter-spacing:-.6px;line-height:1.2;font-variant-numeric:tabular-nums}.runrow .btn{min-height:50px;min-width:112px;font-size:1rem;gap:6px}
+.runrow label{display:flex;align-items:center;gap:5px}.runrow input{width:66px;height:50px;border:1px solid #d6d8dc;border-radius:10px;background:#fff;text-align:center;font-weight:700;font-size:1.1rem}
+.dots{display:flex;gap:5px}.dots i{width:10px;height:10px;border-radius:50%;border:2px solid #d3d5d9}.dots .now{border-color:var(--fire)}.dots .full{background:var(--fire);border-color:var(--fire)}
+.trainer p{font-size:.92rem;margin-top:9px;color:#474c54}.runfoot{display:flex;align-items:center;gap:14px;margin-top:11px}.runfoot .bar{flex:1;height:4px;border-radius:4px;background:#f1ddd4;overflow:hidden}.runfoot .bar i{display:block;height:100%;background:var(--fire)}.runfoot .link{min-height:32px}
+.zones{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.zones span{display:flex;align-items:center;gap:6px;font-size:.89rem;font-weight:700;border:1px solid var(--fine);border-radius:20px;padding:5px 12px}.zones i{width:10px;height:10px;border-radius:50%}
+.help{margin-top:14px;border-top:1px solid var(--fine)}.help summary{cursor:pointer;font-weight:700;padding:15px 0;color:var(--hot)}
+.rightwrong{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.rightwrong figure{margin:0;border-radius:12px;overflow:hidden;background:#2c343e}.rightwrong img{display:block;width:100%}.rightwrong figcaption{padding:9px 11px;font-size:.88rem;font-weight:700;color:#fff}.rightwrong .good{background:#17695f}.rightwrong .bad{background:#a33131}
+.weeks{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:14px 0 18px}.weeks .chip{padding:10px 0;text-align:center}
+.dayline{display:flex;width:100%;align-items:center;gap:12px;padding:13px 2px;border-top:1px solid var(--fine);text-align:left;font-size:.95rem}.dayline small{width:32px;color:var(--muted);font-weight:400}.dayline b{width:102px}.dayline span{flex:1;font-weight:400;color:var(--muted)}h3+p+.dayline{margin-top:14px}.dayline.rest b{color:var(--muted)}
+.logline{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 0;border-top:1px solid var(--fine)}.logline small{color:var(--muted)}.logline span{font-size:.94rem}#modal .logline:first-of-type{margin-top:14px}
+.weekbtn{border-color:#ffd0be;background:#fff8f4}.railitem .tick{color:#1b8a5a}.railitem.finished{opacity:.62}
+.overlaybtn{min-width:0}.overlaybtn[aria-pressed=true]{border-color:#ffb38f;color:#ffd9c7;background:#51321f}
+#anglebar{flex-wrap:wrap}
+@media(max-width:700px){.trainer{padding:12px}.runrow{gap:10px}.runrow .btn{min-width:98px;padding:0 12px}.runrow input{width:56px;height:46px}.dots i{width:8px;height:8px}.runrow>div{min-width:84px}.chooser .openAll,.chooser .weekbtn,.chooser .coachPick{font-size:.84rem;padding:0 8px;height:42px}}
+@container(max-width:580px){.magnify{display:none}.stage .workstage .stagebox{min-height:clamp(290px,80cqw,400px)}.zoomcards button,.focus .zoomcards button{min-height:52px}.zoomcards img{max-height:54px}}
+.overlaybtn{display:flex;align-items:center;gap:6px;white-space:nowrap}.overlaybtn svg{width:16px;height:16px}
+@media(max-width:700px){.chooser .coachPick{display:flex}.chooser .weekbtn,.chooser .coachPick{width:100%}#anglebar{justify-content:center}.miniActions .prep{background:var(--fire);color:#fff;border-color:var(--fire)}}
+#anglebar .overlaybtn{flex:0 0 auto;overflow:visible}
+@container(max-width:580px){#anglebar{flex-wrap:wrap}#anglebar .ac{padding:5px 11px;flex:0 0 auto;min-width:0}#anglebar .pathbtn{margin-left:0}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <button class="brand" onclick="page('work')" aria-label="Form home"><svg viewBox="0 0 43 32" fill="#f45021"><path d="M13 1H43L39 9H9Z M8 12H33L29 20H4Z M3 23H15L11 31H0Z"/></svg>FORM</button>
 <nav id="nav" aria-label="Main"></nav>
-<div class="tools"><button class="timer" id="timerBtn" onclick="showTimer()"></button><button class="avatar" aria-label="Personal setup" title="Equipment setup" onclick="personal()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h5m4 0h7M4 12h10m4 0h2M4 18h3m4 0h9M9 4v4m9 2v4M7 16v4"/></svg></button></div>
+<div class="tools"><button class="timer" id="timerBtn" onclick="showTimer()"></button><button class="avatar" aria-label="Progress" title="Your progress" onclick="progress()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h5m4 0h7M4 12h10m4 0h2M4 18h3m4 0h9M9 4v4m9 2v4M7 16v4"/></svg></button></div>
 </div></header>
 <main class="wrap"><div id="interval"></div><div id="weekbar"></div>
 <div id="body"></div></main>
@@ -650,7 +673,7 @@ ex.lowfly.target='Lower pec fibres · Front delts'
 
 
 // Labels are mechanical emphasis, never computed EMG.
-const namesOf={upper:'Upper chest',sternal:'Sternal pecs',lowpec:'Lower pec fibres',chest:'Chest',ant:'Front delts',latd:'Side delts',rear:'Rear delts',back:'Mid-back',traps:'Upper traps',lats:'Lats',bi:'Biceps',brach:'Elbow flexors',fore:'Forearms',tri:'Triceps',longtri:'Triceps · long head',quad:'Quads',ham:'Hamstrings',calf:'Upper calves',soleus:'Soleus',glute:'Glutes',outer:'Outer hips',abs:'Abdominals',oblique:'Obliques',flexor:'Hip flexors',shin:'Shins'};
+const namesOf={upper:'Upper chest',sternal:'Mid chest',lowpec:'Lower chest',chest:'Chest',ant:'Front delt',latd:'Side delt',rear:'Rear delt',back:'Mid-back',traps:'Upper traps',lats:'Lats',lowback:'Lower back',bi:'Biceps',brach:'Brachialis',fore:'Forearm',tri:'Triceps',longtri:'Triceps long head',quad:'Quads',ham:'Hamstrings',add:'Inner thigh',calf:'Upper calf',soleus:'Lower calf',glute:'Glutes',outer:'Side glute',abs:'Abs',oblique:'Side abs',flexor:'Hip flexors',shin:'Shin'};
 const handKeys={
  over:['Overhand','Palms away'],down:['Overhand','Palms down'],under:['Underhand','Palms up'],chin:['Underhand','Palms toward you'],
  neutral:['Neutral','Palms face in'],rope:['Rope','Palms face in'],cup:['Cup the bell','Both palms under rim'],floor:['Flat palms','Fingers spread'],brace:['Two hands','Hands stacked'],
@@ -736,7 +759,180 @@ brief('dig','quad shin','flexor','stand','Stay over support leg','Heel out · to
 brief('reach','quad glute','ant','squat','Feet near shoulder width','Reach tall · no jump','Keep heels down')
 
 
-const assist=[255,189,90],thumbTone=[77,218,210],nail=[227,232,236];
+// Added lifts, floor work and stretches. One line of cues, one line of help.
+// format: id | name | group | equipment | main | help | grip | reps | rest | tempo
+function lift(head,setup,cues,steps,risk,why,easy){
+ const [id,name,group,equip,main,help,grip,reps,rest,tempo]=head.split('|').map(s=>s.trim());
+ const names=[...main.split(' '),...help.split(' ')].filter(Boolean).map(k=>namesOf[k]).join(' · ');
+ add(id,name,group,equip,main,names,reps,+rest,tempos[tempo]||tempo,steps,setup+'.',risk,why,easy);
+ brief(id,main,help,grip,setup,...cues.split('|'))
+}
+const tempos={press:'Press/1.5/Exhale|Lower/3/Inhale',pull:'Pull/1.5/Exhale|Squeeze/1/Breathe|Return/2.5/Inhale',stand:'Stand up/1.5/Exhale|Lower/3/Inhale',lift:'Lift/1.5/Exhale|Pause/0.6/Breathe|Lower/2.5/Inhale',hold:'Hold/3/Breathe out|Hold/3/Breathe in',fast:'Go/0.55/Steady breath|Switch/0.55/Steady breath',squeeze:'Squeeze/1.5/Exhale|Hold/1/Breathe|Open/3/Inhale',pullup:'Pull/1.5/Exhale|Lower/3/Inhale',step:'Step up/1.5/Exhale|Step down/2.5/Inhale',curl:'Curl up/1.5/Exhale|Lower/3/Inhale',crunch:'Crunch down/1.5/Exhale|Rise/2.5/Inhale',chop:'Turn and pull/1.5/Exhale|Return/2.5/Inhale',rollout:'Roll out/3/Inhale|Pull back/2/Exhale',tap:'Tap/0.8/Steady breath|Place/0.7/Steady breath',bear:'Step/0.7/Steady breath|Place/0.6/Steady breath',thrust:'Step back/0.9/Exhale|Step in/0.9/Inhale',march:'March/0.8/Steady breath|Place/0.7/Steady breath',row:'Drive/0.9/Exhale|Slide in/1.4/Inhale',swing:'Snap up/0.6/Exhale|Hinge back/0.8/Inhale',swinging:'Swing up/0.8/Easy breath|Swing back/0.8/Easy breath',open:'Reach up/2/Exhale|Hand down/2/Inhale',rock:'Rock forward/2/Exhale|Back/1.5/Inhale',circle:'Circle/2.4/Easy breath',ease:'Ease in/2.5/Exhale|Hold/6/Slow breaths|Ease out/2/Inhale'};
+
+// chest
+lift('pecdeck|Pec deck fly|Chest|Pec deck machine|sternal|upper ant|neutral|10–12|75|squeeze','Handles level with mid-chest','Hug the arms together|Open until a light stretch|Squeeze for one second','Set the seat so the handles sit at mid-chest.|Keep a soft elbow bend and bring the handles together.|Open slowly and stop before your shoulders roll forward.','Shoulders lifting or rolling forward means it is too heavy.','The machine holds the path, so the chest does nearly all the work.','Open less far.')
+lift('dip|Chest dip|Chest|Dip bars or assisted dip machine|lowpec tri|sternal ant|neutral|6–10|90|press','Lean slightly forward','Push the bars down|Lower until elbows bend about 90°','Start tall on straight arms with shoulders pushed down.|Lean forward a little and lower with elbows pointing back.|Press up without locking hard.','Do not sink below a 90° elbow bend. Stop if the front of the shoulder hurts.','Leaning forward moves the work to the lower chest. Staying upright moves it to the triceps.','Use the assisted machine and add help.')
+lift('pushup|Push-up|Chest|Bodyweight|sternal|tri ant abs|floor|10–15|60|press','Hands just outside shoulders','Push the floor away|Lower chest between hands','Make one straight line from head to heels.|Lower with elbows about 45° from your ribs.|Press up and keep your hips in line.','Hips sagging or rising first? Raise your hands on a bench.','A push-up trains the chest while the trunk works to stay stiff.','Hands on a bench.')
+// back
+lift('pullup|Assisted pull-up|Back|Assisted pull-up machine|lats|bi back|over|6–10|120|pullup','Hands just outside shoulders','Drive elbows to your ribs|Lower to straight arms','Kneel on the pad and hang with straight arms.|Pull your shoulders down, then your elbows.|Bring your chin near the bar and lower slowly.','No kicking or half reps. Add assistance instead.','The best overhead pull for back width. Less assistance is your progress.','Add assistance, or use the lat pulldown.')
+lift('mrow|Chest-supported machine row|Back|Row machine|back lats|rear bi|neutral|8–12|90|pull','Chest stays on the pad','Pull elbows behind you|Reach forward fully|Squeeze shoulder blades','Set the pad so you can just reach the handles.|Pull your elbows straight back.|Let your shoulder blades spread as you return.','Chest leaving the pad means it is too heavy.','The pad removes lower-back effort, so your back can work hard.','Lighter weight and a longer pause.')
+lift('tbar|T-bar row|Back|T-bar or landmine barbell|back lats|rear bi lowback|neutral|8–10|120|pull','Hinge and hold still','Pull handle to your belly|Arms long at the bottom|Keep your back flat','Straddle the bar, bend your knees and push your hips back.|Pull the handle to your belly.|Lower without letting your back round.','Standing up to finish a rep means it is too heavy.','A heavy row that builds thickness between the shoulder blades.','Use the chest-supported row.')
+lift('onerow|One-arm dumbbell row|Back|Dumbbell · Bench|lats back|rear bi|neutral|8–12 / side|60|pull','One hand and knee on bench','Elbow to your hip pocket|Let the arm hang long|Keep hips level','Put one hand and the same-side knee on the bench.|Pull the bell towards your hip, not your chest.|Lower until the arm is straight.','Do not twist your chest open to lift the bell.','Pulling to the hip works the lats more. The bench supports your back.','Lighter bell and a slower return.')
+lift('backext|Back extension|Back|45° back extension bench|lowback glute|ham|open|10–15|60|lift','Pad just below hip bones','Rise to a straight line|Fold at the hips|Squeeze glutes','Set the pad below your hip bones so you can fold freely.|Fold forward with a long back.|Rise until your body is straight, and no higher.','Do not arch past straight at the top.','Trains the lower back and glutes that protect your deadlift and row.','Use a shorter range.')
+lift('shrug|Dumbbell shrug|Back|Dumbbells|traps|fore|neutral|10–15|60|lift','Bells at your sides','Shoulders straight up to ears|Lower fully|Pause at the top','Stand tall with arms long.|Lift your shoulders straight up.|Pause, then lower all the way.','Do not roll your shoulders. Straight up and down.','The most direct exercise for the upper traps.','Lighter bells and a longer pause.')
+lift('bbshrug|Barbell shrug|Back|Barbell · Rack|traps|fore back|down|8–12|75|lift','Hands just outside thighs','Shoulders straight up|Lower fully|Pause at the top','Take the bar from a rack at thigh height.|Lift your shoulders straight up and keep arms straight.|Pause, then lower slowly.','Bending the elbows turns this into an arm pull.','A bar lets you load the upper traps heavily.','Use dumbbells.')
+// shoulders
+lift('mpress|Machine shoulder press|Shoulders|Shoulder press machine|ant latd|tri|neutral|8–12|90|press','Handles at ear height','Press up, ribs down|Lower to ear height','Set the seat so the handles start by your ears.|Press up without arching your back.|Lower until your elbows are just below shoulder height.','Lower back leaving the pad means it is too heavy.','A fixed path lets you push the shoulders hard safely.','Raise the seat to shorten the range.')
+lift('arnold|Arnold press|Shoulders|Dumbbells · Upright bench|ant latd|tri|neutral|8–12|90|press','Start with palms facing you','Open, turn and press|Reverse the turn slowly','Start with the bells at your chin, palms facing you.|Open your elbows out as you press.|Finish with palms forward, then reverse it.','Turn smoothly. Do not swing the elbows out fast.','The turn gives the front delts a longer path than a normal press.','Use a normal dumbbell press.')
+lift('landmine|Landmine press|Shoulders|Barbell in landmine|ant|upper tri|brace|8–10|90|press','Bar end at upper chest','Press up and forward|Return to upper chest','Hold the end of the bar in both hands.|Lean in slightly and press up and away.|Lower to your upper chest.','Do not lean back to finish.','The angled path is easier on the shoulders than pressing straight up.','Half-kneeling with a lighter bar.')
+lift('cabraise|Cable lateral raise|Shoulders|Low cable · One handle|latd|traps|thumb|12–15 / side|45|lift','Cable runs in front of you','Lead with the elbow|Lower slowly|Stop at shoulder height','Stand side-on and hold the handle in your far hand.|Raise your arm out to the side.|Stop at shoulder height and lower slowly.','If your shoulder lifts towards your ear, go lighter.','The cable keeps pulling at the bottom, where dumbbells go slack.','Lighter weight.')
+lift('revpec|Reverse pec deck|Shoulders|Pec deck machine, facing in|rear|back|neutral|12–15|60|pull','Handles at shoulder height','Sweep arms wide|Return slowly|Lead with your elbows','Sit facing the pad with your chest supported.|Sweep your arms out and back.|Stop when your arms are in line with your shoulders.','Squeezing the shoulder blades hard makes the mid-back take over.','The steadiest way to isolate the rear delts.','Lighter weight and a longer pause.')
+// legs
+lift('hack|Hack squat|Legs|Hack squat machine|quad|glute|foot|8–12|120|stand','Feet shoulder width on plate','Push through the whole foot|Knees follow your toes','Put your back and hips flat on the pad.|Lower until your thighs are about level.|Push up and stop just before locking.','Keep heels down and hips on the pad.','Your back is supported, so your quads can be pushed hard.','Shallower depth or the leg press.')
+lift('frontsq|Barbell front squat|Legs|Barbell · Squat rack|quad|glute abs back|over|6–8|120|stand','Bar on front delts, elbows high','Drive elbows up as you stand|Sit straight down','Rest the bar on your front delts with elbows high.|Sit straight down between your feet.|Stand up leading with your elbows.','Elbows dropping makes the bar roll forward. Set the safeties.','The upright trunk moves work from the hips to the quads.','Goblet squat.')
+lift('lunge|Dumbbell reverse lunge|Legs|Dumbbells|quad glute|ham add|stagger|8–10 / side|75|stand','Step straight back','Push through the front foot|Back knee towards floor','Stand tall with a bell in each hand.|Step back and lower the back knee.|Push through your front foot to stand.','Do not push off the back foot.','Stepping back is kinder to the knee than stepping forward.','Bodyweight, or hold a rail.')
+lift('bulg|Bulgarian split squat|Legs|Dumbbells · Bench|quad glute|add ham|stagger|8–10 / side|90|stand','Back foot on the bench','Drive through front heel|Drop straight down','Rest the top of your back foot on a bench.|Drop straight down over your front foot.|Push through the front heel to stand.','If your front heel lifts, step it further forward.','One of the hardest leg exercises without a heavy bar.','No weight, or the split squat.')
+lift('stepup|Dumbbell step-up|Legs|Dumbbells · Box|quad glute|ham|neutral|8–10 / side|75|step','Whole foot on the box','Push through the top foot|Lower slowly','Put your whole foot on a knee-height box.|Lean slightly forward and stand up on that leg.|Lower slowly under control.','Do not bounce off the floor foot.','Trains each leg on its own.','Lower box.')
+lift('lcurl|Lying leg curl|Legs|Lying leg curl machine|ham|calf|seat|10–12|75|lift','Pad just above your heels','Curl heels to glutes|Lower slowly|Keep hips down','Line your knees up with the machine pivot.|Curl your heels towards your glutes.|Lower slowly to nearly straight.','Hips lifting off the bench means it is too heavy.','Directly trains the knee-bending job of the hamstrings.','Lighter weight and a slower return.')
+lift('hipthrust|Barbell hip thrust|Legs|Barbell · Pad · Bench|glute|ham|barpad|8–12|120|lift','Upper back on the bench edge','Drive hips to level|Lower under control|Ribs down, squeeze','Put your shoulder blades on the bench and pad the bar.|Drive through your heels until your hips are level.|Pause, then lower.','Finish with your glutes, not by arching your back.','The heaviest direct work for the glutes.','Barbell glute bridge on the floor.')
+lift('abmach|Hip abduction machine|Legs|Abduction machine|outer|glute|seat|12–15|60|lift','Pads outside your knees','Push knees apart|Return slowly|Pause when open','Sit tall with the pads outside your knees.|Push your knees apart.|Pause, then return slowly.','Do not bounce the weights.','Trains the side glutes that keep your knees in line.','Lighter weight.')
+lift('admach|Hip adduction machine|Legs|Adduction machine|add||seat|12–15|60|lift','Pads inside your knees','Squeeze knees together|Open slowly|Pause when closed','Start at a comfortable width.|Squeeze your knees together.|Open slowly.','Do not start from a painful stretch.','Directly trains the inner thighs.','Start narrower.')
+lift('mcalf|Standing calf machine|Legs|Calf raise machine|calf|soleus|toes|10–15|60|lift','Balls of feet on the step','Rise as high as you can|Heels below the step|Pause at the top','Put your shoulders under the pads and the balls of your feet on the step.|Rise as high as you can.|Lower until your heels drop below the step.','Do not bounce at the bottom.','Straight knees put the upper calf in charge.','Bodyweight on a step.')
+// arms
+lift('preacher|EZ-bar preacher curl|Biceps|EZ bar · Preacher bench|bi|brach|under|8–12|75|curl','Upper arms flat on the pad','Curl without lifting elbows|Lower almost straight','Put your armpits at the top of the pad.|Curl the bar up without moving your upper arms.|Lower slowly to nearly straight.','Never drop into the bottom. That is where elbows get hurt.','The pad stops all swinging.','Use dumbbells or the machine.')
+lift('cabover|Rope overhead extension|Triceps|Cable · Rope|longtri|tri|rope|10–12|75|press','Face away, elbows by ears','Straighten forward and up|Bend behind your head','Face away from the cable with the rope behind your head.|Straighten your elbows and spread the rope.|Bend slowly into the stretch.','Ribs flaring means it is too heavy.','Arms overhead stretch the long head, the biggest part of the triceps.','Lighter weight.')
+// core
+lift('plank|Forearm plank|Core|Mat|abs|oblique glute|floor|30–45 sec|45|hold','Elbows under shoulders','Squeeze glutes, ribs down|Breathe behind the brace','Put your elbows under your shoulders.|Make one straight line and squeeze your glutes.|Breathe slowly.','Stop the set when your hips sag.','Trains the abs to stop your back arching, which is their main job in heavy lifts.','Knees down.')
+lift('sideplank|Side plank|Core|Mat|oblique|outer abs|floor|20–40 sec / side|45|hold','Elbow under shoulder','Push the floor away|Keep hips high','Lie on your side with feet stacked.|Lift your hips into one straight line.|Hold, then switch sides.','Do not let your hips drop or roll back.','Trains the side abs to hold your spine straight.','Bend your knees.')
+lift('cabcrunch|Cable crunch|Core|High cable · Rope · Mat|abs|oblique|rope|10–15|60|crunch','Rope beside your head','Ribs to hips|Rise slowly','Kneel and hold the rope beside your head.|Curl your ribs towards your hips.|Rise slowly without sitting back.','Pulling with your arms or sitting back takes the abs out.','You can add weight, so your abs grow like any other muscle.','Lighter weight.')
+lift('kneeraise|Hanging knee raise|Core|Pull-up bar|abs flexor|oblique fore|over|8–12|75|lift','Hang still, shoulders down','Curl knees to chest|Lower without swinging|Tilt your hips up','Hang from the bar and stop any swing.|Lift your knees and curl your hips up.|Lower slowly.','Swinging means your hips are doing the work.','Curling your hips up at the top is what makes the abs work.','Captain’s chair with arm pads.')
+lift('chop|Cable woodchop|Core|High cable · One handle|oblique|abs ant|brace|10–12 / side|60|chop','Side-on to a high cable','Turn your chest, arms long|Return with control','Hold the handle in both hands, arms long.|Turn your chest and pull down across your body.|Return slowly.','Your arms only hold on. Your trunk does the turning.','Trains the side abs to create rotation, as in a racket swing.','Lighter weight and a smaller turn.')
+lift('rollout|Ab wheel rollout|Core|Ab wheel · Mat|abs|lats|over|6–10|75|rollout','Kneel with ribs tucked','Roll out only as far as flat|Pull back with your abs','Kneel with the wheel under your shoulders.|Tuck your hips and roll forward.|Pull back before your lower back drops.','Lower back dipping means you went too far.','The further you reach, the longer the lever your abs must hold.','Roll to a wall to limit the range.')
+lift('revcrunch|Reverse crunch|Core|Mat|abs|flexor|floor|10–15|45|lift','Hands flat by your sides','Curl hips off the mat|Lower slowly|Knees towards chest','Lie on your back with knees over hips.|Curl your hips off the floor.|Lower slowly without swinging.','Swinging your legs takes the abs out.','Curls from the hip end, so the neck stays relaxed.','Smaller curl.')
+lift('carry|Farmer’s carry|Core|Heavy dumbbells|abs oblique|fore traps|neutral|40 steps|75|fast','Heavy bells, short steps','Walk tall|Do not lean','Pick up two heavy bells with a flat back.|Walk tall with short, quick steps.|Put them down with control.','Leaning or shrugging means they are too heavy.','Your trunk must stay upright while the load shifts with each step.','Lighter bells.')
+// floor circuit and conditioning
+lift('climb|Mountain climber|Cardio|Mat|abs flexor|ant quad|floor|20 sec|40|fast','Hands under shoulders','Drive one knee in|Switch quickly','Start in a high plank.|Drive one knee towards your chest.|Switch legs and keep your hips level.','Do not let your hips bounce up.','Raises your heart rate while your abs hold the plank.','Hands on a bench and step slowly.')
+lift('taps|Plank shoulder tap|Cardio|Mat|abs oblique|ant|floor|20 sec|40|tap','High plank, feet wide','Tap opposite shoulder|Hips stay still','Start in a high plank with feet wide.|Tap your opposite shoulder.|Put the hand down and switch.','Hips rocking? Widen your feet and slow down.','Lifting one hand makes your trunk fight the twist.','Hands on a bench.')
+lift('bear|Bear crawl|Cardio|Mat|abs quad|ant|floor|20 sec|40|bear','Knees just off the floor','Opposite hand and foot|Back flat like a table','Start on hands and toes with knees just off the floor.|Move opposite hand and foot together.|Take small steps and keep your back flat.','Keep your hips below your shoulders.','Works legs, shoulders and abs together.','Hold still and lift one hand at a time.')
+lift('thrust|Squat thrust|Cardio|Mat|quad abs|ant flexor|floor|20 sec|40|thrust','Hands flat, feet hip width','Legs back to plank|Feet in to squat','Squat and put your hands flat on the floor.|Step or jump your feet back to a plank.|Bring them back in.','Do not let your hips sag when your legs go back.','A burpee without the jump. Raises your heart rate quickly.','Step one foot at a time.')
+lift('bmarch|Glute bridge march|Cardio|Mat|glute|ham abs|heels|20 sec|40|march','Hold the bridge high','Lift one knee|Hips stay level','Lift your hips into a bridge.|Lift one knee over your hip.|Put it down and switch without dropping your hips.','Hips dropping? Rest, then restart.','Each glute holds you up in turn while your breathing recovers.','Keep both feet down.')
+lift('rower|Rowing machine|Cardio|Rower|back quad|lats glute ham|down|5 min|0|row','Strap in over mid-foot','Legs, then back, then arms|Arms, then back, then legs','Push with your legs first.|Lean back slightly, then pull to your ribs.|Reverse the order to slide in.','Do not bend your knees before the handle passes them.','Works legs and back together with no impact.','Lower the damper and slow down.')
+lift('swing|Kettlebell swing|Cardio|Kettlebell|glute ham|lowback abs|down|20 sec|40|swing','Hinge, do not squat','Snap hips forward|Hinge, bell high between legs','Hinge and swing the bell back between your legs.|Snap your hips forward so the bell floats up.|Let it fall and hinge again.','Do not lift with your arms or squat down.','A fast hip hinge that also raises your heart rate.','Lighter bell, or a dumbbell deadlift.')
+// warm-up
+lift('legswing|Leg swing|Warm-up|Rail for balance|flexor ham|glute|light|10 / side|10|swinging','Hold a rail','Swing smoothly|Stay tall','Hold a rail and stand tall.|Swing one leg forward and back.|Let it get a little higher each time.','Do not arch your back to swing further.','Warms up the hips through the range you will squat in.','Smaller swing.')
+lift('armcirc|Arm circles|Warm-up|Standing|ant latd rear|traps|open|10 each way|10|circle','Stand tall, arms long','Make big slow circles|Keep ribs down','Stand tall with long arms.|Make slow circles that get bigger.|Change direction after ten.','Do not arch your back as your arms go up.','Moves all three parts of the shoulder before you load it.','Smaller circles.')
+lift('bandpull|Band pull-apart|Warm-up|Light band|rear back||down|12|10|pull','Band at shoulder height','Pull the band apart|Return slowly|Shoulders stay low','Hold a light band in front of you.|Pull it apart until it reaches your chest.|Return slowly.','Do not shrug.','Wakes up the rear delts that steady every press and row.','Lighter band.')
+lift('lungetwist|Lunge and open|Warm-up|Mat|flexor glute|oblique back|open|5 / side|10|open','Long lunge, one hand down','Reach to the ceiling|Hand back to the floor','Take a long lunge with one hand on the floor.|Reach your other arm up and follow it with your eyes.|Bring it down and repeat.','Keep your front heel down.','Opens the hips, upper back and shoulders in one move.','Put the back knee down.')
+lift('ankle|Ankle rock|Warm-up|Mat|soleus|calf|heels|8 / side|10|rock','Half-kneel, front heel down','Knee past your toes|Rock back','Half-kneel with your front foot flat.|Push your knee forward over your toes.|Rock back and repeat.','Stop when the heel starts to lift.','More ankle bend makes a deeper, more upright squat possible.','Smaller rock.')
+// stretches
+const stretch=(id,name,equip,main,setup,cues,steps,risk,easy)=>lift(`${id}|${name}|Stretch|${equip}|${main}||open|30 sec / side|0|ease`,setup,cues,steps,risk,'Hold it warm, never cold. Slow breathing helps the muscle relax and brings your heart rate down.',easy);
+stretch('schest','Doorway chest stretch','Door frame','sternal ant','Forearms on the frame','Step through gently|Step back|Breathe into your chest','Put your forearms on a door frame, elbows at shoulder height.|Step through until you feel your chest stretch.|Breathe slowly.','You should feel the chest, not the front of the shoulder joint.','Lower your elbows.')
+stretch('slat','Child’s pose lat stretch','Mat','lats','Knees wide, arms long','Sit back, hands stay|Come up slowly|Let your chest sink','Kneel and put your hands far in front.|Sit your hips back to your heels.|Let your chest sink.','Stop if your knees or shoulders pinch.','Put a cushion under your hips.')
+stretch('sshoulder','Cross-body shoulder stretch','Standing','rear latd','Arm across your chest','Pull the arm in|Let go slowly|Shoulder stays down','Bring one arm across your chest.|Pull it closer with your other forearm.|Keep that shoulder low.','Pull above the elbow, not on the joint.','Pull less.')
+stretch('stri','Overhead triceps stretch','Standing','longtri','Hand down your back','Press elbow gently back|Let go slowly|Ribs stay down','Reach one hand down your back.|Push that elbow gently with your other hand.|Keep your ribs down.','Do not force your neck forward.','Hold the elbow lower.')
+stretch('sbi','Wall biceps stretch','Wall or post','bi ant','Palm on the wall behind you','Turn your chest away|Turn back slowly|Arm stays long','Put your palm on a wall behind you at shoulder height.|Turn your chest away.|Stop at a light stretch.','Tingling means ease off.','Lower your hand.')
+stretch('squad','Standing quad stretch','Rail for balance','quad flexor','Hold one ankle','Heel to glute|Lower the foot|Knees together, stand tall','Hold a rail and catch one ankle.|Bring your heel to your glute.|Tuck your hips under.','Do not arch your back.','Loop a towel around the ankle.')
+stretch('sham','Heel-out hamstring stretch','Standing','ham','One heel forward, leg straight','Push hips back|Stand up slowly|Back stays long','Put one heel in front with toes up.|Push your hips back with a long back.|Stop at a light stretch.','Rounding your back moves the stretch away from the hamstring.','Hinge less.')
+stretch('ship','Half-kneeling hip stretch','Mat','flexor quad','One knee down, tuck hips','Shift forward|Shift back|Squeeze the back glute','Kneel on one knee.|Tuck your hips and squeeze the back glute.|Shift forward a little.','Arching your back hides the stretch.','Pad under your knee.')
+stretch('sglute','Figure-four glute stretch','Mat','glute outer','Ankle across the other knee','Pull the thigh in|Let go slowly|Head stays down','Lie down and cross one ankle over the other knee.|Hold behind the thigh.|Pull it towards you.','Ease off if your knee hurts.','Keep the lower foot on the floor.')
+stretch('scalf','Wall calf stretch','Wall','calf soleus','Back leg straight, heel down','Lean into the wall|Ease back|Back heel stays down','Put your hands on a wall and step one foot back.|Keep that heel down and lean in.|Bend the knee a little to reach the lower calf.','Toes point straight ahead.','Shorter step.')
+stretch('scobra','Cobra ab stretch','Mat','abs','Hips stay on the floor','Press chest up|Lower slowly|Shoulders away from ears','Lie face down with hands under your shoulders.|Press your chest up, hips stay down.|Breathe slowly.','Stop at any pinch in your lower back.','Stay on your forearms.')
+stretch('sadd','Butterfly stretch','Mat','add','Soles together, sit tall','Lean forward from hips|Sit up|Let knees sink','Sit with the soles of your feet together.|Lean forward from your hips.|Let your knees sink.','Do not bounce or push your knees.','Move your feet further away.')
+for(const id of ['slat','scobra','sadd']){ex[id].reps='45 sec';coach[id].bilateral=true}
+ex.schest.reps='45 sec';coach.schest.bilateral=true;
+
+// Existing moves: clearer names and corrected muscle groups.
+for(const [id,name] of Object.entries({pallof:'Anti-twist cable press (Pallof)',closebench:'Close-grip dumbbell press',scaption:'Angled lateral raise (scaption)',highrow:'Rope face pull',ropehammer:'Rope hammer curl',bbtri:'Barbell skull crusher',skull:'Dumbbell skull crusher',bentcalf:'Seated calf raise',sweep:'Open-arm chest opener',slide:'Overhead arm slide',knees:'Standing high knees',step:'Side step',fly:'Dumbbell reverse fly',tap:'Dead bug heel tap',jack:'Step jack'}))ex[id].name=name;
+for(const e of Object.values(ex))if(e.group=='Lats')e.group='Back';
+ex.closebench.group='Triceps';
+Object.assign(coach.sweep,{main:['sternal','ant'],help:['back']});
+Object.assign(coach.pallof,{help:['abs','glute'],setup:'Side-on to the cable'});
+coach.pallof.cues=['Press straight out','Bring hands back slowly','Do not let it turn you'];
+ex.pallof.why='The cable tries to turn you towards the machine. Your side abs stop it. The further your hands go, the longer the lever and the harder it twists.';
+ex.pallof.steps=['Stand side-on to the cable with the handle at your chest.','Press straight out. The cable will try to turn you.','Do not turn. Hold for one second, then bring your hands back.'];
+coach.squat.help=coach.goblet.help=['add','abs'];coach.bbsquat.help=['add','lowback'];coach.dbsquat.help=['add','fore'];
+coach.rdl.help=coach.bbrdl.help=['lowback','fore'];Object.assign(coach.deadlift,{main:['glute','back'],help:['ham','quad','lowback']});coach.underlat.main=['lats','bi'];coach.underlat.help=['back'];coach.bbrow.help=['rear','bi','lowback'];
+coach.highrow.cues=['Pull rope to your face','Reach long','Elbows high and wide'];ex.highrow.steps=['Set the rope at face height.','Pull towards your face with elbows high and wide.','Pause, then reach forward slowly.'];
+coach.overhead.help=['tri'];coach.push.help=['longtri'];coach.rope.help=['longtri'];coach.skull.help=['longtri'];coach.bbtri.help=['longtri'];coach.fly.help=['back','traps'];
+
+// Posture pins drawn on the moving figure. "!" marks the common mistake.
+const pins={};
+function pin(ids,text){for(const id of ids.split(' '))pins[id]=text.split('|').map(s=>{const bad=s[0]=='!',[at,label]=s.slice(bad?1:0).split(':');return {at,label,bad}})}
+pin('bench incline bbbench bbincline pausebench','wrist:Wrist over elbow|shoulder:Shoulder blades squeezed|ankle:Feet flat, push the floor|!elbow:Elbows flared to 90°');
+pin('bbclose closebench','wrist:Wrist over elbow|elbow:Elbows close to ribs|ankle:Feet flat');
+pin('press mpress','spine:Back on the pad|wrist:Wrists straight|ankle:Feet flat|!shoulder:Shoulders shrugging');
+pin('chestfly pecdeck','elbow:Soft elbow, fixed bend|shoulder:Shoulders back and down|wrist:Hands at chest level');
+pin('upfly midfly lowfly','elbow:Soft elbow, fixed bend|chest:Chest tall|knee:Steady split stance');
+pin('inclpush pushup','hip:Hips in line|elbow:Elbows about 45°|head:Neck long|!spine:Lower back sagging');
+pin('dip','chest:Lean slightly forward|elbow:Elbows point back|!shoulder:Sinking too deep');
+pin('pullover','hip:Hips down|elbow:Soft elbow|!spine:Ribs flaring up');
+pin('lat close underlat pullup','chest:Chest tall|elbow:Drive elbows to ribs|!shoulder:Shrugging at the bottom');
+pin('longpull','elbow:Arms almost straight|spine:Small hinge, flat back|wrist:Sweep to your thighs');
+pin('cable mrow band','chest:Chest tall|elbow:Elbows pull past ribs|!spine:Leaning back to pull');
+pin('row bbrow tbar','spine:Flat back|hip:Hips pushed back|elbow:Elbows towards hips|!shoulder:Jerking upward');
+pin('onerow','spine:Back flat like a table|elbow:Elbow to hip pocket|ankle:Foot planted wide');
+pin('backext','hip:Fold here, not your back|spine:Long flat back|!head:Craning the neck');
+pin('shrug bbshrug','shoulder:Straight up to ears|elbow:Arms stay straight|!head:Neck poking forward');
+pin('shoulder neutraloh arnold bbpress','wrist:Wrist over elbow|spine:Ribs down, back tall|!head:Chin poking forward');
+pin('landmine','spine:Ribs down|wrist:Press up and forward|ankle:Split stance');
+pin('raise cabraise scaption front','elbow:Lead with the elbow|wrist:Stop at shoulder height|!shoulder:Shoulders up to ears');
+pin('fly revpec bandpull','elbow:Lead with the elbows|shoulder:Shoulders low|spine:Trunk stays still');
+pin('highrow','elbow:Elbows high and wide|wrist:Hands beside your face|spine:Stand tall');
+pin('curl seatcurl hammer altcurl bbcurl reversecurl cablecurl ropehammer inccurl','elbow:Elbow stays still|wrist:Wrist straight|!spine:Swinging your back');
+pin('preacher','elbow:Upper arm flat on pad|wrist:Wrist straight|!shoulder:Shoulders lifting');
+pin('push rope','elbow:Elbows pinned to ribs|spine:Stand tall|!shoulder:Shoulders rolling in');
+pin('skull bbtri','elbow:Elbows stay still|wrist:Wrist straight|ankle:Feet flat');
+pin('overhead cabover','elbow:Elbows by your ears|spine:Ribs down');
+pin('kick','elbow:Upper arm still|spine:Flat back|hip:Hips back');
+pin('squat goblet pause dbsquat bbsquat frontsq reach','chest:Chest up|knee:Knees follow toes|ankle:Heels down|!spine:Back rounding');
+pin('hack legpress','hip:Hips stay on the pad|knee:Knees follow toes|ankle:Push through whole foot');
+pin('split dbsplit lunge bulg stepup','chest:Chest up|knee:Knee follows toes|ankle:Front heel down');
+pin('rdl bbrdl hinge','spine:Long flat back|hip:Push hips back|knee:Soft knees|wrist:Weight close to legs');
+pin('deadlift','spine:Flat back, brace|wrist:Bar touches your legs|hip:Hips and chest rise together|ankle:Push the floor away');
+pin('ext legcurl lcurl','knee:Knee at the pivot|hip:Hips stay down|ankle:Slow on the way back');
+pin('bridge bbbridge hipthrust','hip:Squeeze glutes at top|ankle:Push through heels|chest:Ribs down|knee:Shins upright at top');
+pin('abduct','hip:Hips level|ankle:Toes forward|!spine:Leaning away');
+pin('abmach admach','spine:Sit tall|knee:Move slowly|hip:Hips stay back');
+pin('calf dbcalf mcalf bentcalf','ankle:Push through big toe|knee:Knees steady|spine:Stay tall');
+pin('bug tap','spine:Lower back pressed down|ankle:Heel low and slow|!chest:Ribs popping up');
+pin('dog','spine:Back flat like a table|hip:Hips level|ankle:Reach heel back');
+pin('pallof','chest:Chest faces front|hip:Hips face front|wrist:Press straight out|knee:Soft knees');
+pin('chop','chest:Chest turns|elbow:Arms stay long|hip:Hips follow slightly');
+pin('plank','spine:Flat back, brace|hip:Squeeze glutes|elbow:Elbow under shoulder|!head:Head dropping');
+pin('sideplank','hip:Hips high|elbow:Elbow under shoulder|head:Head in line');
+pin('cabcrunch','spine:Curl ribs to hips|hip:Hips stay still|!wrist:Pulling with arms');
+pin('kneeraise','hip:Tilt hips up|shoulder:Shoulders down|!ankle:Swinging legs');
+pin('rollout','hip:Hips tucked|spine:Ribs down|!elbow:Going too far, back dips');
+pin('revcrunch','hip:Curl hips off mat|spine:Slow on the way down|head:Neck relaxed');
+pin('carry','chest:Walk tall|shoulder:Shoulders back|ankle:Short steps');
+pin('climb taps thrust','hip:Hips level|shoulder:Shoulders over hands|spine:Flat back');
+pin('bear','spine:Back flat like a table|knee:Knees just off floor|hip:Hips low');
+pin('bmarch','hip:Hips stay high and level|ankle:Push through heel');
+pin('rower','spine:Tall flat back|ankle:Legs push first|wrist:Pull to lower ribs');
+pin('swing','hip:Snap hips forward|spine:Flat back|elbow:Arms are just ropes');
+pin('march knees step jack dig tread','chest:Stand tall|ankle:Land softly');
+pin('bike','knee:Small bend at bottom|hip:Hips steady');
+pin('box','wrist:Hands back to chin|knee:Soft knees|chest:Turn slightly');
+pin('sweep','chest:Chest opens|shoulder:Shoulders low');
+pin('slide','chest:Ribs down|wrist:Reach up and slightly out');
+pin('legswing','spine:Stand tall|ankle:Loose, easy swing');
+pin('armcirc','chest:Ribs down|wrist:Big slow circles');
+pin('lungetwist','ankle:Front heel down|chest:Open to the ceiling|knee:Knee over ankle');
+pin('ankle','knee:Knee past toes|ankle:Heel stays down');
+pin('schest','elbow:Elbow at shoulder height|chest:Step through, chest open');
+pin('slat','hip:Hips back to heels|wrist:Hands stay far forward');
+pin('sshoulder','elbow:Pull above the elbow|chest:Chest faces front');
+pin('stri','elbow:Ease the elbow back|chest:Ribs down');
+pin('sbi','wrist:Palm on the wall|chest:Turn chest away');
+pin('squad','knee:Knees together|ankle:Heel to glute|spine:Hips tucked');
+pin('sham','hip:Push hips back|spine:Long flat back|ankle:Toes up');
+pin('ship','hip:Tuck, then shift forward|chest:Stand tall');
+pin('sglute','ankle:Ankle over knee|wrist:Pull the thigh in|head:Head down');
+pin('scalf','ankle:Back heel down|hip:Hips forward');
+pin('scobra','hip:Hips on the floor|shoulder:Shoulders away from ears');
+pin('sadd','spine:Lean from the hips|knee:Let knees sink');
+
+const assist=[255,189,90],second=[255,70,140],stretchBlue=[70,166,255],thumbTone=[77,218,210],nail=[227,232,236];
 // A closed hand is built in a shaft-aligned frame. The four fingers curve round
 // one side of the handle while the thumb opposes them on the other side.
 function handMesh(w,i,axis,forward,pose='wrap',demo=false){
@@ -774,13 +970,17 @@ function showHand(id,i,e,w,weight,open){
  let g=coach[id].grip,f=unit(sub(w,e));
  if(weight)bell(w,weight);
  if(detail){ball(w,4.4,skin,4.3,4.8,f,weight||X);return}
+ if(open=='flat'){handMesh(vadd(w,Y,-1),i,mul(X,-i),Z,'open');return}
+ if(open=='wall'){handMesh(w,i,mul(X,-i),Y,'open');return}
+ if(open=='fist'){handMesh(w,i,Y,f);return}
+ if(gripAxis){let a=mul(gripAxis,gripAxis===X?i*(['under','chin'].includes(g)?1:-1):-1);handMesh(w,i,a,f);return}
  if(id=='bentcalf'){handMesh(vadd(w,Y,2.1),i,mul(X,-i),Z,'open');return}
  let axial=weight||X;
  let a=mul(axial,i*(['under','chin'].includes(g)?1:-1));
  if(['rope','neutral','thumb','raised','light'].includes(g)){
   const c=unit(cross(X,f));
   a=weight?mul(weight,dot(c,weight)>0?-1:1):mul(c,-1);
-  if(!weight&&['cable','press','lowfly','midfly','upfly','abduct','pallof','band'].includes(id))a=Y;
+  if(!weight&&['cable','press','lowfly','midfly','upfly','abduct','pallof','band','pecdeck','mrow','revpec'].includes(id))a=Y;
   if(id=='close')a=mul(Z,-1);
  }
  if((id=='dog'&&w[1]<7)||id=='inclpush'){
@@ -858,7 +1058,7 @@ let shapes,focus,detail=false;
 function loft(p,q,rings,c=skin,axis=X,n=16,block=0){
  let w=unit(sub(q,p)),b=cross(axis,w);if(dot(b,b)<.00001)b=cross(Z,w);
  b=unit(b);let a=cross(w,b);
- shapes.push([p,sub(q,p),a,b,rings,c,detail?max(6,n>>1):n,block]);
+ shapes.push([p,sub(q,p),a,b,rings,c,detail?max(6,n>>1):n,block,scenic]);
 }
 const roundR=[[0,.02],[.04,.39],[.13,.67],[.26,.88],[.39,.974],[.5,1],[.64,.96],[.78,.83],[.9,.60],[.97,.34],[1,.02]];
 function oval(p,q,r,c=skin,s=r,axis=X,n=14){loft(p,q,roundR.map(([t,f])=>[t,r*f,s*f]),c,axis,n)}
@@ -902,16 +1102,23 @@ function olympicBar(centre,small=false,radius=16,padded=false){
 function setupBody(o,theta,active,st=0,id="",only=false){
  const U=up(theta),F=front(theta),B=(x,y,z=0)=>vadd(vadd(vadd(o,X,x),U,y),F,z);
  const spec=coach[id],target=spec.main;
- const paint=(k,base=skin)=>target.includes(k)?hot:(!only&&spec.help.includes(k)?assist:base);
- const blendZone=(keys,base=skin)=>keys.some(k=>target.includes(k))?hot:(!only&&keys.some(k=>spec.help.includes(k))?assist:base);
+ const lead=k=>pose(id).stretch?stretchBlue:target[0]===k||target.length>2?hot:second;
+ let quiet=false;
+ const paint=(k,base=skin)=>quiet?base:target.includes(k)?lead(k):(!only&&spec.help.includes(k)?assist:base);
+ const blendZone=(keys,base=skin)=>quiet?base:keys.some(k=>target.includes(k))?lead(keys.find(k=>target.includes(k))):(!only&&keys.some(k=>spec.help.includes(k))?assist:base);
  loft(o,B(0,55),[[0,14,10.5],[.12,15,10.8],[.28,13.7,10],[.45,14.4,10.8],[.6,16,11.6],[.78,19.8,12],[.91,20,10.6],[.97,17,8],[1,7,6]],skin,X,24);
  loft(B(0,-10),B(0,10),[[0,7,6],[.18,14,10.1],[.4,16.8,12.4],[.8,16,11.8],[1,15.5,11.3]],cloth,X,24);
  bar(B(0,7),B(0,11),15.8,train,24,X,11.6);
+ // Label points sit on the surface of each muscle, left then right.
+ const spots=shapes.spots={},spot=(k,x,y,z)=>spots[k]=side.map(i=>[B(i*x,y,z),B(i*x*.45,y,0)]);
+ spot('sternal',9,41,14.6);spot('upper',9,46.2,13.4);spot('lowpec',10,35.8,14);spot('abs',4.5,24,12.4);spot('oblique',13,23,9.4);spot('lats',16.5,32,-12);spot('back',8,46,-12.4);spot('traps',11,55,-8);spot('lowback',5.5,16,-12.6);
+ spot('glute',9,-1,-14);spot('outer',17,3,-7);spot('flexor',11,2,12.2);
+ shapes.body={head:st?[0,14,-42]:B(0,72,0),spine:B(0,26,-9),chest:B(0,42,12)};
  // Abdomen, shoulder girdle, upper back and chest
  for(let i of side){
  oval(B(i*4,30,-7),B(i*18,51,-4),7,paint('back'),4.5,X);
  loft(B(i*9.7,12,-7.15),B(i*16.5,46,-7.05),[[0,1,1],[.16,3.4,3.1],[.36,5.15,4.55],[.64,6,5.9],[.83,5.8,5.6],[.94,3.5,3.7],[1,.6,.4]],paint('lats'),X,20);
- oval(B(i*2.5,58,-2),B(i*21,48,-2),5.5,paint('traps'),6.4,X);
+ oval(B(i*2.5,58+shoulderLift*.4,-2),B(i*21,48+shoulderLift,-2),5.5,paint('traps'),6.4,X);
  oval(B(i*2.3,52,-7.2),B(i*6,24,-9.6),4.68,paint('back'),4,X);
  oval(B(i*10,11,4.5),B(i*13,35,5.4),4.3,paint('oblique'),4.15,X);
  for(let j=0;j<3;j++)ball(B(i*4.52,16+j*7.21,8.85+j*.6),4.86,paint('abs'),1.99,4.41,U);
@@ -921,7 +1128,7 @@ function setupBody(o,theta,active,st=0,id="",only=false){
  [.22,9,5.02,-.08],[.34,8.98,5.09,-.44],[.46,8.55,5.05,-.42],[.54,8.08,4.91,-.11],
  [.63,7.41,4.48,.24],[.72,6.61,4,.94],[.83,5,3.35,1.61],[.95,3.19,2.43,2.23],[1,1.1,1,2.6]];
  loft(B(i*.33,41.3,9.83),B(i*20,41.3,8.1),chestShape,(u,g,x)=>paint(x>.32?'upper':x<-.405?'lowpec':'sternal'),U,36);
- oval(B(i*6,12,-7),B(i*5.8,42,-9),5.2,skin,3.6);
+ oval(B(i*6,12,-7),B(i*5.8,42,-9),5.2,paint('lowback'),3.6);
  }
  // Head, neck, nose, brow, jaw and ears
  {
@@ -932,7 +1139,8 @@ function setupBody(o,theta,active,st=0,id="",only=false){
  oval(B(0,66.3,10.6),B(0,72.7,9.2),1.55,skin,1.55,X);
  }
  function arm(i,e,w,weight=null,open=false){
-  let a=B(20*i,49,0),t=unit(sub(e,a)),f=unit(sub(w,e)),aF=vadd(F,t,-dot(F,t)),fwd=dot(aF,aF)>.04?unit(aF):mul(U,-1);
+  quiet=!!pose(id).zoneSide&&pose(id).zoneSide!=i;const deltFront=paint('ant'),deltBack=paint('rear'),deltSide=paint('latd'),inner=paint('fore');
+  let a=B(20*i,49+shoulderLift,0),t=unit(sub(e,a)),f=unit(sub(w,e)),aF=vadd(F,t,-dot(F,t)),fwd=dot(aF,aF)>.04?unit(aF):mul(U,-1);
   let orient=cross(t,fwd); if(dot(orient,orient)<.1) orient=X;
   loft(a,e,[[0,4],[.18,6.5],[.4,6.1],[.68,5.7],[.86,4.7],[1,4.15]],skin,orient);
   oval(vadd(mix(a,e,.18),fwd,2.6),vadd(mix(a,e,.94),fwd,2.6),4.15,paint('bi'),4.25,orient);
@@ -942,15 +1150,22 @@ function setupBody(o,theta,active,st=0,id="",only=false){
   oval(sideAt(.16,-2.75,-2.5),sideAt(.85,-2.65,-2.9),3.5,paint('tri'),3.85,orient);
   oval(sideAt(.42,-3.8,1.4),sideAt(.96,-2.68,1.8),2.94,paint('brach'),3.17,orient);
   ball(e,4.2);
-  oval(vadd(a,t,-6.4),vadd(a,t,13),7.65,(u,g)=>paint(g>.48?'ant':g<-.46?'rear':'latd'),7.8,orient,28);
-  loft(e,w,[[0,4,4],[.12,5.04,5.1],[.26,5.26,5.2],[.42,4.89,4.8],[.58,4.04,4.12],[.76,3.12,2.93],[.87,3.01,2.55],[.94,3.34,2.31],[1,3.25,2]],(u,g,x)=>u<.65&&u>.1&&x*i>-.4?paint('fore'):skin,X);
+  const cap=vadd(a,t,2),out=mul(orient,-medial),mark=(k,p,c=mix(a,e,.5))=>(spots[k]??=[])[i<0?0:1]=[p,c];
+  mark('ant',vadd(cap,fwd,8),cap);mark('rear',vadd(cap,fwd,-8),cap);mark('latd',vadd(cap,out,8),cap);
+  mark('bi',vadd(mix(a,e,.55),fwd,7));mark('tri',sideAt(.5,-2.7,-6.6));mark('longtri',sideAt(.5,1.6,-7.2));mark('brach',sideAt(.7,-6.6,1.6));mark('fore',vadd(mix(e,w,.3),out,5),mix(e,w,.3));
+  oval(vadd(a,t,-6.4),vadd(a,t,13),7.65,(u,g)=>g>.48?deltFront:g<-.46?deltBack:deltSide,7.8,orient,28);
+  loft(e,w,[[0,4,4],[.12,5.04,5.1],[.26,5.26,5.2],[.42,4.89,4.8],[.58,4.04,4.12],[.76,3.12,2.93],[.87,3.01,2.55],[.94,3.34,2.31],[1,3.25,2]],(u,g,x)=>u<.65&&u>.1&&x*i>-.4?inner:skin,X);quiet=false;
   showHand(id,i,e,w,weight,open);
  }
  function leg(i,k,a,footAngle=0){
+  quiet=!!pose(id).zoneSide&&pose(id).zoneSide!=i;
   let h=B(i*9,0),t=unit(sub(k,h)),s=unit(sub(a,k)),an=front(footAngle),au=up(footAngle);
   // Use one contoured surface per segment. Colour the same surface instead of
   // adding a second set of bulging forms that can separate at deep flexion.
-  const quad='quad',ham='ham',calf='calf';
+  const quad='quad',ham='ham',calf='calf',active=k=>!quiet&&(target.includes(k)||!only&&spec.help.includes(k));
+  const k0=k,shinMid=mix(k,a,.35),thighFront=unit(cross(t,X)),shinFront=unit(cross(s,X)),mark=(k,p,c=mix(h,k0,.55))=>(spots[k]??=[])[i<0?0:1]=[p,c];
+  mark('quad',vadd(mix(h,k,.6),thighFront,8.8));mark('ham',vadd(mix(h,k,.6),thighFront,-8.8));mark('add',vadd(mix(h,k,.5),X,-i*8.6));
+  mark('calf',vadd(mix(k,a,.28),shinFront,-8),mix(k,a,.28));mark('soleus',vadd(mix(k,a,.55),shinFront,-6),mix(k,a,.55));mark('shin',vadd(shinMid,shinFront,5.6),shinMid);
   const surface=(front,back,low,high)=>(u,g,x)=>{
     let fade=clamp(min(u-low,high-u)/.115);
     let cut=.91-.82*sqrt(fade);
@@ -960,6 +1175,7 @@ function setupBody(o,theta,active,st=0,id="",only=false){
      if(g<-.55&&u>.15&&u<.68)return paint('shin')
      }else if(fade>0){
      const broad=1-Math.pow((u-.575)/.34,2),v=x*i;
+     if(active('add')&&v<-.55&&g<.5&&g>-.62&&u<.76)return paint('add');
      if(g<-.68+broad*.585&&u<.747+.137*Math.exp(-((v+.52)**2)/.083)+.056*Math.exp(-((v-.58)**2)/.14)){
        return paint(front)
      }
@@ -971,14 +1187,15 @@ function setupBody(o,theta,active,st=0,id="",only=false){
   ball(hipBack,9,paint('glute',cloth),10.55,10,U);
   if(paint('outer',cloth)!=cloth)oval(B(i*10,8,-8.8),B(i*16,-4,-4),5.75,paint('outer'),5.1,U);
   if(paint('flexor',cloth)!=cloth)oval(B(i*10,8,8.5),B(i*11,-5,7.6),3.5,paint('flexor'),4.8,U);
-  loft(h,k,[[.1,8.9,9.6],[.27,9.3,10.1],[.38,9,9.8],[.48,8.55,9.1],[.59,7.9,8.6],[.65,7.54,8.24],[.7,7.05,7.9],[.74,6.84,7.65],[.79,6.55,7.15],[.82,6.37,6.91],[.85,6.1,6.65],[.875,5.86,6.38],[.9,5.65,6.15],[.97,5.36,5.75],[1,5.15,5.51],[1.056,4.6,4.8],[1.098,3.1,3.5],[1.12,.08,.08]],surface(quad,ham,.34,.91),X,32);
+  loft(h,k,[[.1,8.9,9.6],[.27,9.3,10.1],[.38,9,9.8],[.48,8.55,9.1],[.59,7.9,8.6],[.65,7.54,8.24],[.7,7.05,7.9],[.74,6.84,7.65],[.79,6.55,7.15],[.82,6.37,6.91],[.85,6.1,6.65],[.875,5.86,6.38],[.9,5.65,6.15],[.97,5.36,5.75],[1,5.15,5.51],[1.056,4.6,4.8],[1.098,3.1,3.5],[1.12,.08,.08]],['quad','ham','add'].some(active)?surface(quad,ham,.34,.91):skin,X,64);
   loft(h,k,[[-.175,.1,.1],[-.13,7,8],[.02,9.65,10.6],[.17,9.92,10.96],[.3,9.75,10.63],[.366,9.45,10.35],[.38,8.7,9.5]],cloth,X,24);
   bar(mix(h,k,.332),mix(h,k,.365),9.6,train,22,X,10.55);
   const bisector=unit(vadd(t,s)),patella=unit(cross(bisector,X));
   ball(k,5.48,skin,5.7,5.9,bisector);
   ball(vadd(k,patella,4.1),3.66,skin,2.17,4.25,bisector);
-  loft(k,a,[[-.114,.01,.01],[-.09,3.1,3.55],[-.05,4.86,4.98],[0,5.35,5.53],[.085,5.55,5.74],[.16,5.94,6.27,0,.58],[.24,6.43,7.11,0,1.05],[.32,6.32,7.03,0,1.27],[.39,5.9,6.68,0,1.33],[.49,5.12,5.84,0,1.11],[.57,4.65,5.3,0,.96],[.64,4.15,4.87,0,.71],[.77,3.55,4.07,0,.32],[.89,3.38,3.77],[1,3.94,4.12]],surface(false,calf,.14,.57),X,22);
+  loft(k,a,[[-.114,.01,.01],[-.09,3.1,3.55],[-.05,4.86,4.98],[0,5.35,5.53],[.085,5.55,5.74],[.16,5.94,6.27,0,.58],[.24,6.43,7.11,0,1.05],[.32,6.32,7.03,0,1.27],[.39,5.9,6.68,0,1.33],[.49,5.12,5.84,0,1.11],[.57,4.65,5.3,0,.96],[.64,4.15,4.87,0,.71],[.77,3.55,4.07,0,.32],[.89,3.38,3.77],[1,3.94,4.12]],['calf','soleus','shin'].some(active)?surface(false,calf,.14,.57):skin,X,22);
   bar(mix(k,a,.8),a,4.16,light,16,X,4.6);bar(mix(k,a,.81),mix(k,a,.84),4.2,iron,16,X,4.68);
+  quiet=false;
   const shoe=(y,z)=>vadd(vadd(a,au,y),an,z);
   loft(shoe(-4,-7),shoe(-4,20),[[0,1,2],[.05,3.6,5.4],[.12,4.65,6.5],[.24,5.12,6.65],[.4,5.17,5.98],[.58,5.34,4.16],[.75,5.64,3.2],[.89,5.14,2.93],[.96,3.7,2.4],[1,.2,.2]],rubber,X,18);
   loft(shoe(-7.65,-7),shoe(-7.65,20),[[0,.1,.1],[.06,4.65,1.6],[.19,5.27,1.65],[.47,5.15,1.56],[.75,5.84,1.62],[.9,5.3,1.48],[.98,3.2,1.08],[1,.1,.12]],sole,X,16,1);
@@ -1000,7 +1217,206 @@ function heelHeight(angle){return 9.27*cos(D*angle)+18.8*sin(D*angle)}
 function heelTravel(angle){return 18.8*(1-cos(D*angle))+9.27*sin(D*angle)}
 
 
+let gripAxis=null;
+// Gym furniture sits in the background. It is drawn dimmer, ignored by the
+// camera fit, and skipped when it would stand between the viewer and the lifter.
+let scenic=false,shoulderLift=0;
+const frameTone=[70,80,95],stackTone=[44,51,62];
+function scene(draw){scenic=true;draw();scenic=false}
+function tower(p,out){
+ const at=(d,s,y)=>[p[0]+out[0]*d+out[2]*s,y,p[2]+out[2]*d+out[0]*s];
+ for(let s of side)bar(at(9,s*14,0),at(9,s*14,214),2.6,frameTone);
+ bar(at(9,-16,212),at(9,16,212),3,frameTone,12,Y);bar(at(9,-20,3),at(9,20,3),3.4,frameTone,12,Y);
+ for(let n=0;n<9;n++)pad(at(15,0,8+n*8),at(15,0,14.5+n*8),11,6,stackTone,abs(out[0])>.5?Z:X);
+ bar(at(-1,0,p[1]),at(9,0,p[1]),3,steel);bar(at(0,-1.5,p[1]),at(0,1.5,p[1]),5.5,accent,18,Y)
+}
+function rack(z,height=172,hook=0){
+ for(let i of side){bar([i*52,0,z],[i*52,height,z],3,frameTone);bar([i*52,3,z-24],[i*52,3,z+24],3,frameTone);if(hook)bar([i*52,hook,z],[i*52,hook,z+9],2,steel)}
+ bar([-52,height,z],[52,height,z],2.6,frameTone,12,Y)
+}
+const towers={pallof:[[-135,142,39],[-1,0,0]],cable:[[0,92,97],[0,0,1]],highrow:[[0,151,126],[0,0,1]],longpull:[[0,210,114],[0,0,1]],push:[[0,181,65],[0,0,1]],rope:[[0,181,65],[0,0,1]],
+ ropehammer:[[0,5,48],[0,0,1]],cablecurl:[[0,6,61],[0,0,1]],lat:[[0,199,25],[0,0,1]],close:[[0,199,15],[0,0,1]],underlat:[[0,199,25],[0,0,1]],
+ cabraise:[[-72,12,8],[-1,0,0]],cabcrunch:[[0,196,86],[0,0,1]],chop:[[-105,192,10],[-1,0,0]],cabover:[[0,118,-96],[0,0,-1]]};
+const flyTowers={lowfly:[100,177,-32],upfly:[99,8,-30],midfly:[99,137,-30]};
+function furniture(id){
+ scene(()=>{
+  if(towers[id]){
+   const [p,out]=towers[id];
+   if(['lat','close','underlat'].includes(id)){bar(p,[0,199,72],2.6,frameTone);tower([0,199,72],out)}else tower(p,out)
+  }
+  if(flyTowers[id])for(let i of side){const [x,y,z]=flyTowers[id];tower([i*x,y,z],[i,0,0])}
+  if(['bbbench','pausebench','bbclose','bbincline'].includes(id))rack(-76,id=='bbincline'?140:112,id=='bbincline'?128:104);
+  if(['bbsquat','frontsq'].includes(id))rack(-38,196,138);
+  if(id=='bbpress')rack(-38,196,130);
+  if(id=='band')bar([0,0,99],[0,200,99],3,frameTone);
+ })
+}
+
+// Each pose returns hips (o), torso lean (a), and where hands and feet go.
+// t runs 0 to 1 through the rep. Lengths are centimetres.
+const lerp=(a,b,t)=>a+(b-a)*t;
+const dirYZ=q=>[0,-cos(q*D),sin(q*D)];
+const footAngle=(k,h)=>Math.atan2(-(h[2]-k[2]),-(h[1]-k[1]))/D;
+const stand=(x=13,z=0)=>i=>({h:[i*x,9.27,z]});
+const split=(front=20,back=-22)=>i=>i==1?{h:[12,9.27,front]}:{h:[-12,heelHeight(24),back+heelTravel(24)],r:24};
+const sit=(x=16,z=47)=>i=>({h:[i*x,9.27,z]});
+const straightLine=(a,z0,x=10)=>{const ank=[0,heelHeight(a),z0+heelTravel(a)];return {a,o:vadd(ank,up(a),sqrt(92**2-(x-9)**2)),legs:i=>({h:[i*x,ank[1],ank[2]],r:a,straight:true})}};
+const kneelLegs=(o,z=-46)=>i=>({h:[i*11,9,z],r:88});
+const bells=(i,s)=>({e:vadd(s,[i*3,-31.6,1]),w:vadd(s,[i*5,-64,3]),db:Z});
+function seatGear(B,back=true){pad([0,40,-13],[0,40,26],17,4,rubber);bar([0,0,6],[0,37,6],4,frameTone);pad([-22,2,6],[22,2,6],4,2,frameTone,Y);if(back)pad(B(0,2,-16),B(0,68,-16),16,4,rubber)}
+function overheadLever(w,i,top){bar(vadd(w,Y,-9),vadd(w,Y,9),2,rubber);bar(vadd(w,Y,9),[w[0],top,w[2]],1.8,steel);bar([w[0],top,w[2]],[i*20,top,-6],2.2,frameTone)}
+const benchAcross=(y,z,wide=44)=>{pad([-wide,y,z],[wide,y,z],4.5,13,rubber,Y);for(let i of side)bar([i*(wide-8),0,z],[i*(wide-8),y-4,z],3,frameTone)};
+const matGear=()=>pad([0,1,-108],[0,1,108],36,1.4,[72,83,99]);
+const plate=(c,axis,r=17)=>{const a=unit(axis);bar(vadd(c,a,-3.5),vadd(c,a,3.5),r,rubber,34,abs(a[0])>.8?Y:X);bar(vadd(c,a,-3.7),vadd(c,a,3.7),r*.36,accent,20,abs(a[0])>.8?Y:X)};
+
+const poses={
+ // chest
+ pecdeck:{view:[-24,24],pose:t=>{const q=(5+93*t)*D;return {o:[0,56,0],a:-4,legs:sit(),
+  arms:(i,s)=>{const e=vadd(s,[i*32*cos(q),-3,32*sin(q)]);return {e,w:vadd(e,unit([i*cos(q+.25),.04,sin(q+.25)]),32.5)}},
+  gear:(B,j)=>{seatGear(B);for(let i of side)overheadLever(j[i].wrist,i,150);scene(()=>{bar([0,0,-30],[0,190,-30],4,frameTone);bar([-22,150,-28],[22,150,-28],3,frameTone,12,Y)})}}}},
+ dip:{view:[-62,8],top:true,trail:'shoulder',pose:t=>{const b=1-t,a=10+16*b,o=[0,123-31*b,-9-8*b];return {o,a,
+  legs:i=>{const k=[i*10,o[1]-45,o[2]+9];return {k,h:vadd(k,[0,-14,-43.8]),r:72}},
+  arms:i=>({w:[i*27,109,2],pole:[i*.25,0,-1],grip:Z}),
+  gear:()=>{for(let i of side){bar([i*27,107,-30],[i*27,107,34],2,steel);bar([i*27,0,34],[i*27,107,34],2.8,frameTone);bar([i*27,0,-30],[i*27,107,-30],2.8,frameTone);pad([i*27,3,-44],[i*27,3,48],4,3,frameTone)}}}}},
+ pushup:{view:[-58,9],top:true,trail:'shoulder',pose:t=>({...straightLine(88-16.7*t,-95),arms:i=>({w:[i*27,5,66],pole:[i*.8,.35,-1],open:'flat'}),gear:matGear})},
+ // back
+ pullup:{view:[-148,8],trail:'shoulder',pose:t=>{const o=[0,96+44*t,-5];return {o,a:-3,legs:i=>{const k=[i*10,o[1]-46,o[2]+2];return {k,h:vadd(k,[0,-4,-45.8]),r:80}},
+  arms:i=>({w:[i*35,208,0],pole:[i*.6,-1,-.25],grip:X}),
+  gear:()=>{bar([-52,208,0],[52,208,0],1.8,steel,14,Y);pad([0,o[1]-55,-40],[0,o[1]-55,12],18,4,rubber);bar([0,o[1]-59,-14],[44,o[1]-59,-14],2.5,steel);scene(()=>{for(let i of side)bar([i*54,0,0],[i*54,212,0],3.2,frameTone);tower([0,208,34],[0,0,1])})}}}},
+ mrow:{view:[-122,16],pose:t=>({o:[0,56,0],a:9,legs:sit(17,44),arms:(i)=>({w:[i*(21+4*t),100-10*t,69-48*t],pole:[i*.4,-.2,-1]}),
+  gear:(B,j)=>{seatGear(B,false);pad(B(0,20,21),B(0,48,20),13,4,rubber);bar(B(0,30,23),[0,60,58],3,frameTone);for(let i of side){const w=j[i].wrist;bar(vadd(w,Y,-8),vadd(w,Y,8),2,rubber);bar(vadd(w,Y,-8),[i*24,26,72],2.2,steel)}scene(()=>tower([0,60,84],[0,0,1]))}})},
+ tbar:{view:[-112,16],pose:t=>{const w0=[0,57+36*t,17-10*t],pivot=[0,8,-96],d=unit(sub(w0,pivot)),end=vadd(w0,d,34);return {o:[0,90,-26],a:55,legs:stand(19,-2),arms:i=>({w:[i*10,w0[1],w0[2]],pole:[i*.3,.2,-1]}),
+  gear:()=>{bar(pivot,vadd(end,d,8),2,steel);bar(vadd(w0,X,-15),vadd(w0,X,15),1.9,rubber,14,Y);plate(end,d,18);pad([0,4,-106],[0,4,-90],9,4,frameTone)}}}},
+ onerow:{zoneSide:1,view:[62,14],single:1,pose:t=>({o:[0,93,-20],a:75,legs:i=>i==1?{h:[26,9.27,-22]}:{k:[-10,48,-15],h:[-10,47,-61],r:85},
+  arms:i=>i==1?{w:[25,43+45*t,30-30*t],pole:[.15,.3,-1],db:Z}:{w:[-20,44,30],pole:[-.2,0,-1],open:'flat'},
+  gear:()=>{pad([-14,38,-68],[-14,38,52],15,4,rubber);for(let z of [-52,38])bar([-14,0,z],[-14,34,z],3.4,frameTone)}})},
+ backext:{view:[-84,8],trail:'shoulder',pose:t=>{const o=[0,86,0],a=122-76*t;return {o,a,legs:i=>({h:[i*11,86-64.6,-65],r:45,straight:true}),
+  arms:(i,s,B)=>({w:B(-i*7,38,17),pole:[i*.8,-.6,.4],open:true}),
+  gear:()=>{const f=front(45),d=up(45),at=(x,y,z)=>vadd(vadd([x,86,0],d,y),f,z);pad(at(0,-32,15),at(0,-5,15),21,4,rubber);bar(at(0,-20,18),[0,4,18],3.4,frameTone);pad([0,4,-86],[0,4,44],5,3,frameTone);pad(at(-16,-93,9),at(16,-93,9),3.6,3.6,rubber,Y);bar([0,4,-60],[0,86-66,-58],3,frameTone)}}}},
+ shrug:{view:[-152,9],trail:'wrist',pose:t=>({o:[0,100,0],a:2,lift:6.5*t,legs:stand(),arms:bells})},
+ bbshrug:{view:[-150,9],trail:'wrist',pose:t=>({o:[0,100,0],a:3,lift:6.5*t,legs:stand(),arms:(i,s)=>({e:vadd(s,[i*3,-31.7,2]),w:vadd(s,[i*7,-63.5,10])}),gear:(B,j)=>olympicBar(j[1].wrist,false,17)})},
+ // shoulders
+ mpress:{view:[-36,10],pose:t=>({o:[0,56,0],a:-7,legs:sit(),arms:(i,s)=>({w:[i*(31-9*t),109+56*t,14-9*t],pole:[i*.7,-1,.15],grip:Z}),
+  gear:(B,j)=>{seatGear(B);for(let i of side){const w=j[i].wrist;bar(vadd(w,Z,-9),vadd(w,Z,9),2,rubber);bar(vadd(w,Z,-9),[i*36,118,-34],2.4,steel)}scene(()=>{for(let i of side)bar([i*36,0,-34],[i*36,150,-34],3,frameTone);bar([-36,148,-34],[36,148,-34],3,frameTone,12,Y)})}})},
+ arnold:{view:[-26,8],pose:t=>({o:[0,56,0],a:-7,legs:sit(),arms:(i)=>({w:[i*(10+7*t+20*sin(Math.PI*t)),112+53*t,23-21*t],pole:[i*(.15+1.1*sin(Math.PI*min(1,t*1.2+.1))),-1,.6*(1-t)],db:unit([1-.0*t,0,i*.25*(1-t)])}),gear:B=>seatGear(B)})},
+ landmine:{view:[-44,10],pose:t=>{const q=(53+17*t)*D,at=r=>[0,6+r*sin(q),115-r*cos(q)];return {o:[0,98,-2],a:7,legs:split(16,-28),arms:i=>({w:[i*4,at(160)[1],at(160)[2]],pole:[i*.5,-1,-.1],grip:X}),
+  gear:()=>{bar(at(0),at(182),2.2,steel);plate(at(174),sub(at(2),at(1)),17);pad([0,4,106],[0,4,124],9,4,frameTone)}}}},
+ cabraise:{zoneSide:1,pinSide:1,view:[-14,8],single:1,pose:t=>{const q=(6+78*t)*D;return {o:[0,99,0],a:2,legs:stand(),arms:(i,s)=>i==1?{e:vadd(s,[32*sin(q),-32*cos(q),5]),w:vadd(s,[64*sin(q),-64*cos(q),9+8*(1-t)])}:{w:[-24,108,6],pole:[-1,0,-.4],open:true},
+  gear:(B,j)=>{const w=j[1].wrist;bar(w,[-72,12,8],.9,sole);bar(vadd(w,Z,-6),vadd(w,Z,6),1.8,rubber)}}}},
+ revpec:{view:[-150,20],pose:t=>{const q=(86-94*t)*D;return {o:[0,56,0],a:4,legs:sit(18,40),arms:(i,s)=>{const e=vadd(s,[i*32*cos(q),-1,32*sin(q)]);return {e,w:vadd(e,unit([i*cos(q+.18),0,sin(q+.18)]),32.7)}},
+  gear:(B,j)=>{seatGear(B,false);pad(B(0,16,20),B(0,50,20),14,4,rubber);for(let i of side){const w=j[i].wrist;bar(vadd(w,Y,-8),vadd(w,Y,9),2,rubber);bar(vadd(w,Y,9),[i*20,w[1]+36,8],2,steel)}scene(()=>{bar([0,0,48],[0,190,48],4,frameTone);bar([0,142,8],[0,142,48],3.4,frameTone);bar([-22,142,8],[22,142,8],3,frameTone,12,Y)})}}}},
+ // legs
+ hack:{view:[-68,10],top:true,trail:'hip',pose:t=>{const b=1-t,rail=up(-28),o=vadd([0,98,6],rail,-42*b);return {o,a:-28,legs:i=>({h:[i*17,20,46],r:-20,track:i*(17+3*b)}),arms:(i,s,B)=>({w:B(i*27,51,13),pole:[i*.5,-1,.2]}),
+  gear:B=>{pad(B(0,-6,-16),B(0,66,-16),19,4,rubber);for(let i of side){pad(B(i*17,58,-12),B(i*17,58,10),6,4,rubber);bar(vadd([i*25,98,6],rail,-95),vadd([i*25,98,6],rail,95),2.6,frameTone)}pad([0,6,34],[0,18,70],32,3,steel)}}}},
+ frontsq:{view:[-48,10],top:true,trail:'hip',pose:t=>{const b=1-t,a=4+14*b,o=[0,100-44*b,10-51*sin(a*D)-12*cos(a*D)];return {o,a,legs:i=>({h:[i*18,9.27,0],track:i*(16+4*b)}),arms:(i,s,B)=>({w:B(i*25,52,13),pole:[i*.15,.15,1],grip:X}),gear:(B,j)=>olympicBar(j[1].wrist,false,18)}}},
+ lunge:{view:[62,9],pinSide:'lead',top:true,alt:true,trail:'hip',pose:(t,other)=>{const b=1-t,back=other?1:-1;return {o:[0,99-34*b,-28*b],a:9*b,legs:i=>i==back?{h:[i*11,heelHeight(58*b)+8*sin(Math.PI*b),-76*b+heelTravel(58*b)],r:58*b}:{h:[i*11,9.27,0]},arms:bells}}},
+ bulg:{zoneSide:1,view:[62,10],pinSide:1,top:true,trail:'hip',pose:t=>{const b=1-t;return {o:[0,93-30*b,-8-3*b],a:6+10*b,legs:i=>i==1?{h:[12,9.27,22]}:{h:[-12,54,-62],r:98},arms:bells,gear:()=>benchAcross(41,-72,34)}}},
+ stepup:{zoneSide:1,view:[60,10],pinSide:1,trail:'hip',pose:t=>{const u=t;return {o:[0,96+42*u,-6+36*u],a:13*(1-u),legs:i=>i==1?{h:[11,49.3,30]}:{h:[-11,9.27+40*u,-6+36*u],r:26*(1-u)*min(1,u*5)},arms:bells,gear:()=>pad([0,20,6],[0,20,56],28,20,stackTone)}}},
+ lcurl:{view:[-72,14],trail:'ankle',pose:t=>{const q=(4+108*t)*D;return {o:[0,66,0],a:90,legs:i=>{const k=[i*10,62,-45.5];return {k,h:vadd(k,[0,46*sin(q),-46*cos(q)])}},arms:i=>({w:[i*19,46,72],pole:[i,-.3,-.2]}),
+  gear:(B,j)=>{pad([0,48,-40],[0,48,78],17,4,rubber);bar([0,0,30],[0,44,30],4,frameTone);bar([0,0,-20],[0,44,-20],4,frameTone);pad([0,3,-44],[0,3,70],6,3,frameTone);const n=[0,cos(q),sin(q)],at=vadd(mix(j[1].knee,j[1].ankle,.86),n,9.5);bar([-23,at[1],at[2]],[23,at[1],at[2]],5.5,rubber,16,Y);bar([25,at[1],at[2]],[25,60,-45],2.4,steel);for(let i of side)bar([i*19,44,64],[i*19,44,80],2,rubber)}}}},
+ hipthrust:{view:[-34,22],trail:'hip',pose:t=>{const a=-55-37*t,o=vadd([0,50,-49],up(a),-49);return {o,a,legs:i=>({h:[i*15,9.27,43]}),arms:(i,s,B)=>({w:B(i*30,-1,17),pole:[i*.9,-.3,-.2],grip:X}),gear:(B,j)=>{olympicBar(j[1].wrist,false,19,true);benchAcross(36,-60,42)}}}},
+ abmach:{view:[-38,26],trail:'knee',pose:t=>thighMachine(3+36*t,1)},
+ admach:{view:[-14,30],trail:'knee',pose:t=>thighMachine(38-35*t,-1)},
+ mcalf:{view:[-140,9],trail:'ankle',pose:t=>{const r=-12+40*t,o=[0,100+heelHeight(r)-9.27+12,heelTravel(r)];return {o,a:0,legs:i=>({h:[i*12,heelHeight(r)+12,heelTravel(r)],r}),arms:(i,s,B)=>({w:B(i*24,50,17),pole:[i*.5,-1,.2]}),
+  gear:B=>{pad([-28,6,16],[28,6,16],6,8,frameTone,Y);for(let i of side){pad(B(i*17,60,-10),B(i*17,60,12),6.5,4,rubber);bar(B(i*17,60,12),B(i*17,60,44),2.6,steel)}scene(()=>tower([0,B(0,60)[1],40],[0,0,1]))}}}},
+ // arms
+ preacher:{view:[-70,9],pose:t=>({o:[0,56,0],a:13,legs:sit(21,42),arms:(i,s)=>{const e=vadd(s,unit([-i*.1,-.75,.66]),32),w=vadd(e,dirYZ(54+108*t),33);return {e,w}},
+  gear:(B,j)=>{olympicBar(j[1].wrist,true,10);const s=j[1].shoulder,e=j[1].elbow,n=[0,-.66,-.75],line=f=>{const p=vadd(mix(s,e,f),n,9);return [0,p[1],p[2]]};pad(line(.35),line(1.25),25,4,rubber);bar(line(.9),[0,3,34],3.4,frameTone);pad([0,40,-13],[0,40,16],15,4,rubber);bar([0,0,0],[0,37,0],3.6,frameTone);pad([0,3,-18],[0,3,52],5,3,frameTone)}})},
+ cabover:{view:[-66,8],pose:t=>{const q=(-112+124*t)*D;return {o:[0,96,0],a:24,legs:split(26,-30),arms:(i,s,B,U,F)=>{const e=B(i*15,79,9);return {e,w:vadd(vadd(vadd(e,U,32.5*cos(q)),F,32.5*sin(q)),X,-i*5)}},
+  gear:(B,j)=>{const m=mix(j[1].wrist,j[-1].wrist,.5),knot=vadd(m,unit(sub([0,118,-96],m)),13);for(let i of side)bar(j[i].wrist,knot,1.6,rubber);bar(knot,[0,118,-96],.8,sole)}}}},
+ // core
+ plank:{view:[-68,14],hold:true,pose:t=>({...straightLine(82.7-.5*t,-95),arms:(i,s)=>({e:[i*19,6,s[2]+1],w:[i*13,5.5,s[2]+33.4],open:'fist'}),gear:matGear})},
+ sideplank:{pinSide:-1,view:[8,12],hold:true,pose:t=>{const psi=(72.4+.8*t)*D,c=cos(psi),n=sin(psi),turn=v=>[v[0]*c-v[1]*n,v[0]*n+v[1]*c,v[2]],pivot=[-9,5,0],floor=[62,4,0];
+  const xf=p=>vadd(turn(sub(p,pivot)),floor),inv=p=>{const q=sub(p,floor);return vadd([q[0]*c+q[1]*n,-q[0]*n+q[1]*c,q[2]],pivot)};
+  return {o:[0,100,0],a:0,legs:i=>({h:[i*5,9.27,i*4]}),rot:turn,xf,arms:(i,s)=>{if(i==1)return {w:[26,106,8],pole:[1,.1,-.4],open:true};const top=xf(s),e=[top[0]-2,5.5,0];return {e:inv(e),w:inv(vadd(e,Z,33)),open:'fist'}},gear:()=>pad([-100,1,0],[100,1,0],1.4,36,[72,83,99],Y)}}},
+ cabcrunch:{view:[-68,10],trail:'shoulder',pose:t=>({o:[0,54,0],a:14+64*t,legs:kneelLegs(),arms:(i,s,B)=>({w:B(i*9,64,15),pole:[i*.5,-.6,.8]}),
+  gear:(B,j)=>{const knot=B(0,76,20);for(let i of side)bar(j[i].wrist,knot,1.6,rubber);bar(knot,[0,196,86],.8,sole);pad([0,1,-66],[0,1,30],26,1.6,[72,83,99])}})},
+ kneeraise:{view:[-58,6],trail:'knee',pose:t=>({o:[0,96,0],a:-3+6*t,legs:i=>{const f=4+98*t,k=vadd([i*9,96,0],dirYZ(f),46);return {k,h:vadd(k,dirYZ(f-8-88*t),46)}},arms:i=>({w:[i*25,208,-2],pole:[i*.5,-.4,-.3],grip:X}),
+  gear:()=>{bar([-52,208,-2],[52,208,-2],1.8,steel,14,Y);scene(()=>{for(let i of side)bar([i*54,0,-2],[i*54,212,-2],3.2,frameTone)})}})},
+ chop:{view:[22,14],pose:t=>({o:[0,97,0],a:4+8*t,twist:-42+84*t,legs:stand(24),arms:i=>({w:[i*4,163-59*t,51-10*t],pole:[i*.6,-1,-.1],grip:Y}),gear:(B,j)=>bar(mix(j[1].wrist,j[-1].wrist,.5),[-105,192,10],.9,sole)})},
+ rollout:{view:[-72,10],pose:t=>{const q=(6+42*t)*D,o=[0,11+45.5*cos(q),45.5*sin(q)];return {o,a:75+9*t,legs:i=>({k:[i*10,10.5,0],h:[i*10,9,-46],r:88}),arms:(i,s)=>({w:[i*7,12,s[2]+sqrt(max(0,63.5**2-(s[1]-12)**2-13**2))],pole:[i*.3,-.2,-1],grip:X}),
+  gear:(B,j)=>{const w=j[1].wrist;bar([-15,w[1],w[2]],[15,w[1],w[2]],1.8,rubber,14,Y);bar([-2.5,w[1],w[2]],[2.5,w[1],w[2]],11,iron,30,Y);bar([-2.8,w[1],w[2]],[2.8,w[1],w[2]],4,accent,20,Y);pad([0,.5,-62],[0,.5,24],24,1,[72,83,99])}}}},
+ carry:{view:[-42,8],linear:true,alt:true,trail:'',pose:(t,other)=>({o:[0,99-2*cos(t*Math.PI)**2,0],a:2,legs:i=>walkLeg(i,t,other),arms:bells})},
+ revcrunch:{view:[-72,14],trail:'knee',pose:t=>{const a=-90-9*t,o=[0,14+7*t,0];return {o,a,legs:i=>{const f=(82+48*t)*D,k=[i*9,o[1]+46*sin(f),46*cos(f)],g=(-4+30*t)*D;return {k,h:vadd(k,[0,46*sin(g),46*cos(g)])}},arms:i=>({w:[i*26,5,12],pole:[i,0,0],open:'flat'}),gear:matGear}}},
+ // floor circuit
+ climb:{view:[-66,14],alt:true,trail:'',pose:(t,other)=>{const base=straightLine(71.3,-95),d=other?-1:1;return {...base,legs:i=>{const l=base.legs(i);return i==d?{h:[i*10,lerp(l.h[1],23,t)+5*sin(Math.PI*t),lerp(l.h[2],base.o[2]-6,t)],r:71}:l},arms:i=>({w:[i*21,5,62],pole:[i*.4,0,-1],open:'flat'}),gear:matGear}}},
+ taps:{view:[-46,18],alt:true,trail:'',pose:(t,other)=>{const base=straightLine(71.3,-95,19),d=other?-1:1;return {...base,arms:(i,s)=>i==d?{w:[lerp(i*21,-i*13,t),lerp(5,s[1]-7,t),lerp(62,s[2]+11,t)],pole:[i,-.4,.2],open:t<.15?'flat':true}:{w:[i*21,5,62],pole:[i*.4,0,-1],open:'flat'},gear:matGear}}},
+ bear:{view:[-58,16],alt:true,trail:'',pose:(t,other)=>{const d=other?-1:1;return {o:[0,54,-20],a:75,legs:i=>({h:[i*10,20+(i==-d?7*t:0),-46+(i==-d?10*t:0)],r:62}),arms:i=>({w:[i*20,5+(i==d?9*t:0),30+(i==d?14*t:0)],pole:[i*.4,0,-1],open:'flat'}),gear:matGear}}},
+ thrust:{view:[-68,12],trail:'',pose:t=>{const p=straightLine(71.3,-95),foot=p.legs(1).h;return {o:[0,lerp(50,p.o[1],t),lerp(14,p.o[2],t)],a:lerp(65,71.3,t),legs:i=>({h:[i*lerp(15,10,t),lerp(16,foot[1],t)+6*sin(Math.PI*t),lerp(20,foot[2],t)],r:lerp(32,71.3,t),track:i*lerp(28,10,t)}),arms:i=>({w:[i*21,5,62],pole:[i*.4,0,-1],open:'flat'}),gear:matGear}}},
+ bmarch:{view:[-76,14],alt:true,trail:'',pose:(t,other)=>{const d=other?-1:1;return {o:[0,14+49*sin(26*D),-49+49*cos(26*D)],a:-116,st:1,legs:i=>i==d?{h:[i*13,10.9+36*t,36-2*t],r:-14*t}:{h:[i*13,10.9,36]},arms:i=>({w:[i*27,5.8,14],pole:[i,0,0],open:'flat'}),gear:matGear}}},
+ // conditioning
+ rower:{view:[-80,10],trail:'',pose:t=>{const o=[0,40,20-46*t];return {o,a:26-42*t,legs:i=>({h:[i*10,29,60],r:-32}),arms:(i,s)=>({w:[i*(8+3*t),lerp(74,68,t),lerp(101,-19,t)],pole:[i*.35,-.4,-1],grip:X}),
+  gear:(B,j)=>{const w=j[1].wrist;bar([-19,w[1],w[2]],[19,w[1],w[2]],1.8,rubber,14,Y);bar([0,w[1],w[2]],[0,58,122],.8,sole);bar([0,24,-72],[0,24,112],4,frameTone);pad([0,29,o[2]-10],[0,29,o[2]+12],15,3,rubber);pad([-22,20,68],[22,20,68],3,11,frameTone,Y);bar([-6,46,130],[6,46,130],27,stackTone,36,Y);bar([-6.4,46,130],[6.4,46,130],8,accent,22,Y);bar([0,3,-72],[0,24,-72],3,frameTone);bar([0,3,128],[0,24,110],3,frameTone);pad([-20,3,128],[20,3,128],5,3,frameTone,Y)}}}},
+ swing:{view:[-72,8],pose:t=>{const a=60*(1-t),o=[0,99-9*(1-t),-26*(1-t)],q=-22+104*t;return {o,a,legs:stand(21),arms:(i,s)=>({w:[i*3.6,s[1]-62*cos(q*D),s[2]+62*sin(q*D)],pole:[i*.4,-.2,-.6],grip:X}),
+  gear:(B,j)=>{const w=j[1].wrist,d=dirYZ(q),c=[0,w[1]+d[1]*15,w[2]+d[2]*15];ball(c,10,rubber,10,10);bar([-7,w[1],w[2]],[7,w[1],w[2]],1.8,steel,14,Y);for(let i of side)bar([i*7,w[1],w[2]],vadd(c,X,i*6),1.8,steel)}}}},
+ // warm-up
+ legswing:{zoneSide:1,view:[70,8],pinSide:1,single:1,trail:'',pose:t=>({o:[0,100,0],a:2,legs:i=>{if(i==-1)return {h:[-13,9.27,0]};const q=-24+72*t,k=vadd([9,100,0],dirYZ(q+3),46);return {k,h:vadd(k,dirYZ(q-6),45.9)}},arms:i=>i==-1?{w:[-50,104,14],pole:[-.4,-1,-.4]}:{w:[27,110,4],pole:[1,0,-.4],open:true},gear:()=>scene(()=>{bar([-52,0,14],[-52,150,14],2.8,frameTone);pad([-52,2,-10],[-52,2,38],10,2,frameTone)})})},
+ armcirc:{view:[-46,8],linear:true,trail:'',pose:t=>({o:[0,100,0],a:0,legs:stand(),arms:(i,s)=>{const q=t*2*Math.PI,d=unit([i*(.22+.2*abs(sin(q))),-cos(q),sin(q)]);return {e:vadd(s,d,32),w:vadd(s,d,64.6),open:true}}})},
+ bandpull:{view:[-152,16],pose:t=>{const q=(80-74*t)*D;return {o:[0,100,0],a:0,legs:stand(),arms:(i,s)=>{const d=unit([i*cos(q),-.04,sin(q)]);return {e:vadd(s,d,32),w:vadd(s,d,64.6)}},gear:(B,j)=>bar(j[-1].wrist,j[1].wrist,1.3,[108,203,206])}}},
+ lungetwist:{view:[52,14],pinSide:1,trail:'',pose:t=>({o:[0,46,-4],a:62,legs:i=>i==1?{h:[15,9.27,34],track:17}:{h:[-11,heelHeight(64),-104+heelTravel(64)],r:64},arms:(i,s)=>i==-1?{w:[-20,6,s[2]+4],pole:[-.4,0,-1],open:'flat'}:{e:vadd(s,unit([lerp(-.1,.45,t),lerp(-1,.9,t),lerp(.15,-.15,t)+.6*sin(Math.PI*t)]),32),w:vadd(s,unit([lerp(-.1,.45,t),lerp(-1,.9,t),lerp(.15,-.15,t)+.6*sin(Math.PI*t)]),lerp(63.6,64.5,t)),open:true},gear:matGear})},
+ ankle:{zoneSide:1,view:[68,9],pinSide:1,trail:'knee',pose:t=>halfKneel(-5+16*t,7,i=>({w:[i==1?16:3,60,37+9*t],pole:[i*.6,-1,-.4],open:true}))},
+ // stretches
+ schest:{view:[-34,10],stretch:true,trail:'',pose:t=>({o:[0,98,-6+15*t],a:3,legs:split(24,-30),arms:(i,s)=>{const e=vadd(s,unit([i*30,1,-5-s[2]]),32);return {e,w:vadd(e,[0,33,0]),open:true}},gear:()=>{for(let i of side)pad([i*51,0,-14],[i*51,214,-14],4,7,frameTone);pad([-54,216,-14],[54,216,-14],5,7,frameTone,Y)}})},
+ slat:{view:[-72,14],stretch:true,trail:'',pose:t=>({o:[0,lerp(52,38,t),lerp(-8,-28,t)],a:lerp(84,101,t),legs:i=>({h:[i*14,9,-40],r:88}),arms:(i,s)=>({w:[i*17,6,s[2]+sqrt(max(0,63**2-(s[1]-6)**2-9))],pole:[i*.3,.6,-1],open:'flat'}),gear:matGear})},
+ sshoulder:{zoneSide:1,pinSide:1,view:[-14,8],stretch:true,trail:'',pose:t=>({o:[0,100,0],a:0,legs:stand(),arms:(i,s)=>{const e1=vadd(s,unit([lerp(-.2,-.8,t),-.03,lerp(1,.62,t)]),32);if(i==1)return {e:e1,w:vadd(e1,unit([-1,0,lerp(.5,.1,t)]),33),open:true};const e=vadd([20,149,0],unit([lerp(-.2,-.8,t),-.03,lerp(1,.62,t)]),32);return {w:vadd(e,[-3,-5,7]),pole:[-.7,-1,.3],open:true}}})},
+ stri:{zoneSide:1,pinSide:1,view:[-150,10],stretch:true,trail:'',pose:t=>({o:[0,100,0],a:0,legs:stand(),arms:(i,s)=>{const e=[20-6*t,180.6,3-5*t];if(i==1)return {e,w:vadd(e,unit([lerp(-.1,-.35,t),-1,-.42]),33),open:true};return {w:vadd(e,[-4,3,-1]),pole:[-1,.5,-.1],open:true}}})},
+ sbi:{zoneSide:1,pinSide:1,view:[40,10],stretch:true,trail:'',pose:t=>({o:[0,99,0],a:0,legs:split(16,-22),arms:(i,s)=>{if(i==-1)return {e:vadd(s,[-3,-31.8,2]),w:vadd(s,[-5,-64,6]),open:true};const d=unit([.5,-.12,lerp(-.25,-.85,t)]);return {e:vadd(s,d,32),w:vadd(s,d,64.6),open:true}},gear:()=>pad([57,0,-62],[57,200,-62],4,8,frameTone)})},
+ squad:{zoneSide:1,view:[70,8],pinSide:1,stretch:true,trail:'',pose:t=>({o:[0,100,0],a:0,legs:i=>{if(i==-1)return {h:[-12,9.27,0]};const k=vadd([9,100,0],dirYZ(-3*t),46);return {k,h:vadd(k,dirYZ(-lerp(128,152,t)),46)}},arms:(i,s,B)=>{if(i==-1)return {w:[-26,128,46],pole:[-.4,-1,-.4]};const k=vadd([9,100,0],dirYZ(-3*t),46),h=vadd(k,dirYZ(-lerp(128,152,t)),46);return {w:vadd(h,[5,3,3]),pole:[.4,0,-1]}},gear:()=>scene(()=>{bar([-28,0,50],[-28,150,50],2.8,frameTone);pad([-28,2,30],[-28,2,70],10,2,frameTone)})})},
+ sham:{zoneSide:1,view:[112,8],pinSide:1,stretch:true,trail:'shoulder',pose:t=>({o:[0,96-3*t,-4-10*t],a:8+42*t,legs:i=>i==1?{h:[11,9.27,22-1*t],r:-22}:{h:[-13,9.27,-2],track:-14},arms:(i,s)=>({w:[i==1?0:-18,lerp(90,73,t),lerp(14,15,t)],pole:[i*.7,.2,-.8],open:true})})},
+ ship:{zoneSide:-1,view:[74,8],pinSide:1,stretch:true,trail:'',pose:t=>halfKneel(-4+17*t,-2,(i,s,B)=>({w:B(i*17,6,8),pole:[i,0,-.6],open:true}))},
+ sglute:{zoneSide:1,pinSide:1,view:[-48,20],stretch:true,trail:'',pose:t=>{const f=(84+24*t)*D,kL=[-9,14+46*sin(f),46*cos(f)],g=(2+14*t)*D;return {o:[0,14,0],a:-90,legs:i=>i==-1?{k:kL,h:vadd(kL,[0,46*sin(g),46*cos(g)])}:{h:vadd(kL,[-3,9,4]),pole:[1,.25,.15],r:-70},arms:i=>({w:[-9+i*8,14+27*sin(f),27*cos(f)-8],pole:[i,.3,0],open:true}),gear:matGear}}},
+ scalf:{zoneSide:-1,pinSide:-1,view:[-80,8],stretch:true,trail:'',pose:t=>({o:[0,92-2*t,-5+7*t],a:17,legs:i=>i==1?{h:[12,9.27,20]}:{h:[-12,9.27,-39]},arms:i=>({w:[i*20,142,60],pole:[i*.3,-1,-.3],open:'wall'}),gear:()=>pad([0,0,68],[0,206,68],46,3,frameTone)})},
+ scobra:{view:[-70,12],stretch:true,trail:'shoulder',pose:t=>({o:[0,13,0],a:87-37*t,legs:i=>({k:[i*10,9.5,-45.8],h:[i*10,9,-91.6],r:92}),arms:(i,s)=>({w:[i*23,5,lerp(38,42,t)],pole:[i*.25,.4,-1],open:'flat'}),gear:matGear})},
+ sadd:{view:[-18,20],stretch:true,trail:'',pose:t=>({o:[0,14,0],a:2+22*t,legs:i=>({h:[i*4.5,11,29],pole:[i,lerp(.55,.16,t),.1],r:10}),arms:i=>({w:[i*6,18,32],pole:[i,-.1,-.4],open:true}),gear:()=>pad([0,1,-46],[0,1,60],60,1.4,[72,83,99])})}
+};
+function walkLeg(i,t,other){
+ const alt=i==(other?-1:1),c=(alt?1:-1)*cos(t*Math.PI),r=max(0,-c*24);
+ return {h:[i*11,heelHeight(r)+(alt?sin(t*Math.PI)*9:0),c*24],r}
+}
+function thighMachine(open,out){
+ const f=open*D;
+ return {o:[0,56,0],a:-8,legs:i=>{const k=vadd([i*9,56,0],[i*46*sin(f),0,46*cos(f)]);return {k,h:vadd(k,unit([0,-46,4]),46)}},arms:i=>({w:[i*24,50,10],pole:[i*.4,.1,-1],grip:Z}),
+  gear:(B,j)=>{seatGear(B);for(let i of side){const k=j[i].knee,c=vadd(k,[i*out*cos(f)*10,2,-out*sin(f)*10]);pad(vadd(c,Y,-9),vadd(c,Y,9),4,7,rubber);bar(vadd(c,Y,-9),[i*10,30,6],2.2,steel);bar([i*24,40,4],[i*24,50,4],2,frameTone);bar([i*24,50,2],[i*24,50,18],1.8,rubber)}}}
+}
+function halfKneel(z,a,arms){
+ return {o:[0,54,z],a,arms,gear:matGear,legs:i=>i==1?{h:[12,9.27,25]}:{h:[-11,12,-50],r:84}}
+}
+const pose=id=>poses[id]||{};
+
+function poseModel(id,t,other,small,only){
+ detail=small;shapes=[];shapes.joints={};
+ const p=poses[id].pose(t,other);shoulderLift=p.lift||0;shapes.lead=other?-1:1;
+ const {B,U,F,leg,arm}=setupBody(p.o,p.a,[],p.st||0,id,only),J=shapes.joints;
+ let mark=shapes.length;const upper=Array.from({length:mark},(_,n)=>n).filter(n=>n!=1&&n!=2);
+ for(let i of side){
+  const hip=B(i*9,0),l=p.legs(i),h=l.h;
+  const k=l.k||(l.straight?mix(hip,h,.5):l.pole?joint(hip,h,l.pole,46,46):kneePoint(hip,h,l.track??(hip[0]+h[0])/2+i*1.5));
+  leg(i,k,h,l.r??(h[1]<10&&!l.k?0:footAngle(k,h)));
+  const s=B(20*i,49+shoulderLift),g=p.arms(i,s,B,U,F),w=g.w,e=g.e||joint(s,w,g.pole,32,33);
+  mark=shapes.length;gripAxis=g.grip||null;arm(i,e,w,g.db||null,g.open||false);gripAxis=null;
+  for(let n=mark;n<shapes.length;n++)upper.push(n);
+  J[i]={hip,knee:k,ankle:h,shoulder:s,elbow:e,wrist:w}
+ }
+ const upperKeys=['shoulder','elbow','wrist'],legKeys=['quad','ham','calf','soleus','shin','add','glute','outer','flexor'];
+ function move(list,keys,point,dir,isLeg){
+  for(let n of list){const s=shapes[n];s[0]=point(s[0]);for(let c of [1,2,3])s[c]=dir(s[c])}
+  for(let i of side)for(let k of keys)J[i][k]=point(J[i][k]);
+  for(let k in shapes.spots)if(isLeg||!legKeys.includes(k))shapes.spots[k]=shapes.spots[k].map(pair=>pair.map(point));
+  for(let k in shapes.body)shapes.body[k]=point(shapes.body[k])
+ }
+ if(p.twist){
+  const c=cos(p.twist*D),n=sin(p.twist*D),turn=v=>[v[0]*c+v[2]*n,v[1],v[2]*c-v[0]*n];
+  move(upper,upperKeys,v=>vadd(turn(sub(v,p.o)),p.o),turn,false)
+ }
+ if(p.xf)move(shapes.map((_,n)=>n),[...upperKeys,'hip','knee','ankle'],p.xf,p.rot,true);
+ if(p.gear)p.gear(B,J);
+ furniture(id);shoulderLift=0;
+ return shapes
+}
+
+
 function model(id,t,other=false,small=false,only=false){
+ if(poses[id])return poseModel(id,t,other,small,only);
  detail=small;shapes=[];shapes.joints={};
  const has=(...k)=>k.includes(id),ang=a=>a*D, p=t;
  let a=0,o=[0,100,0],act=ex[id].zones.split(' '),seat=has('bentcalf','lat','close','cable','press','legpress','legcurl','shoulder','ext','seatcurl','inccurl','underlat','neutraloh'),sup=has('pausebench','bbbench','bbincline','bbclose','bbtri','pullover','chestfly','bench','incline','skull','closebench'),mat=has('bbbridge','tap','bridge','bug','dog','clam'),bent=has('kick','bbrow','bbrdl','rdl','hinge','row','fly'),squat=has('bbsquat','dbsplit','dbsquat','squat','goblet','pause','split','reach');
@@ -1132,7 +1548,7 @@ function model(id,t,other=false,small=false,only=false){
    let q=(72-72*t)*D;
    e=at(0,32*cos(q-.1),-32*sin(q-.1));w=vadd(e,[0,32*cos(q+.1),-32*sin(q+.1)]);db=up(90+q/D)
   }else if(id=='highrow'){
-   w=at(-7+15*t,-6+t*5,62-t*39);e=joint(s,w,pt(1,-.2,-.1),32,33);
+   w=at(-7+11*t,-4+t*17,62-t*46);e=joint(s,w,pt(1,.1,-.25),32,33);
    let rope=[0,145,w[2]+35-12*(1-t)];bar(w,rope,1.45,rubber);if(i===1)bar(rope,[0,151,126],.8,steel)
   }else if(id=='front'){
    let q=(12+74*t)*D;e=at(2,-32*cos(q),32*sin(q));w=vadd(e,[0,-32*cos(q+.12),32*sin(q+.12)]);db=X
@@ -1218,22 +1634,23 @@ function model(id,t,other=false,small=false,only=false){
   }else if(id=='bentcalf'){w=pt(12,66,26);e=joint(s,w,pt(.32,-1,-.35),32,33);open=true}
   shapes.joints[i]={wrist:w,elbow:e,shoulder:s,hip,knee:k,ankle:h};arm(i,e,w,db,open)
  }
+ furniture(id);
  return shapes
 }
 
 
 // Orthographic software renderer. A depth buffer keeps overlapping joints, cable
 // paths and equipment in order even on browsers without WebGL.
-const views={inccurl:[-50,12],altcurl:[-21,10],underlat:[-129,17],pallof:[-32,17],pausebench:[-31,48],bbbench:[-31,48],bbincline:[-28,50],bbclose:[-62,30],bbsquat:[-51,11],bbrdl:[-63,8],deadlift:[-58,9],bbrow:[-113,21],bbpress:[-41,8],bbcurl:[-43,9],reversecurl:[-45,10],bbtri:[-59,21],bbbridge:[-70,16],chestfly:[-36,35],inclpush:[-71,17],longpull:[-119,13],pullover:[-64,21],highrow:[-140,17],front:[-46,12],cablecurl:[-51,6],overhead:[-125,8],kick:[-109,11],dbsplit:[-55,9],dbsquat:[-36,12],abduct:[161,9],tap:[-61,19],lowfly:[-28,18],band:[-57,9],bentcalf:[-108,8],bench:[-34,47],incline:[-25,42],skull:[-66,22],closebench:[-55,29],press:[-46,13],lat:[-143,13],close:[-139,10],row:[-115,20],fly:[-155,4],cable:[-124,18],legpress:[-79,10],legcurl:[-104,0],ext:[-58,9],goblet:[-40,10],split:[-61,10],rdl:[-114,9],hinge:[-73,7],calf:[-149,8],dbcalf:[-148,9],bridge:[-82,14],bug:[-62,22],dog:[-66,21],box:[-40,7],step:[-15,8],jack:[-16,6],push:[-81,8],rope:[-61,10],shoulder:[-29,9],raise:[-23,8],bike:[-62,9],tread:[-52,10]};
-const viewpoint=id=>views[id]||({overhead:[-137,10],upfly:[-22,20],midfly:[-18,20],neutraloh:[-34,11],bbtri:[-71,11],hammer:[-40,12],rope:[-35,7],push:[-74,8],skull:[-67,17]})[id]||[-32,10],cacheBounds=new Map();
+const views={inccurl:[-50,12],altcurl:[-21,10],underlat:[-129,17],pallof:[-24,31],pausebench:[-31,48],bbbench:[-31,48],bbincline:[-28,50],bbclose:[-62,30],bbsquat:[-51,11],bbrdl:[-63,8],deadlift:[-58,9],bbrow:[-113,21],bbpress:[-41,8],bbcurl:[-43,9],reversecurl:[-45,10],bbtri:[-59,21],bbbridge:[-70,16],chestfly:[-36,35],inclpush:[-71,17],longpull:[-119,13],pullover:[-64,21],highrow:[-140,17],front:[-46,12],cablecurl:[-51,6],overhead:[-125,8],kick:[-109,11],dbsplit:[-55,9],dbsquat:[-36,12],abduct:[161,9],tap:[-61,19],lowfly:[-28,18],band:[-57,9],bentcalf:[-108,8],bench:[-34,47],incline:[-25,42],skull:[-66,22],closebench:[-55,29],press:[-46,13],lat:[-143,13],close:[-139,10],row:[-115,20],fly:[-155,4],cable:[-124,18],legpress:[-79,10],legcurl:[-104,0],ext:[-58,9],goblet:[-40,10],split:[-61,10],rdl:[-114,9],hinge:[-73,7],calf:[-149,8],dbcalf:[-148,9],bridge:[-82,14],bug:[-62,22],dog:[-66,21],box:[-40,7],step:[-15,8],jack:[-16,6],push:[-81,8],rope:[-61,10],shoulder:[-29,9],raise:[-23,8],bike:[-62,9],tread:[-52,10]};
+const viewpoint=id=>poses[id]?.view||views[id]||({overhead:[-137,10],upfly:[-22,20],midfly:[-18,20],neutraloh:[-34,11],bbtri:[-71,11],hammer:[-40,12],rope:[-35,7],push:[-74,8],skull:[-67,17]})[id]||[-32,10],cacheBounds=new Map();
 function camera(id,W,H,yaw,tilt,tiny=false){
  const a=yaw*D,e=tilt*D,R=[cos(a),0,-sin(a)],V=[sin(a)*cos(e),sin(e),cos(a)*cos(e)],T=cross(V,R);
  if(!cacheBounds.has(id)){
   let points=[];
-  const alternating=['bug','tap','dog','step','tread','bike','march','knees','jack','box','dig','altcurl'].includes(id);
+  const alternating=['bug','tap','dog','step','tread','bike','march','knees','jack','box','dig','altcurl'].includes(id)||pose(id).alt;
   for(let other of (alternating?[true,false]:[false]))for(let t of [0,.5,1]){
    let m=model(id,t,other,true);
-   for(const [p,q,x,y,rings] of m){for(let j of [rings[0],rings[rings.length>>1],rings[rings.length-1]]){
+   for(const [p,q,x,y,rings,,,,far] of m){if(far)continue;for(let j of [rings[0],rings[rings.length>>1],rings[rings.length-1]]){
    let c=vadd(p,q,j[0]),l=j[1],s=j[2]??l;points.push(...[vadd(c,x,l),vadd(c,x,-l),vadd(c,y,s),vadd(c,y,-s)])}}
   }cacheBounds.set(id,points)
  }
@@ -1245,6 +1662,12 @@ function camera(id,W,H,yaw,tilt,tiny=false){
 const circleTable={};
 function circle(n,block){let key=n*2+block;if(!circleTable[key])circleTable[key]=Array.from({length:n},(_,i)=>{let r=circ*i/n,c=cos(r),s=sin(r),f=block?(abs(c)**6+abs(s)**6)**(-1/6):1;return [c*f,s*f]});return circleTable[key]}
 let depth,frame,pixels;
+const denseCache=new WeakMap();
+function denser(rings){
+ let out=denseCache.get(rings);if(out)return out;out=[rings[0]];
+ for(let j=1;j<rings.length;j++){const a=rings[j-1],b=rings[j],full=r=>[r[0],r[1],r[2]??r[1],r[3]||0,r[4]||0],A=full(a),C=full(b);for(let f of [1/3,2/3,1])out.push(A.map((v,n)=>v+(C[n]-v)*f))}
+ denseCache.set(rings,out);return out
+}
 function render(ctx,cam,m,tiny=false){
  const {R,T,V,k,cx,cy,W,H}=cam;
  if(!frame||frame.width!=W||frame.height!=H){depth=new Float32Array(W*H);frame=ctx.createImageData(W,H);pixels=frame.data}
@@ -1261,11 +1684,13 @@ function render(ctx,cam,m,tiny=false){
     let z=a[2]+bz*f+cz*g;
     if(z<=depth[j])continue;depth[j]=z;
     let lightness=a[3]+bl*f+cl*g,shine=a[4]+(b[4]-a[4])*f+(c[4]-a[4])*g,o=j*4;
-    if(col===hot||col===assist)lightness=.345+.74*lightness;pixels[o]=col[0]*lightness+shine;pixels[o+1]=col[1]*lightness+shine;pixels[o+2]=col[2]*lightness+shine*1.12;pixels[o+3]=255;
+    if(col===hot||col===assist||col===second||col===stretchBlue)lightness=.345+.74*lightness;pixels[o]=col[0]*lightness+shine;pixels[o+1]=col[1]*lightness+shine;pixels[o+2]=col[2]*lightness+shine*1.12;pixels[o+3]=255;
    }
   }
  }
- for(let [p,q,x,y,rings,col,n,block] of m){
+ for(let [p,q,x,y,rings,col,n,block,far] of m){
+  if(far&&dot(sub(vadd(p,q,.5),[0,100,0]),V)>34&&abs(dot(sub(vadd(p,q,.5),[0,100,0]),R))<75)continue;
+  if(!tiny&&typeof col=='function')rings=denser(rings);
   const cs=circle(n,block),l=hypot(...q)||1,dir=mul(q,1/l);
   let prior=[];
   for(let j=0;j<rings.length;j++){
@@ -1316,6 +1741,8 @@ function atlasPose(id){
  if(['tri','longtri','bi','brach','fore'].includes(k)){y=k=='fore'?118:129;turn=['tri','longtri'].includes(k)?-135:-42;w=75;h=66}
  if(['quad','glute','outer','ham','flexor'].includes(k)){turn={glute:-152,quad:-16,outer:140,ham:168,flexor:-25}[k];y=k=='glute'||k=='outer'?94:80;w=62;h=67}
  if(['calf','soleus'].includes(k)){y=32;w=63;h=55;turn=162}
+ if(k=='lowback'){turn=176;y=122}
+ if(k=='add'){turn=0;y=80;w=62;h=67}
  if(k=='abs'||k=='oblique'){y=126;turn=k=='abs'?-13:-47;w=73;h=55}
  if(['sternal','upper','lowpec'].includes(k)){y=141;w=68;h=43;p=0}
  return {aim:[0,y,0],w,h,turn,p}
@@ -1341,17 +1768,17 @@ function studioCamera(W,H,pose,yaw=pose.turn,tilt=pose.p,scale=1){
 
 // Sample the moving landmark from the rep itself and project it again after every camera change.
 function drawTrail(ctx,c,id,t,other,joints){
- if(['bike','tread','march','step','knees','box','jack','dig','reach'].includes(id))return;
+ if(['bike','tread','march','step','knees','box','jack','dig','reach'].includes(id)||pose(id).trail==='')return;
  if(!trailSet){
   trailSet=[];
   for(let j=0;j<=10;j++)trailSet.push(model(id,j/10,false,true).joints)
  }
- const key=['squat','bbsquat','dbsquat','goblet','pause','split','dbsplit','bridge','bbbridge','hinge','calf','dbcalf'].includes(id)?'hip':['legpress','legcurl','ext','abduct','bug','dog','tap','bentcalf'].includes(id)?'ankle':id=='inclpush'?'shoulder':'wrist';
- const single=['bug','dog','tap','altcurl','abduct'].includes(id);
- let side=single?id=='abduct'?1:other?-1:1:c.V[0]>0?1:-1;
+ const key=pose(id).trail||(['squat','bbsquat','dbsquat','goblet','pause','split','dbsplit','bridge','bbbridge','hinge','calf','dbcalf'].includes(id)?'hip':['legpress','legcurl','ext','abduct','bug','dog','tap','bentcalf'].includes(id)?'ankle':id=='inclpush'?'shoulder':'wrist');
+ const single=['bug','dog','tap','altcurl','abduct'].includes(id)||pose(id).single;
+ let side=pose(id).single?1:single?id=='abduct'?1:other?-1:1:c.V[0]>0?1:-1;
  function point(m){let v=m[side][key];return [c.cx+c.k*dot(c.R,v),c.cy-c.k*dot(c.T,v)]}
  let points=trailSet.map(j=>point(j));
- if(single&&other&&id!='abduct')points=trailSet.map(j=>{
+ if(single&&other&&id!='abduct'&&!poses[id])points=trailSet.map(j=>{
    const v=j[1][key];return point({'-1':{[key]:[-v[0],v[1],v[2]]}})
  });
  const [xx,yy]=point(joints),k=min(3,c.W/ctx.canvas.clientWidth||1.5);
@@ -1368,9 +1795,104 @@ function drawTrail(ctx,c,id,t,other,joints){
  ctx.restore()
 }
 
+// Callouts on the moving figure. Slots are fixed per camera view so the text
+// stays still while the leader lines follow the body.
+let overlay='auto',callSlots={};
+const partTone=['#ff6a3d','#ff5fa2'],helpTone='#ffc165',stretchTone='#6cc3ff',formTone='#73ede0',badTone='#ff7b7b';
+const zoneNote={ant:'front',latd:'side',rear:'back',upper:'top',lowpec:'bottom'};
+function overlayMode(cycles){return overlay=='auto'?(Math.floor(cycles/2)%2?'form':'muscle'):overlay}
+function muscleCallouts(id,m,cam){
+ const c=coach[id],stretching=pose(id).stretch;
+ const row=(k,n,help)=>({points:m.spots[k],text:namesOf[k],sub:stretching?'stretch':help?'assists':'main',tone:stretching?stretchTone:help?helpTone:partTone[min(n,1)]});
+ return [...c.main.map((k,n)=>row(k,n,false)),...c.help.slice(0,3).map((k,n)=>row(k,n,true))].filter(r=>r.points)
+}
+function formCallouts(id,m,cam){
+ const pick=pose(id).pinSide,limb=pick=='lead'?m.lead:pick||(cam.V[0]>0?1:-1);
+ return (pins[id]||[]).map(({at,label,bad})=>({points:[[m.body[at]||m.joints[limb][at]]],text:(bad?'✕ ':'')+label,sub:'',tone:bad?badTone:formTone}))
+}
+function drawCallouts(ctx,cam,items,key,avoid=[]){
+ const u=cam.W/max(1,ctx.canvas.clientWidth),place=p=>[cam.cx+cam.k*dot(cam.R,p),cam.cy-cam.k*dot(cam.T,p)];
+ // a label point is [surface, centre of the limb]; it faces us when that direction does
+ const facing=([p,b])=>b?dot(cam.V,unit(sub(p,b))):1;
+ const size=12.5*u,width=it=>ctx.measureText(it.text+(it.sub?' · '+(it.sub.length<6?'behind':it.sub):'')).width+28*u;ctx.save();ctx.font=`700 ${size}px "DM Sans",sans-serif`;ctx.textBaseline='middle';
+ const stamp=[key.id,key.show,cam.W,cam.H,cam.k,cam.cx,cam.cy,...cam.R,...cam.T].map(v=>typeof v=='number'?v.toFixed(2):v).join();
+ if(callSlots.stamp!=stamp){
+  const slots={},taken=[],wide=cam.W/u>560;
+  // keep clear of the zoom buttons and the Form check button
+  taken.push([0,cam.H-52*u,150*u,cam.H]);if(wide)taken.push([0,0,58*u,96*u]);
+  for(const p of avoid){const [x,y]=place(p);taken.push([x-34*u,y-24*u,x+34*u,y+24*u])}
+  const covered=(x,y,w)=>{let hit=0;for(let a=0;a<=8;a++)for(let b of [-9,0,9]){const px=Math.round(x+w*a/8),py=Math.round(y+b*u);if(depth[px+py*cam.W]>-999)hit++}return hit/27};
+  items.map((it,n)=>{const own=pose(key.id).zoneSide,pick=own&&it.points[1]?(own>0?1:0):it.points[1]&&facing(it.points[1])>facing(it.points[0])?1:0;return {n,pick,at:place(it.points[pick][0]),w:width(it)}})
+  .sort((a,b)=>a.at[1]-b.at[1]).forEach(g=>{
+   let best=null;
+   for(const right of [false,true])for(let y=16*u;y<cam.H-14*u;y+=5*u){
+    const x=right?cam.W-8*u-g.w:8*u;
+    if(taken.some(([l,t,r,b])=>x<r&&x+g.w>l&&y+12*u>t&&y-12*u<b))continue;
+    const cost=covered(x,y,g.w)*420*u+hypot((right?x:x+g.w)-g.at[0],(y-g.at[1])*1.25);
+    if(!best||cost<best.cost)best={cost,x,y,right}
+   }
+   if(!best)return;
+   taken.push([best.x,best.y-12.5*u,best.x+g.w,best.y+12.5*u]);slots[g.n]={...best,pick:g.pick}
+  });
+  callSlots={stamp,slots}
+ }
+ items.forEach((it,n)=>{
+  if(!callSlots.slots[n])return;
+  const {x,y,right,pick}=callSlots.slots[n],spot=it.points[pick],[ax,ay]=place(spot[0]),hidden=facing(spot)<-.25;
+  const main=it.text,tail=it.sub?' · '+(hidden?'behind':it.sub):'',w=width(it),ex2=right?x:x+w;
+  ctx.globalAlpha=hidden?.7:1;ctx.setLineDash(hidden?[3*u,4*u]:[]);
+  ctx.beginPath();
+  if(ax>x-12*u&&ax<x+w+12*u)ctx.moveTo(max(x+12*u,min(x+w-12*u,ax)),y);else{ctx.moveTo(ex2,y);ctx.lineTo(ex2+(right?-10:10)*u,y)}
+  ctx.lineTo(ax,ay);
+  ctx.strokeStyle='#0c1116b8';ctx.lineWidth=3.6*u;ctx.stroke();ctx.strokeStyle=it.tone;ctx.lineWidth=1.5*u;ctx.stroke();ctx.setLineDash([]);
+  ctx.beginPath();ctx.arc(ax,ay,3.8*u,0,circ);ctx.fillStyle=it.tone;ctx.fill();ctx.strokeStyle='#10161c';ctx.lineWidth=1.3*u;ctx.stroke();
+  ctx.beginPath();ctx.roundRect(x,y-10.5*u,w,21*u,10.5*u);ctx.fillStyle='#0e1319e0';ctx.fill();ctx.strokeStyle=it.tone+'88';ctx.lineWidth=u;ctx.stroke();
+  ctx.beginPath();ctx.arc(x+10*u,y,3.5*u,0,circ);ctx.fillStyle=it.tone;ctx.fill();
+  ctx.fillStyle='#fff';ctx.fillText(main,x+18*u,y+.5*u);ctx.fillStyle='#b9c3cd';ctx.fillText(tail,x+18*u+ctx.measureText(main).width,y+.5*u)
+ });
+ ctx.restore()
+}
+// The cable is the lesson in an anti-twist press, so its pull is drawn too.
+const forceSpots=(id,m)=>id=='pallof'?[[-45,144,m.joints[1].wrist[2]],[-76,144,m.joints[1].wrist[2]],[40,114,10],[64,114,10]]:[];
+function drawForces(ctx,cam,id,m,t){
+ if(id!='pallof')return;
+ const u=cam.W/max(1,ctx.canvas.clientWidth),place=p=>[cam.cx+cam.k*dot(cam.R,p),cam.cy-cam.k*dot(cam.T,p)];
+ const hand=m.joints[1].wrist,size=.55+.45*t;
+ function arrow(a,b,tone,label,dy){
+  const [x,y]=place(a),[x2,y2]=place(b),q=Math.atan2(y2-y,x2-x);
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.strokeStyle='#0c1116';ctx.lineWidth=8*u;ctx.lineCap='round';ctx.stroke();ctx.strokeStyle=tone;ctx.lineWidth=4.6*u;ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x2+12*u*cos(q),y2+12*u*sin(q));for(let s of side)ctx.lineTo(x2+9*u*cos(q+s*2),y2+9*u*sin(q+s*2));ctx.closePath();ctx.fillStyle=tone;ctx.fill();
+  ctx.font=`700 ${12.5*u}px "DM Sans",sans-serif`;ctx.textAlign='center';ctx.lineWidth=4*u;ctx.strokeStyle='#0c1116';const lx=(x+x2)/2,ly=(y+y2)/2+dy*u;ctx.strokeText(label,lx,ly);ctx.fillStyle=tone;ctx.fillText(label,lx,ly)
+ }
+ ctx.save();
+ arrow(vadd(hand,[-34,5,0]),vadd(hand,[-34-44*size,5,0]),badTone,'cable pulls',-15);
+ arrow(vadd(m.body.chest,[30,-26,0]),vadd(m.body.chest,[30+38*size,-26,0]),formTone,'you resist',20);
+ ctx.restore()
+}
+// A still of the usual mistake next to the right shape.
+function rightWrong(id){
+ if(id!='pallof')return '';
+ const picture=twist=>{
+  const c=document.createElement('canvas');c.width=420;c.height=330;
+  const m=model(id,1,false,false,false);
+  if(twist){
+   const q=-48*D,turn=v=>[v[0]*cos(q)+v[2]*sin(q),v[1],v[2]*cos(q)-v[0]*sin(q)];
+   for(const s of m)if(!s[8]&&(s[0][1]>108||s[0][1]+s[1][1]>120)&&s[5]!==steel){s[0]=turn(s[0]);for(let k of [1,2,3])s[k]=turn(s[k])}
+  }
+  render(c.getContext('2d'),studioCamera(c.width,c.height,{aim:[0,118,18],w:150,h:118,turn:-6,p:46}),m.filter(s=>!s[8]&&s[5]!==steel));return c.toDataURL()
+ };
+ return `<div class="rightwrong"><figure><img alt="Chest and hips face forward" src="${picture(false)}"><figcaption class="good">✓ Chest stays square</figcaption></figure><figure><img alt="Chest has turned towards the cable" src="${picture(true)}"><figcaption class="bad">✕ Cable has turned you</figcaption></figure></div>`
+}
+
+
 // One useful stop-frame per movement. The line links visible reference points,
 // not a measured joint angle or a diagnostic evaluation.
 const checks={};
+function checkOf(id){
+ if(checks[id])return checks[id];
+ const good=pins[id].filter(p=>!p.bad),bad=pins[id].find(p=>p.bad),[yaw,pitch]=viewpoint(id);
+ return checks[id]={t:pose(id).top?0:1,yaw,pitch,keys:/hip|knee|ankle/.test(good[0].at)?['hip','knee','ankle']:['shoulder','elbow','wrist'],headline:good[0].label,tip:bad?'Avoid: '+bad.label.toLowerCase()+'.':ex[id].risk}
+}
 function checkAt(ids,t,yaw,pitch,keys,headline,tip){
  for(let id of ids.split(' '))checks[id]={t,yaw,pitch,keys:keys.split(' '),headline,tip}
 }
@@ -1412,7 +1934,7 @@ checkAt('box',1,48,10,'shoulder elbow wrist','Reach without locking the elbow','
 checkAt('bike',0,81,6,'hip knee ankle','Slight knee bend near the bottom','Adjust the saddle if the hip rocks or the knee locks.')
 checkAt('tread',.44,-71,4,'shoulder hip ankle','Upright over the stance foot','Use short steps. Avoid reaching far ahead with your heel.')
 function makeStop(id){
- const c=checks[id],mesh=model(id,c.t,false,false,true),leg=c.yaw>0?1:-1;
+ const c=checkOf(id),mesh=model(id,c.t,false,false,true),leg=c.yaw>0?1:-1;
  const pts=c.keys.map(k=>mesh.joints[leg][k]),centroid=pts.reduce((a,p)=>vadd(a,p,1/pts.length),[0,0,0]);
  const range=max(...pts.map(p=>hypot(...sub(p,centroid))));
  const sz=max(81,range*2.75),pose={aim:centroid,turn:c.yaw,p:c.pitch,w:sz*1.17,h:sz};
@@ -1427,22 +1949,6 @@ function pointMarks(ctx,cam,pts){
  ctx.restore()
 }
 
-const weekNames=['Learn the rhythm','Build control','Change the angle','Keep it smooth'];
-const prompts=[
-'Start at the low end of each rep range. Leave about three good reps in reserve as you learn the movements.',
-'Keep the same control. Add one rep per set where you can still finish with two or three clean reps left.',
-'Use the new grip or angle on the accessory lifts. Start new variations at the low end of the range.',
-'Try the top of the range only when every rep looks alike. If tired, repeat the easier version or drop a set.'
-];
-const routines=[
-['bench cable lat raise curl rope','goblet rdl calf bug','incline close row shoulder fly hammer skull','legpress split legcurl bridge dog'],
-['bench cable close scaption seatcurl push','pause rdl calf dog','incline lat cable shoulder fly ropehammer skull','legpress split legcurl bentcalf bug'],
-['press row lat raise hammer rope','goblet rdl dbcalf bug','incline close cable shoulder fly curl skull','legpress dbsplit legcurl bridge dog'],
-['bench cable close scaption curl push','pause bbrdl calf dog','lowfly lat row shoulder fly seatcurl skull','legpress ext legcurl bridge bug']
-];
-const dayNames=['Upper body A','Lower body A','Upper body B','Lower body B','Cardio'],dayShort=['Upper A','Lower A','Upper B','Lower B','Cardio'];
-const sections=['Warm-up','Strength','Floor cardio','Cool-down'];
-const patterns=['step box knees jack','step knees jack box','jack box step knees','knees step box jack'];
 const links={
  pec:'https://pubmed.ncbi.nlm.nih.gov/34644424/',emg:'https://pmc.ncbi.nlm.nih.gov/articles/PMC5758546/',
  nsca:"https://www.nsca.com/contentassets/116c55d64e1343d2b264e05aaf158a91/basics_of_strength_and_conditioning_manual.pdf",
@@ -1455,35 +1961,6 @@ const links={
  mayoVideos:'https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/strength-training/art-20046031',
  ace:'https://www.acefitness.org/resources/everyone/exercise-library/'
 };
-function rotationIntent(day,w){
- return [
- 'Start with a chest press and a row. A pulldown works the lats from overhead, then a raise trains the side delts. Finish with curls and pushdowns after your arms have helped on the bigger lifts.',
- 'A squat trains your quads and glutes. The hip hinge loads your hamstrings, then calf work builds ankle strength. Finish with core control and a short floor circuit.',
- 'The '+(w===3?'downward cable fly':'incline press')+' changes your chest work. Pull vertically and horizontally before an overhead press and rear-delt fly. Finish with a curl and a triceps extension in a different arm position.',
- 'The leg press pairs with '+(w===3?'direct quad work':'single-leg control')+'. Leg curls train knee bending, complementing a hip hinge. '+(w===1?'Calf raises train controlled ankle movement.':'Bridges work the glutes near the top of hip extension.')+' Core work and a short circuit round out the session.',
- 'Choose the floor circuit, a treadmill walk or a ride. One option is enough. On selected leg sessions the eight-minute floor block is already included. Repeat an easier week if you cannot talk during work intervals.'
- ][day]
-}
-const workSecs=w=>20+w*5;
-function baseSession(d,w,mode=0){
- let lower=d==1||d==3, gym=d<4, items=[],group=[];
- const fill=(s,title,time,desc,arr)=>{const entries=arr.map(([id,sets=1,reps=ex[id].reps,rest=ex[id].rest,seconds=0,label=''])=>({id,sets,reps,rest,seconds,s,label,pos:0}));
- let start=items.length; entries.forEach((e,j)=>e.pos=start+j);items.push(...entries);group.push({s,title,time,desc,entries})};
- let ids=gym?routines[w][d].split(' '):[],machine=!gym&&(mode==1||mode==2),main=machine?(mode==1?'tread':'bike'):'march';
- let warm=[[main,1,'5 min',0,300,machine?'Easy pace':'Easy march']];
- if(gym){
-  warm.push(...(lower?[['hinge'],['squat'],['calf',1,'6 easy',10]]:[['sweep'],['slide'],['band']]),[ids[0],1,'6 easy',30,0,'Practice set']);
- }
- fill(0,'Warm-up',gym?'8 min':'5 min',gym?'Build from easy to brisk. Rehearse the first lift with very light resistance. Use a light rehearsal for new lifts too.':'Start gently and build speed gradually. You should be able to talk easily.',warm);
- if(gym)fill(1,'Strength',[32,24,36,27][d]+' min',rotationIntent(d,w),ids.map((id,i)=>[id,i<2&&!['split','ext','lowfly'].includes(id)?3:2]));
- if(lower||(!machine&&!gym)){
- let s=workSecs(w);fill(2,'Floor circuit','8 min','Two rounds. Move for '+s+' seconds, then march easily for '+(60-s)+' seconds before the next move. Stay at a pace where you can talk.',(mode==3?'dig step box march':mode==4?'reach box knees dig':patterns[w]).split(' ').map(id=>[id,2,s+' sec',60-s,s]))
- }
- if(machine){
- let len=12+w*3;fill(2,'Steady cardio',len+' min','Maintain a pace where you can hold a conversation. Slow down if you can only manage a few words.',[[main,1,len+' min',0,len*60,'Steady pace']])}
- fill(3,'Cool-down','5 min','Ease down gradually, letting your breathing settle. Continue a little longer if needed. Stretch warm muscles gently if you like.',[[main,1,'5 min',0,300,machine?'Easy pace':'Slow march']]);
- return {items,group,ids,minutes:gym?[45,45,49,48][d]:machine?22+w*3:18}
-}
 function demoLink(ref){
  if(!ref)return '';
  if(ref=='barwork')return ext('https://www.acefitness.org/resources/pros/expert-articles/3802/ace-total-body-barbell-workout/','ACE barbell guide');
@@ -1492,196 +1969,200 @@ function demoLink(ref){
 }
 
 
-// Sessions are independent choices. The original upper/lower rotation is also
-// available by name. Its week number only changes the suggested progression.
-const collection={};
-function optionsFor(name,variants){
- collection[name]=variants.map(([label,ids,why,finish=false])=>({name,label,ids:ids.split(' '),why,finish}))
-}
-optionsFor('Chest',[
- ['Barbell','bbbench incline lowfly inclpush bug','Use a flat barbell press for strength, then a modest incline for the upper chest. The downward fly trains the pecs with less elbow motion. Finish with controlled push-ups and core work.'],
- ['Dumbbells','incline bench chestfly pullover tap','Start on an incline while fresh. Follow with a flat press, a light fly for the wide arc and a pullover for a different shoulder path. Use shorter reaches if needed.'],
- ['Cable & machine','press lowfly inclpush highrow bug','A supported press and a high-to-low fly cover two chest actions. Push-ups add trunk stability. A light high row balances the pressing.'],
- ['Upper chest','bbincline closebench chestfly highrow dog','Incline pressing leads this session. A neutral flat press and a light fly add horizontal work. Finish with a row for the back of the shoulders.']
-]);
-optionsFor('Legs',[
- ['Squat focus','bbsquat legcurl split ext calf','Squat first, then use a curl for the back of the thigh. Split squats train each side, followed by direct quad and calf work.'],
- ['Glutes & hamstrings','bbrdl bbbridge legcurl abduct bentcalf','A hinge loads the hamstrings as they lengthen. Bridges finish hip extension, curls train knee flexion and abduction works the outer hips.'],
- ['Machines','legpress legcurl ext bentcalf tap','Supported exercises train knee and hip extension, then knee flexion and a controlled quad finish. Heel raises and heel taps round out the session.'],
- ['Single-leg control','dbsplit rdl abduct calf','Train the less stable side first. A two-leg hinge complements the split stance and lateral hip work. End with the low-impact circuit.',true]
-]);
-optionsFor('Lats & back',[
- ['Width & reach','lat cable longpull pullover dog','Use a vertical pull and a low row first. A straight-arm sweep and a light pullover train the lats with less elbow flexion.'],
- ['Row strength','bbrow close highrow fly bug','Lead with a barbell row. Add a neutral pulldown for overhead strength and a higher row and reverse fly for the rear delts and mid-back.'],
- ['Cable station','close cable longpull highrow tap','Move between high and low pulleys to train the lats through different directions. A high row covers the upper back.'],
- ['Free weights','row pullover fly hammer dog','A dumbbell row and pullover combine pulling back and pulling down. Reverse flyes and hammer curls assist the shoulder and elbow.']
-]);
-optionsFor('Shoulders',[
- ['Overhead strength','bbpress raise highrow fly bug','Train vertical pressing when fresh, then use a side raise and two rear-shoulder movements. Finish by resisting unwanted back arching.'],
- ['Dumbbells','shoulder scaption fly raise dog','Supported pressing trains the front and side delts. A diagonal raise, reverse fly and lateral raise cover the other shoulder paths.'],
- ['No overhead press','highrow raise fly front tap','Use a rope row and controlled raises for the rear, side and front shoulders. Stay within a comfortable height and avoid swinging.']
-]);
-optionsFor('Biceps',[
- ['Barbell','bbcurl hammer reversecurl bug','Start palms up, then use neutral and overhand grips to train the elbow flexors and forearms. A core exercise and floor intervals complete the session.',true],
- ['Dumbbells','seatcurl hammer curl dog','Seated curls reduce body swing. Neutral grip work is followed by two controlled standing sets. Save energy for the floor circuit.',true],
- ['Cables','close cablecurl ropehammer tap','Start with a neutral pulldown. Use a palms-up cable curl to focus on the biceps and a rope curl to train your other elbow flexors.',true]
-]);
-optionsFor('Triceps',[
- ['Press strength','bbclose rope overhead bug','Start with the close-grip press. Pushdowns keep arms at your sides, then a light overhead extension changes the length of the long head.',true],
- ['Dumbbells','closebench skull kick tap','A tucked press sets up the triceps. Finish with controlled extensions above the chest and a shorter-range kickback.',true],
- ['Cable mix','push overhead rope dog','Start with a fixed handle, vary the shoulder angle with an overhead extension, then use a rope to let the wrists find a comfortable path.',true]
-]);
-optionsFor('Arms',[
- ['Barbell pair','bbclose bbcurl bbtri reversecurl ropehammer','Alternate the front and back of the arms. The close press and curl lead, followed by extensions and two lighter grips. Use a spotter on the bench.'],
- ['Dumbbells','seatcurl closebench hammer skull kick','Pair palms-up work with a tucked press. Hammer curls complement the two elbow-extension angles.'],
- ['Cable station','cablecurl rope ropehammer push tap','Alternate low and high pulley work. Two grips for elbow flexion and two attachments for extension help you practise steady technique.']
-]);
-optionsFor('Push',[
- ['Chest first','bbbench shoulder incline raise rope','Press horizontally, then overhead while the shoulders are fresh. Add a low incline, lateral raises and a triceps finish.'],
- ['Shoulders first','bbpress press lowfly scaption overhead','Lead with the overhead press. A supported chest press saves trunk effort for a controlled fly, diagonal raise and triceps work.'],
- ['Dumbbells','incline shoulder chestfly raise skull','Use one adjustable bench. Combine incline, overhead and fly paths with side delts and lying extensions.'],
- ['No bench press','inclpush shoulder lowfly raise push','Pair a raised push-up with a seated shoulder press. Add a cable fly for the chest. Finish with raises and pushdowns.']
-]);
-optionsFor('Pull',[
- ['Lat focus','lat cable longpull fly hammer','Start overhead, add a horizontal row and train the lats without much elbow bending. Rear delts and neutral curls finish the session.'],
- ['Barbell row','bbrow close highrow bbcurl reversecurl','The row is the main strength lift. Follow with a parallel-grip vertical pull, rear delts and two different curl grips.'],
- ['Deadlift focus','deadlift lat cable fly curl','Pull from the floor first. Use seated pulls next so the lower back can recover. Finish with rear delts and biceps. Count this as a hip-hinge session too.'],
- ['Cable station','close cable highrow cablecurl ropehammer','Train a vertical pull, a low row and a wide high row before two elbow-flexor movements. All work uses pulleys.']
-]);
-optionsFor('Compound',[
- ['Squat & press','bbsquat bbbench cable legcurl bug','A knee-dominant lift, a horizontal press and a row train the whole body. Finish with knee flexion and trunk control.'],
- ['Hinge & pull','deadlift shoulder close split dog','Start with the most demanding hinge. A supported press, pulldown and split squat cover the other major patterns before a stability drill.'],
- ['Dumbbells','dbsquat bench row rdl shoulder','Use a pair of dumbbells and a bench for squatting, pressing, rowing and hinging. Keep the hinge easy if your back is tiring.'],
- ['Machines','legpress press cable legcurl lat','Use stable machine paths for a leg press, chest press, row, curl and vertical pull. This is a practical full-body session without a rack.'],
- ['Strength & cardio','goblet inclpush cable rdl','Combine a squat, push, pull and hinge. Keep the strength reps controlled, then use the timed floor circuit for conditioning.',true]
-]);
-optionsFor('Barbell',[
- ['Upper body','bbbench bbrow bbpress bbcurl','Use one bar for horizontal pressing and pulling, then a vertical press and short-bar curl. Use a suitable lighter bar for arm work.'],
- ['Lower body','bbsquat bbrdl bbbridge bentcalf','Combine a squat with a controlled hinge and a padded hip extension. Finish with unweighted seated calf work.'],
- ['Full body','bbsquat bbpress bbrow bbbridge','Four multi-muscle patterns cover legs, shoulders, back and glutes. Start the rows light after the squats.'],
- ['Hinge & arms','deadlift bbcurl reversecurl dog','Deadlifts train the hips and back. Two curl grips follow without another loaded hinge. Complete the session with trunk stability.']
-]);
-const rotations=['Upper A','Lower A','Upper B','Lower B'];
-const rotateNames=[
- ['Flat press','Neutral pull','Machine press','Side delts'],
- ['Squat & hinge','Pause & balance','Loaded calf','Pause & core'],
- ['Incline & row','Cable row','Curl focus','Cable fly'],
- ['Press & split','Calf focus','Bridge & core','Quad finish']
+// Twelve weeks: three four-week blocks, each ending in an easy week.
+const blocks=[
+ {name:'Build',main:[4,'8–10',90],extra:3,note:'Learn the lifts and add reps. Stop with 2 good reps left.'},
+ {name:'Strength',main:[4,'5–7',150],extra:3,note:'Heavier main lifts and longer rests. Stop with 1–2 good reps left.'},
+ {name:'Shape',main:[4,'8–12',90],extra:4,note:'More total work. The last set of each lift should feel hard.'}
 ];
-rotations.forEach((name,d)=>{
- collection[name]=routines.map((r,w)=>({name,label:rotateNames[d][w],ids:r[d].split(' '),why:rotationIntent(d,w),original:d,level:w,finish:d%2===1}))
-});
-collection.Cardio=['Floor circuit','Treadmill','Cycling'].map((label,m)=>({name:'Cardio',label,mode:m,ids:[],why:rotationIntent(4,0)}));
-// Extra choices vary the movement, available equipment or aim of a session.
-function extend(name,list){
- for(let [label,ids,why,finish=false] of list)(collection[name]??=[]).push({name,label,ids:ids.split(' '),why,finish})
-}
-extend('Chest',[
- ['Incline & cables','incline upfly press highrow pallof','Choose this to practise the upper-chest path without a bar. Start with a low incline, use the upward cable sweep, then finish with a supported press, upper-back work and trunk control.'],
- ['Flat strength','pausebench press midfly cable bug','Pause above the chest to remove the bounce. The machine press adds stable reps, the fly trains bringing the arms across, and a row balances the shoulder work.'],
- ['Lower fibres','bench lowfly inclpush cable tap','Train a flat press first. Then sweep toward your lower ribs and push away from a raised bench. These angles involve the broad lower part of the pecs. Use the seated row to finish with a pull.'],
- ['Fly & control','press midfly upfly fly dog','Use a machine press, followed by two light fly angles. Keep the elbows soft through both. A reverse fly and bird dog finish the session with shoulder and trunk control.']
-]);
-extend('Legs',[
- ['Dumbbells','dbsquat rdl dbsplit dbcalf','One pair of bells covers squats, a hinge, each leg independently and calf strength. Adjust the range before adding resistance.',true],
- ['Posterior chain','deadlift legcurl bridge bentcalf dog','Pull from the floor while fresh. Supported knee flexion and a bridge give the hamstrings and glutes more work without another heavy hinge.'],
- ['Knee control','pause split legcurl calf pallof','Pause in the squat, then compare sides with a fixed split stance. A curl, heel raise and anti-rotation press train the back of the legs, ankles and trunk.']
-]);
-extend('Lats & back',[
- ['Underhand pull','underlat row longpull fly tap','Use a shoulder-width underhand pull, row to the hip and finish with straighter elbows. This alternates how much your biceps assist the lats.'],
- ['Upper back','highrow cable lat fly pallof','A high row and low row cover different elbow paths. Add the overhead pull, a light reverse fly and a cable stability drill.'],
- ['Supported pulls','close cable highrow longpull bug','Anchor yourself for the first two pulls. Then use a light high row and straight-arm sweep without holding a long bent-over stance.']
-]);
-extend('Shoulders',[
- ['Side delts','neutraloh raise scaption highrow tap','Use a neutral press, then give the side delts two controlled paths. Add a rear-delt row to balance the pressing.'],
- ['Rear delts','highrow fly neutraloh raise dog','Practise a high pull and rear fly while fresh. Follow with a moderate press and a strict side raise.'],
- ['Press & row','shoulder raise cable fly bug','Start seated, lift to the side, then pair a low row with a reverse fly. Keep the last two pulls easy and precise.']
-]);
-extend('Biceps',[
- ['Lengthened curl','inccurl ropehammer altcurl tap','Use a supported incline curl to work from a comfortable stretch. Then try a rope grip and alternate the final sets to compare arms.',true],
- ['Pull & curl','underlat bbcurl hammer pallof','Begin with a multi-joint pull, then use two grip positions to work the biceps, other elbow flexors and forearms.',true]
-]);
-extend('Triceps',[
- ['Overhead focus','overhead rope kick dog','Use a light overhead extension for a lengthened position. Follow with a rope pushdown and a controlled kickback to practise the finish.',true],
- ['Bench & cable','closebench bbtri push bug','Press with a neutral grip, then use a light short bar with a spotter. Finish with a high pulley so the upper arms sit by your sides.',true]
-]);
-extend('Arms',[
- ['Incline & overhead','inccurl overhead hammer push pallof','Pair a supported incline curl and an overhead extension. Change to neutral curls and a high-pulley pushdown to finish.'],
- ['Press & pull','bbclose underlat cablecurl rope reversecurl','Choose this when you want to train arms through a press and pull first. Use the cables and a light reverse curl to finish.']
-]);
-extend('Push',[
- ['Incline strength','bbincline neutraloh midfly raise rope','Begin on an incline. A palms-in shoulder press, level cable fly and lateral raise change the shoulder path before rope work.'],
- ['Cable emphasis','press upfly midfly scaption push','Use the chest machine before the dual pulleys. Add a diagonal shoulder raise and straight-bar pushdown.'],
- ['Press & floor','bench neutraloh raise kick','Pair a horizontal and vertical press. Use lighter side raises and kickbacks, then move to the eight-minute floor circuit.',true]
-]);
-extend('Pull',[
- ['Underhand & neutral','underlat row fly inccurl ropehammer','Combine an underhand pull with a neutral row. Add rear shoulders and two curls that put the forearms in different positions.'],
- ['Row & floor','cable lat highrow altcurl','Use a supported row, vertical pull and high row. Alternate curls before the short conditioning circuit.',true],
- ['Hinge & lats','bbrdl close longpull highrow hammer','Hinge first. The next two pulls train lats with bent and straighter elbows. Count the hinge when planning your next leg session.']
-]);
-extend('Compound',[
- ['Single-leg & core','dbsplit neutraloh underlat bridge pallof','Work one leg at a time and balance overhead pushing with pulling. A bridge and anti-rotation drill complete the session.'],
- ['Upper-body bias','pausebench cable goblet close neutraloh','Lead with a paused horizontal press. Pair it with a low row, squat, vertical pull and moderate overhead press.'],
- ['Lower-body bias','legpress bbrdl press lat bentcalf','Press with the legs, hinge with the hips, then use two supported upper-body exercises. Finish with bent-knee calf work.']
-]);
-extend('Barbell',[
- ['Bench & back','pausebench bbrow bbclose bbcurl','Pause your first press, then row. Use a moderate close-grip press and short-bar curls. Have a spotter for both presses.'],
- ['Deadlift & press','deadlift bbpress cable bbbridge','Two main barbell lifts, a supported row and a padded bridge. Keep the final bridge light or use the bodyweight swap.']
-]);
-extend('Upper A',[['Neutral grips','closebench close neutraloh cable hammer rope','Train horizontal and vertical pushes and pulls with your palms facing inward. Let the rope ends separate comfortably.']]);
-extend('Upper B',[['Barbell & cable','bbincline underlat cable raise highrow cablecurl push','Start with a low-incline barbell press and vertical pull. Two row heights, a lateral raise and a curl and pushdown finish the session.']]);
-extend('Lower A',[['Squat & stability','bbsquat legcurl calf pallof','A squat develops leg strength. A seated curl, heel raise and anti-rotation drill prepare the legs and trunk for easy conditioning.',true]]);
-extend('Lower B',[['Hip strength','bbrdl dbsplit bbbridge bentcalf','Hinge, work each leg, then practise finishing hip extension. Use the seated heel raise before cardio.',true]]);
-extend('Core',[
- ['Mat control','bug bridge dog tap','Use a mat and alternate front and back positions. Control the ribs and hips before lengthening each reach. Finish with standing intervals.',true],
- ['Resist rotation','pallof dog split bug','Use a cable to resist turning, then take that control to the mat and a split stance. Complete one side before switching.',true],
- ['Core & hips','bridge abduct pallof tap','Train hip extension and lateral control, then resist turning and back arching in two positions.',true],
- ['Loaded control','goblet cable pallof dog','Hold your trunk steady through a squat and a row. Finish with a side pull and opposite-limb reach before the circuit.',true]
-]);
-collection.Cardio.push({name:'Cardio',label:'Easy floor',ids:[],mode:3,why:'Use quiet heel taps, side steps and relaxed punches. Keep every footfall light. Work shorter intervals if your rhythm changes.'},{name:'Cardio',label:'Legs & lungs',ids:[],mode:4,why:'Alternate shallow squat reaches, punches, knee drives and heel digs. Keep one or both feet on the floor throughout.'});
+const easyWeek=w=>w%4==3,blockOf=w=>blocks[Math.floor(w/4)];
+const weekTitle=w=>`Week ${w+1} · ${easyWeek(w)?'Easy week':blockOf(w).name}`;
+const weekNote=w=>easyWeek(w)?'Recover: 2 sets each, about 20% lighter. You grow when you rest.':blockOf(w).note;
+const bigLifts='bbbench bbincline pausebench bench incline press bbsquat frontsq hack legpress bbrdl rdl hipthrust bbrow tbar lat close mrow bbpress mpress shoulder bbclose dbsquat goblet'.split(' ');
+const sections=['Warm-up','Strength','Floor circuit','Stretch'];
+const workSecs=w=>25+5*Math.floor(w/3);
 
+const collection={};
+const legParts=['quad','ham','glute','outer','add','calf','soleus','flexor','shin'],coreParts=['abs','oblique','flexor'],armParts=['bi','brach','fore','tri','longtri'];
+const chestParts=['upper','sternal','lowpec'],shoulderParts=['ant','latd','rear','traps'],backParts=['back','lats','traps','lowback','rear'];
+// Every exercise in a session must train at least one of these areas.
+const focusParts={Chest:chestParts,Back:backParts,Shoulders:shoulderParts,Legs:legParts,Biceps:['bi','brach','fore'],Triceps:['tri','longtri'],Arms:armParts,Core:coreParts,
+ Push:[...chestParts,'ant','latd','tri','longtri'],Pull:[...backParts,'bi','brach','fore'],'Upper A':null,'Upper B':null,'Lower A':[...legParts,...coreParts],'Lower B':[...legParts,...coreParts,'lowback']};
+focusParts['Upper A']=focusParts['Upper B']=[...chestParts,...shoulderParts,...backParts,...armParts];
+function sessions(name,list){collection[name]=list.map(([label,ids,why,finish=false])=>({name,label,ids:ids.split(' ').filter(Boolean),why,finish}))}
+sessions('Chest',[
+ ['Barbell strength','bbbench bbincline chestfly dip pushup','Heavy flat press, then upper chest, a stretch and lower chest.'],
+ ['Dumbbells only','incline bench chestfly pushup','One bench and one pair of bells. Upper chest goes first.'],
+ ['Machines & cables','press pecdeck upfly lowfly dip','Stable paths, so you can push close to your limit alone.'],
+ ['Upper chest','bbincline incline upfly pecdeck press','Low-incline and low-to-high work for the top of the chest.'],
+ ['Lower chest','dip bbbench lowfly midfly inclpush','Downward pressing and sweeping for the lower chest line.'],
+ ['Paused strength','pausebench incline press midfly dip','Pauses remove the bounce and build strength off the chest.'],
+ ['Fly & squeeze','press pecdeck midfly chestfly pushup','One press, then flyes. Lighter on the triceps.'],
+ ['Quick four','press incline pecdeck pushup','Four moves with little setup.']]);
+sessions('Back',[
+ ['Width: lats','pullup lat onerow longpull pullover','Overhead pulls that make the back look wider.'],
+ ['Thickness: mid-back','bbrow tbar cable mrow shrug','Rows from four angles for depth between the shoulder blades.'],
+ ['Machines & cables','lat mrow cable longpull revpec','Supported pulls. Your lower back gets a rest.'],
+ ['Barbell & dumbbells','deadlift bbrow onerow pullover shrug','Deadlift while fresh, then row.'],
+ ['Upper back & traps','mrow highrow fly bbshrug cable','Traps, rear delts and mid-back for posture.'],
+ ['Lower back & lats','backext close cable underlat longpull','Strengthens the lower back without heavy loading.'],
+ ['Dumbbells only','onerow row pullover fly shrug','One bench and one pair of bells.'],
+ ['Close & underhand grips','underlat close tbar cable backext','Grips that let you pull heavier with help from the biceps.']]);
+sessions('Shoulders',[
+ ['Barbell press','bbpress cabraise raise highrow shrug','Heavy press first, then side delts, rear delts and traps.'],
+ ['Dumbbells only','arnold raise scaption fly shrug','All three delt heads and traps with one pair of bells.'],
+ ['Machines & cables','mpress cabraise revpec highrow bbshrug','Steady tension on each part of the shoulder.'],
+ ['Side delts: width','neutraloh cabraise raise scaption mpress','The side delts make shoulders look wider.'],
+ ['Rear delts & traps','highrow revpec fly bbshrug mpress','Balances all the pressing you do.'],
+ ['Front, side & rear','shoulder front raise revpec bbshrug','One move for each part, in order.'],
+ ['Shoulder-friendly','landmine cabraise highrow raise shrug','No straight overhead pressing.']]);
+sessions('Legs',[
+ ['Barbell squat','bbsquat legpress lunge ext mcalf','Squat first, then more quad work with your back supported.'],
+ ['Quads','hack frontsq bulg ext calf','Upright, knee-bending lifts for the front of the thigh.'],
+ ['Glutes & hamstrings','hipthrust bbrdl lcurl bulg abmach','Hip-driven lifts for the back of the legs.'],
+ ['Machines only','legpress hack legcurl ext admach mcalf','Train legs hard without a barbell on your back.'],
+ ['Dumbbells only','goblet rdl lunge stepup dbcalf','A squat, a hinge, two single-leg moves and calves.'],
+ ['Deadlift day','deadlift lcurl hipthrust bulg bentcalf','Pull from the floor, then hamstrings and glutes.'],
+ ['One leg at a time','bulg stepup lunge abmach calf','Finds and fixes left-right differences.'],
+ ['Hips & inner thighs','hipthrust abmach admach dbsplit bentcalf','The muscles that keep your knees in line.'],
+ ['Front squat strength','frontsq bbrdl legpress legcurl mcalf','An upright squat paired with a heavy hinge.']]);
+sessions('Biceps',[
+ ['Barbell & EZ bar','bbcurl preacher hammer reversecurl','Heavy curls, strict curls, then forearms.',true],
+ ['Dumbbells only','inccurl seatcurl hammer altcurl','Starts from the stretch, ends one arm at a time.',true],
+ ['Cables','cablecurl ropehammer preacher inccurl','Constant tension, then two strict curls.',true],
+ ['Pull & curl','underlat bbcurl inccurl hammer','A heavy underhand pull before the curls.',true]]);
+sessions('Triceps',[
+ ['Heavy press','bbclose dip cabover rope','Press heavy, then stretch and squeeze.',true],
+ ['Dumbbells only','closebench skull overhead kick','Press, lie, reach overhead, then kick back.',true],
+ ['Cables','push cabover rope kick','Easy on the elbows with constant tension.',true],
+ ['Long head: size','cabover skull rope dip','Arms-overhead work for the biggest part of the triceps.',true]]);
+sessions('Arms',[
+ ['Barbell pairs','bbclose bbcurl bbtri preacher rope hammer','Alternate triceps and biceps so one rests while the other works.'],
+ ['Dumbbell pairs','inccurl skull hammer overhead altcurl kick','Alternate biceps and triceps with one pair of bells.'],
+ ['Cable pairs','cablecurl push ropehammer cabover','Stay at one cable station.'],
+ ['Bigger arms','dip preacher cabover inccurl rope reversecurl','Stretch-focused moves for both sides of the arm.']]);
+sessions('Core',[
+ ['Six-pack: front abs','cabcrunch kneeraise revcrunch rollout plank','Top-down and bottom-up curls, then two holds.'],
+ ['Side abs','chop pallof sideplank carry','Create rotation, resist rotation, then hold.'],
+ ['Mat only','revcrunch sideplank bug plank dog','No equipment needed.'],
+ ['Brace & resist','pallof rollout sideplank carry','Teaches your trunk to stay still under load.'],
+ ['Gym abs','cabcrunch chop kneeraise pallof','Loadable moves you can progress like any other lift.'],
+ ['Back-friendly','bug dog tap plank','Gentle control work for a tired lower back.'],
+ ['Core & floor circuit','cabcrunch sideplank revcrunch plank','Four core moves, then the floor circuit.',true]]);
+sessions('Push',[
+ ['Barbell strength','bbbench bbpress incline cabraise rope','Two heavy presses, then upper chest, side delts and triceps.'],
+ ['Dumbbells only','bench arnold chestfly raise overhead','A full push day with one bench.'],
+ ['Machines & cables','press mpress pecdeck cabraise push','Push hard safely without a spotter.'],
+ ['Shoulders first','bbpress bbincline dip raise cabover','Overhead press while fresh.'],
+ ['Upper chest first','bbincline neutraloh upfly raise skull','For a fuller upper chest and front delts.'],
+ ['Shoulder-friendly','landmine press lowfly scaption rope','Angled and neutral grips only.']]);
+sessions('Pull',[
+ ['Barbell strength','bbrow pullup highrow shrug bbcurl','Row heavy, pull overhead, then rear delts, traps and biceps.'],
+ ['Machines & cables','lat mrow revpec longpull cablecurl','A steady pull day with no lower-back strain.'],
+ ['Deadlift day','deadlift lat mrow highrow hammer','Deadlift first, then supported pulls.'],
+ ['Dumbbells only','onerow pullover fly shrug inccurl','Lats, rear delts, traps and biceps.'],
+ ['Back width','pullup cable longpull revpec preacher','Lat focus with a strict curl.'],
+ ['T-bar & grip','tbar underlat highrow ropehammer reversecurl','Mid-back thickness and forearms.']]);
+sessions('Full body',[
+ ['Barbell','bbsquat bbbench bbrow bbrdl bbpress','Five big lifts that cover everything.'],
+ ['Dumbbells','goblet bench onerow rdl arnold','Squat, push, pull, hinge, press.'],
+ ['Machines','legpress press lat lcurl mpress','Simple and safe to push alone.'],
+ ['Athletic','deadlift landmine pullup lunge carry','Strength you can use on a court or a field.'],
+ ['Fat-loss mix','goblet pushup cable stepup rdl','Big moves, then the floor circuit.',true],
+ ['Muscle builder','hack incline mrow hipthrust raise','One hard, stable move for each area.']]);
+sessions('Barbell only',[
+ ['Upper body','bbbench bbrow bbpress bbcurl bbtri','Push, pull and arms with one bar.'],
+ ['Lower body','bbsquat bbrdl hipthrust bbbridge','Squat, hinge and thrust.'],
+ ['Full body','deadlift bbbench bbrow frontsq','Four big lifts.'],
+ ['Big three','bbsquat bbbench deadlift','Pure strength. Rest longer between sets.'],
+ ['Shoulders & traps','bbpress tbar bbshrug landmine','Press, row and shrug.']]);
+sessions('Dumbbells only',[
+ ['Upper body','bench onerow arnold inccurl skull','Chest, back, shoulders and arms.'],
+ ['Lower body','dbsquat rdl lunge stepup dbcalf','Squat, hinge, single-leg and calves.'],
+ ['Full body','goblet incline row lunge shrug','One pair of bells and a bench.'],
+ ['Chest & back','bench row incline onerow pullover','Alternate pushes and pulls.']]);
+sessions('Machines only',[
+ ['Upper body','press lat mpress mrow pecdeck','Chest, back and shoulders.'],
+ ['Lower body','legpress lcurl ext abmach mcalf','Every leg muscle, no free weights.'],
+ ['Full body','hack press mrow legcurl mpress','Five stable lifts.'],
+ ['Cables only','cable midfly longpull cabraise rope cablecurl','A full upper body at the cable station.']]);
+const split4={
+ 'Upper A':[['Bench & row','bbbench mrow neutraloh lat raise rope hammer'],['Paused bench & barbell row','pausebench bbrow shoulder pullup cabraise cabover'],['Incline & T-bar','incline tbar arnold close raise dip']],
+ 'Lower A':[['Back squat','bbsquat rdl lunge legcurl mcalf plank'],['Front squat','frontsq bbrdl legpress lcurl calf kneeraise'],['Hack squat','hack rdl bulg ext mcalf cabcrunch']],
+ 'Upper B':[['Pull-up & incline','incline pullup bbpress cable revpec preacher'],['Pulldown & landmine','bbincline lat landmine onerow highrow bbcurl'],['Machine press & row','press mrow arnold longpull fly inccurl']],
+ 'Lower B':[['Deadlift','deadlift legpress lcurl abmach bentcalf sideplank'],['Hip thrust','hipthrust bulg backext legcurl mcalf chop'],['Romanian deadlift','bbrdl hipthrust stepup abmach bentcalf pallof']]};
+const splitWhy={'Upper A':'Chest-led upper body with matching back work.','Upper B':'Back-led upper body with matching chest work.','Lower A':'Quad-led legs, finished with core.','Lower B':'Glute and hamstring-led legs, finished with core.'};
+for(const [name,list] of Object.entries(split4))sessions(name,list.map(([l,ids])=>[l,ids,splitWhy[name]]));
+collection.Conditioning=[
+ ['Floor burner',{circuit:'climb bmarch thrust taps'},'On the mat the whole time. Hips up, hips down, no jumping needed.'],
+ ['Floor core burner',{circuit:'bear taps climb bmarch'},'Slower moves that hit your core and shoulders.'],
+ ['Kettlebell & floor',{circuit:'swing climb reach taps'},'One kettlebell and a mat.'],
+ ['Standing, low impact',{circuit:'jack box knees reach'},'No floor work. Kind to wrists.'],
+ ['Rower',{machine:'rower'},'Legs, back and lungs together.'],
+ ['Treadmill walk',{machine:'tread'},'Add incline before speed.'],
+ ['Cycling',{machine:'bike'},'Easiest on the joints.']
+].map(([label,opts,why])=>({name:'Conditioning',label,ids:[],why,...opts}));
+collection.Stretch=[
+ ['Full body','schest slat squad sham ship sglute scalf','Head to toe. Good on a rest day.'],
+ ['Upper body','schest slat sshoulder stri sbi','After pressing, pulling or a day at a desk.'],
+ ['Hips & legs','ship squad sham sglute sadd scalf','After squats, deadlifts or court sports.']
+].map(([label,list,why])=>({name:'Stretch',label,ids:[],why,stretches:list.split(' ')}));
+const floorSets=['climb bmarch thrust taps','bear bmarch climb taps','thrust taps bear climb','climb thrust taps bmarch'];
 
 const allSessions=Object.values(collection).flat();
 const focusGroups=[
- ['Muscle focus',['Chest','Legs','Lats & back','Shoulders','Biceps','Triceps','Arms','Core']],
- ['Combined workouts',['Push','Pull','Compound','Barbell']],
- ['Upper & lower',['Upper A','Upper B','Lower A','Lower B']],
- ['Conditioning',['Cardio']]
+ ['12-week plan',['Upper A','Lower A','Upper B','Lower B']],
+ ['One muscle group',['Chest','Back','Shoulders','Legs','Biceps','Triceps','Arms','Core']],
+ ['Combined',['Push','Pull','Full body']],
+ ['By equipment',['Barbell only','Dumbbells only','Machines only']],
+ ['Cardio & recovery',['Conditioning','Stretch']]
 ];
+const stretchFor={sternal:'schest',upper:'schest',lowpec:'schest',ant:'schest',lats:'slat',back:'slat',rear:'sshoulder',latd:'sshoulder',traps:'sshoulder',tri:'stri',longtri:'stri',bi:'sbi',brach:'sbi',fore:'sbi',quad:'squad',ham:'sham',lowback:'sham',glute:'sglute',outer:'sglute',flexor:'ship',calf:'scalf',soleus:'scalf',abs:'scobra',oblique:'scobra',add:'sadd'};
+function matchStretches(ids){
+ const score={};
+ for(const id of ids){coach[id].main.forEach(k=>score[stretchFor[k]]=(score[stretchFor[k]]||0)+3);coach[id].help.forEach(k=>score[stretchFor[k]]=(score[stretchFor[k]]||0)+1)}
+ return Object.keys(score).sort((a,b)=>score[b]-score[a]).slice(0,5)
+}
+const stretchEntry=id=>coach[id].bilateral?[id,1,'45 sec',0,45]:[id,1,'30 sec / side',0,60];
 function buildSession(chosen,w,substitutions={}){
- const {name,original,finish,why}=chosen;
- let ids=chosen.ids.map((id,i)=>substitutions[i]||id);
- if(name=='Cardio')return {...baseSession(4,w,chosen.mode),why};
- let lower=name=='Legs'||name.startsWith('Lower')||chosen.label=='Lower body';
- let both=name=='Compound'||name=='Core'||ids.includes('bbrdl')&&!lower||(name=='Barbell'&&['Full body','Hinge & arms'].includes(chosen.label))||ids.includes('deadlift');
- let light=name=='Biceps'||name=='Triceps'||name=='Arms';
- let prep=both?['hinge','squat','slide','band']:lower?['hinge','squat','calf']:['sweep','slide','band'];
- let load=ids.some(id=>ex[id].equip.toLowerCase().includes('barbell'));
- let lead=load||both?10:8;
- let minutes=original!==undefined?[45,45,49,48][original]:finish?45:ids.includes('deadlift')?49:load?48:ids.length==4?42:45;
- let items=[],group=[];
- function fill(s,title,mins,desc,entries){
+ const {name,finish,why,circuit,machine,stretches}=chosen,ids=chosen.ids.map((id,i)=>substitutions[i]||id);
+ const items=[],group=[];
+ function fill(s,mins,desc,entries){
   entries=entries.map(([id,sets=1,reps=ex[id].reps,rest=ex[id].rest,seconds=0,label=''],j)=>({id,sets,reps,rest,seconds,s,label,pos:items.length+j}));
-  items.push(...entries);group.push({s,title,time:mins+' min',desc,entries})
+  items.push(...entries);group.push({s,title:s==1&&name=='Core'?'Core work':s==2&&machine?'Steady cardio':sections[s],time:mins+' min',mins,desc,entries})
  }
- if(name=='Core'&&chosen.label=='Mat control')prep=['hinge','squat','slide'];
- if(['Biceps','Triceps','Arms'].includes(name))prep=['sweep','slide','band'];
- if(name=='Shoulders')prep=['sweep','band','slide'];
- let warm=[['march',1,'5 min',0,300,'Easy march'],...prep.map(id=>[id,1,id=='calf'?'6 easy':ex[id].reps,10]),[ids[0],1,'6 easy',30,0,'Practice set']];
- if(both&&name!='Core')warm.push([ids[1],1,'5 easy',30,0,'Practice set']);
- let intro=load?'Rehearse the bar path with a dowel or a light training bar. Add easy warm-up sets before working sets. Ask a coach to check new barbell lifts.':'Practise your first lift with light resistance. Use a light rehearsal before any unfamiliar exercise.';
- fill(0,'Warm-up',lead,'March for five minutes, then move through the drills. '+intro,warm);
- let n=original!==undefined||ids.length>5?2:light||name=='Core'?1:ids.length<5?2:3;
- fill(1,'Strength',minutes-lead-5-(finish?8:0),why,ids.map((id,i)=>[id,i<n&&!['split','dbsplit','ext','lowfly','bbtri','pullover','overhead','kick','reversecurl','abduct','bbbridge','midfly','upfly','chestfly','band','tap','dog','pallof','bug'].includes(id)?3:2]));
- if(finish){
-  let t=workSecs(w);fill(2,'Floor circuit',8,'Two rounds. Work for '+t+' seconds, then march easily for '+(60-t)+' seconds. Keep a conversational pace.',patterns[w].split(' ').map(id=>[id,2,t+' sec',60-t,t]))
- }
- fill(3,'Cool-down',5,'March gently and gradually slow down. Continue until your breathing settles.',[['march',1,'5 min',0,300,'Slow march']]);
- return {items,group,ids,minutes,why,load}
+ const done=()=>({items,group,ids,why,minutes:group.reduce((n,g)=>n+g.mins,0)});
+ const interval=list=>{const s=workSecs(w);fill(2,8,`2 rounds. ${s} s work, ${60-s} s easy walk.`,list.split(' ').map(id=>[id,2,s+' sec',60-s,s]))};
+ if(stretches){fill(0,2,'Get warm first.',[['march',1,'2 min',0,120,'Easy walk']]);fill(3,Math.round(stretches.length*1.1),'Breathe slowly. Mild pull, never pain.',stretches.map(stretchEntry));return done()}
+ if(circuit){fill(0,5,'Build up slowly.',[['march',1,'2 min',0,120,'Easy walk'],['armcirc'],['lungetwist'],['squat']]);interval(circuit);fill(3,5,'Breathe slowly while you hold.',['ship','schest','sham','slat'].map(stretchEntry));return done()}
+ if(machine){const n=15+Math.floor(w/2)*3;fill(0,3,'Easy pace.',[[machine,1,'3 min',0,180,'Easy pace']]);fill(2,n,'You should be able to talk in short sentences.',[[machine,1,n+' min',0,n*60,'Steady pace']]);fill(3,5,'Breathe slowly while you hold.',['squad','sham','ship','scalf'].map(stretchEntry));return done()}
+ const main=ids.flatMap(id=>coach[id].main),legs=main.some(k=>['quad','ham','glute'].includes(k))&&name!='Core',upper=main.some(k=>[...chestParts,'ant','latd','rear','back','lats','bi','tri','longtri','brach'].includes(k))&&!name.startsWith('Lower')&&name!='Legs';
+ const pulls=main.some(k=>['lats','back','bi','brach'].includes(k)),presses=main.some(k=>[...chestParts,'ant'].includes(k));
+ const prep=name=='Core'?['lungetwist','dog','armcirc']:legs&&upper?['lungetwist','squat','armcirc','bandpull']:legs?['legswing','lungetwist','ankle','hinge','squat']:['armcirc','bandpull',...(presses?['sweep']:[]),...(pulls?['band']:['slide'])];
+ const start=name=='Core'?'tread':legs&&!upper?'bike':'rower',first=ids[0];
+ const ramp=name=='Core'?[]:[[first,1,'10 easy',45,0,'Light set'],...(bigLifts.includes(first)||first=='deadlift'?[[first,1,'5 medium',60,0,'Medium set']]:[])];
+ fill(0,name=='Core'?6:9,'Get warm, loosen the joints you will use, then practise the first lift.',[[start,1,'3 min',0,180],...prep.map(id=>[id,1,ex[id].group=='Core'?'5 / side':ex[id].reps,10]),...ramp]);
+ const block=blockOf(w),easy=easyWeek(w);
+ const work=ids.map((id,i)=>{
+  const big=bigLifts.includes(id)&&i<2,e=ex[id];
+  if(easy)return [id,2,big?block.main[1]:e.reps];
+  if(big)return [id,...block.main];
+  if(id=='deadlift')return [id,4,block.name=='Strength'?'3–5':'5–6',150];
+  return [id,ids.length>5||name=='Core'?3:block.extra]
+ });
+ const seconds=work.reduce((n,[id,sets,,rest=ex[id].rest])=>n+sets*(45+rest)*(ex[id].reps.includes('side')?1.25:1),0);
+ fill(1,Math.round(seconds/60),why,work);
+ if(finish)interval(floorSets[Math.floor(w/3)]);
+ fill(3,5,'Hold each stretch while you are warm. Breathe slowly.',matchStretches(ids).map(stretchEntry));
+ return done()
 }
 
+// Saved in this browser only. Nothing is uploaded.
+const store={read(key,other){try{return JSON.parse(localStorage.getItem('form.'+key))??other}catch{return other}},write(key,v){try{localStorage.setItem('form.'+key,JSON.stringify(v))}catch{}}};
+let week=store.read('week',0);
+const history={};Object.assign(history,store.read('log',{}));
+let chosen=collection['Upper A'][Math.floor(week/4)],changes={},screen='work',plan=buildSession(chosen,week),idx=plan.items.findIndex(e=>e.s==1),expanded=[1],current=plan.items[idx],tab=0,filter='All',query='',solo=false;
 
-let rotationWeek=0,chosen=collection.Chest[4],changes={},week=0,screen='work',plan=buildSession(chosen,week),idx=plan.items.findIndex(e=>e.s==1),expanded=[1],current=plan.items[idx],tab=0,filter='All',query='',solo=false;
 const buttons=[['work','Dumbbell','Workout'],['library','LayoutGrid','Exercise library'],['guide','BookOpen','Plan guide']];
 const demoTitle=()=>ex[current.id].name;
 const iconBtn=(name,action,title,cls='ico',id='')=>`<button class="${cls}" ${id?'id="'+id+'"':''} aria-label="${title}" title="${title}" onclick="${action}">${icon(name)}</button>`;
@@ -1691,14 +2172,12 @@ function modal(title,contents,rail=false){
  if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0
 }
 $('modal').addEventListener('click',e=>{if(e.target===$('modal')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
-function sessionName(){
- const f=chosen.name;return ['Chest','Legs','Shoulders','Biceps','Triceps','Arms','Core','Push','Pull'].includes(f)?(f=='Legs'?'Leg':f=='Arms'?'Arm':f=='Shoulders'?'Shoulder':f)+' day':f=='Compound'?'Full body':f.startsWith('Upper')||f.startsWith('Lower')?f.replace(' ',' body '):f=='Barbell'?'Barbell training':f
-}
+function sessionName(){return chosen.name+(['Chest','Back','Shoulders','Legs','Biceps','Triceps','Arms','Core','Push','Pull'].includes(chosen.name)?' day':'')}
 function menuSelect(label,list,value,fn,ic=''){
  return `<label class="select ${ic?'hasicon':''}">${ic?icon(ic):''}<select aria-label="${label}" onchange="${fn}">${list.map(([v,txt])=>`<option value="${v}" ${v==value?'selected':''}>${txt}</option>`).join('')}</select>${icon('ChevronDown')}</label>`
 }
 function levelSelect(){
- return menuSelect('Cardio level',[0,1,2,3].map(i=>[i,'Level '+(i+1)]),week,'newWeek(+this.value)')
+ return menuSelect('Plan week',Array.from({length:12},(_,w)=>[w,weekTitle(w)]),week,'setWeek(+this.value)')
 }
 function navigationBar(){
  $('nav').innerHTML=buttons.map(([key,ic,title])=>`<button class="row ${screen==key?'on':''}" ${screen==key?'aria-current="page"':''} onclick="page('${key}')">${icon(ic)}${title}</button>`).join('');
@@ -1710,63 +2189,54 @@ function navigationBar(){
  ${menuSelect('Workout focus',names,f,"selectPlan(this.value,0)",'Dumbbell')}
  <div class="variantBar">${opts.map((v,j)=>`<button aria-pressed="${chosen===v}" class="${chosen===v?'chosen':''}" onclick="selectPlan('${f}',${j})">${v.label}</button>`).join('')}</div>
  <div class="variantMenu">${menuSelect('Workout variation',opts.map((o,i)=>[i,o.label]),opts.indexOf(chosen),"selectPlan(chosen.name,+this.value)")}</div>
- ${f=='Cardio'?levelSelect():''}<button class="btn coachPick" onclick="coachPick()">${icon('Target')} Coach picks</button></div>`
+ <button class="btn weekbtn" onclick="openPlan()">${icon('CalendarDays')} Week ${week+1}</button><button class="btn coachPick" onclick="coachPick()">${icon('Target')} What today?</button></div>`
 }
 function leave(){if(mode!='rep'){playing=rememberPlay;mode='rep'}if($('modal').open)$('modal').close();document.body.classList.remove('focus');stopCircuit();canvas=null}
 function page(name){
  leave();screen=name;solo=false;navigationBar();if(screen=='work'){current=plan.items[idx];workout()}else if(screen=='library')library();else guide();window.scrollTo(0,0)
 }
 function newWeek(w){
- week=w;plan=buildSession(chosen,week,changes);if(screen=='library'){library();return}current=plan.items[idx];page('work')
+ if(split4[chosen.name]&&!Object.keys(changes).length)chosen=collection[chosen.name][Math.floor(w/4)];
+ week=w;plan=buildSession(chosen,week,changes);if(screen!='work'){page(screen);return}idx=min(idx,plan.items.length-1);current=plan.items[idx];resetRun();page('work')
 }
 function selectPlan(name,j=0,start=false,level=null){
- chosen=collection[name][j];changes={};week=level??chosen.level??week;
- plan=buildSession(chosen,week);idx=start?0:plan.items.findIndex(e=>e.s==1||e.s==2);current=plan.items[idx];expanded=[current.s];page('work')
+ chosen=collection[name][j];changes={};week=level??week;resetRun();run.done={};
+ plan=buildSession(chosen,week);idx=start||run.on?0:max(0,plan.items.findIndex(e=>e.s==1||e.s==2));current=plan.items[idx];expanded=[current.s];resetRun();page('work')
 }
 function summary(){
- return `<h1>${sessionName()}</h1><p class="row meta">${icon('Clock3')} ~${plan.minutes} min <span class="sep">·</span> ${chosen.name=='Cardio'?([1,2].includes(chosen.mode)?'Steady pace':'2 rounds'):plan.ids.length+' exercises'}</p>`
+ return `<h1>${sessionName()}</h1><p class="row meta">${icon('Clock3')} ~${plan.minutes} min <span class="sep">·</span> ${chosen.stretches?chosen.stretches.length+' stretches':chosen.machine?'Steady pace':chosen.circuit?'2 rounds':plan.ids.length+' exercises'}</p>`
 }
 function browse(){
  let groupText=focusGroups.map(([name,list])=>`<section class="catalogBlock"><h3>${name}</h3><div class="catalogRows">${list.map(key=>{
-  let sets=collection[key],demo=sets[0].ids[0]||'jack';
+  let sets=collection[key],demo=sampleMove(sets[0]);
   return `<div class="catalogItem ${key==chosen.name?'chosen':''}"><button class="row focusKey" onclick="selectPlan('${key}')"><span class="thumb">${thumb(demo)}</span><span>${key}</span></button><div class="options">${sets.map((e,i)=>`<button class="chip ${e==chosen?'on':''}" onclick="selectPlan('${key}',${i})">${e.label}</button>`).join('')}</div></div>`
  }).join('')}</div></section>`).join('');
- modal('Choose a workout',`<div class="catalog"><div class="spread picktop"><p>${allSessions.length} choices · One workout per visit</p><button class="btn primary" onclick="coachPick()">${icon('Target')} Coach picks</button></div>${groupText}</div>`)
+ modal('Choose a workout',`<div class="catalog"><div class="spread picktop"><p>${allSessions.length} workouts · Every exercise trains the muscle in the title</p><button class="btn primary" onclick="coachPick()">${icon('Target')} What today?</button></div>${groupText}</div>`)
 }
-const alternatives=[
- ['bbbench','pausebench','bench','press','inclpush','closebench','bbincline','incline'],
- ['bbincline','incline','bbbench','bench','press'],
- ['upfly','midfly','chestfly','lowfly','inclpush','press'],
- ['bbclose','closebench','rope','push'],
- ['bbtri','skull','overhead','push','rope','kick'],
- ['bbrow','row','cable','highrow'],
- ['underlat','lat','close','longpull','pullover'],
- ['bbpress','neutraloh','shoulder','scaption','front'],
- ['raise','scaption','front'],['fly','highrow','row'],
- ['altcurl','inccurl','bbcurl','cablecurl','curl','seatcurl','hammer','reversecurl','ropehammer'],
- ['bbsquat','goblet','legpress','dbsquat','pause','split'],
- ['split','dbsplit','legpress','dbsquat'],['ext','legpress','goblet'],
- ['deadlift','bbrdl','rdl'],['bbrdl','rdl','bbbridge','bridge','legcurl'],
- ['calf','dbcalf','bentcalf'],['bug','tap','dog','pallof'],['abduct','bridge','split']
-];
+// Swaps share the main muscle, so a session keeps its purpose.
+function swapsFor(id){
+ const own=coach[id].main,skip=['Warm-up','Stretch','Cardio'];
+ const score=e=>coach[e.id].main.reduce((n,k)=>n+(k==own[0]?4:own.includes(k)?2:0),0)+(e.group==ex[id].group?1:0);
+ return Object.values(ex).filter(e=>e.id!=id&&!skip.includes(e.group)&&score(e)>1).sort((a,b)=>score(b)-score(a)).slice(0,10).map(e=>e.id)
+}
 function swapMenu(){
  const slot=plan.ids.indexOf(current.id),base=chosen.ids[slot];
- let pool=[base,...alternatives.filter(a=>a.includes(base)).flat()];
- let swaps=Array.from(new Set(pool)).filter(id=>!plan.ids.includes(id)&&ex[id].group!='Warm-up'&&(id!='deadlift'||slot==0));
- modal('Swap exercise',`<p>Replace <b>${demoTitle()}</b> for this session. Check the target muscles on each option. The reps, rest and preparation cues will update.</p><div class="swaplist">${!swaps.length?'<p style="margin:0 16px">All the alternatives are already in this workout. Choose a different variation to reset your swaps.</p>':swaps.map(id=>`<button class="railitem" onclick="swapIn(${slot},'${id}')"><span class="thumb">${thumb(id)}</span><span>${ex[id].name}${id==base?' · Original':''}<span class="sub">${ex[id].equip} · ${ex[id].reps}</span><span class="sub">${ex[id].target}</span></span>${icon('ChevronRight')}</button>`).join('')}</div>`)
+ let pool=[base,...swapsFor(base)];
+ let swaps=Array.from(new Set(pool)).filter(id=>!plan.ids.includes(id)&&(id!='deadlift'||slot==0));
+ modal('Swap exercise',`<p>Same main muscle as <b>${demoTitle()}</b>.</p><div class="swaplist">${!swaps.length?'<p style="margin:0 16px">All the alternatives are already in this workout. Choose a different variation to reset your swaps.</p>':swaps.map(id=>`<button class="railitem" onclick="swapIn(${slot},'${id}')"><span class="thumb">${thumb(id)}</span><span>${ex[id].name}${id==base?' · Original':''}<span class="sub">${ex[id].equip} · ${ex[id].reps}</span><span class="sub">${ex[id].target}</span></span>${icon('ChevronRight')}</button>`).join('')}</div>`)
 }
 function swapIn(n,id){
  if(id==chosen.ids[n])delete changes[n];else changes[n]=id;
- plan=buildSession(chosen,week,changes);idx=plan.items.findIndex(e=>e.s==1&&e.id==id);current=plan.items[idx];expanded=[1];page('work')
+ plan=buildSession(chosen,week,changes);idx=plan.items.findIndex(e=>e.s==1&&e.id==id);current=plan.items[idx];expanded=[1];resetRun();page('work')
 }
-function whyText(){return Object.keys(changes).length?'Your session includes substitutions. '+plan.ids.map(id=>ex[id].name).join(' · ')+'. Rehearse any unfamiliar movement with light resistance.':plan.why}
+function whyText(){return plan.why}
 
 
 const thumbs={};
 function thumb(id,big=false){
  let key=id+big;if(!thumbs[key]){
  let W=big?410:150,H=big?300:130,c=document.createElement('canvas');c.width=W;c.height=H;
- let t=['bbbench','pausebench','bbincline','bbclose','bbsquat','bbbridge','deadlift','bbrdl','dbsquat','dbsplit','inclpush','bench','incline','skull','closebench','press','shoulder','goblet','pause','split','squat','rdl','hinge','legpress'].includes(id)?.23:['tread','bike'].includes(id)?.38:.93;
+ let t=pose(id).top?.2:['bbbench','pausebench','bbincline','bbclose','bbsquat','bbbridge','deadlift','bbrdl','dbsquat','dbsplit','inclpush','bench','incline','skull','closebench','press','shoulder','goblet','pause','split','squat','rdl','hinge','legpress'].includes(id)?.23:['tread','bike'].includes(id)?.38:.93;
  let cam=camera(id,W,H,...viewpoint(id),true);
  render(c.getContext('2d'),cam,model(id,t,false,!big),!big);thumbs[key]=c.toDataURL()
  }return `<img alt="" src="${thumbs[key]}">`
@@ -1780,7 +2250,7 @@ function rail(){
  for(let {s,title,time,desc,entries} of plan.group){
   const on=expanded.includes(s);
   text+=`<div class="phase"><button class="phasehead row" aria-expanded="${on}" onclick="toggleGroup(${s})">${icon(['Flame','Dumbbell','Activity','Wind'][s])}<span>${title}</span><small class="sub">${time}</small>${icon(on?'ChevronUp':'ChevronDown')}</button>`;
-  if(on)text+=`<div class="items">${s!=1?'<p class="hint">'+desc+'</p>':''}${entries.map(e=>`<button class="railitem ${idx==e.pos?'on':''}" onclick="pick(${e.pos})" aria-pressed="${idx==e.pos}"><span class="thumb">${thumb(e.id)}</span><span>${e.label||ex[e.id].name}<span class="sub">${e.sets>1?e.sets+' × ':''}${e.reps}${e.label&&s==0&&e.seconds==0?' · '+ex[e.id].name:''}</span></span>${idx==e.pos?icon('CirclePlay'):''}</button>`).join('')}</div>`;
+  if(on)text+=`<div class="items">${s!=1?'<p class="hint">'+desc+'</p>':''}${entries.map(e=>`<button class="railitem ${idx==e.pos?'on':run.done[e.pos]?'finished':''}" onclick="pick(${e.pos})" aria-pressed="${idx==e.pos}"><span class="thumb">${thumb(e.id)}</span><span>${e.label||ex[e.id].name}<span class="sub">${e.sets>1?e.sets+' × ':''}${e.reps}${e.label&&s==0&&e.seconds==0?' · '+ex[e.id].name:''}</span></span>${run.done[e.pos]?'<span class="tick">'+icon('Check')+'</span>':idx==e.pos?icon('CirclePlay'):''}</button>`).join('')}</div>`;
   text+='</div>'
  }
  return text+`<div class="asideend"><button class="link row" onclick="whyDay()">${icon('Layers')} Why this combination?</button></div></aside>`
@@ -1788,54 +2258,53 @@ function rail(){
 function updateRail(){let r=rail();$('rail').innerHTML=r;if($('drawer'))$('drawer').innerHTML=r}
 function drawer(){modal(solo?'Related exercises':sessionName(),rail(),true)}
 function whyDay(){
- modal(sessionName()+' · '+chosen.label,`<p>${whyText()}</p>${chosen.name=='Cardio'?'':'<p>Start with two or three smooth reps left in reserve. Take extra rest whenever your technique or breathing needs it.</p>'}<p>${plan.group.map(e=>e.title+' '+e.time).join(' · ')}.</p><button class="btn primary" onclick="pick(0)">${icon('Flame')} Start warm-up</button>`)
+ modal(sessionName()+' · '+chosen.label,`<p>${whyText()}</p><p><b>${weekTitle(week)}.</b> ${weekNote(week)}</p><p>${plan.group.map(e=>e.title+' '+e.time).join(' · ')}.</p><button class="btn primary" onclick="pick(0)">${icon('Flame')} Start warm-up</button>`)
 }
 function pick(pos,auto=false){
  if(!auto)stopCircuit();
  if(pos<0||pos>=plan.items.length)return;
  if(!auto&&$('modal').open)$('modal').close();
- idx=pos;current=plan.items[idx];expanded=[current.s];updateRail();player();if(!auto&&$('stage').getBoundingClientRect().top<0)$('stage').scrollIntoView({block:'start'})
+ idx=pos;current=plan.items[idx];resetRun();expanded=[current.s];updateRail();player();if(!auto&&$('stage').getBoundingClientRect().top<0)$('stage').scrollIntoView({block:'start'})
 }
 function explore(id){
- leave();screen='work';solo=true;const e=ex[id],s=e.group=='Warm-up'?0:e.group=='Cardio'?2:1,seconds=['tread','bike'].includes(id)?(12+week*3)*60:id=='march'?300:s==2?workSecs(week):0;
+ leave();screen='work';solo=true;const e=ex[id],s=e.group=='Warm-up'?0:e.group=='Stretch'?3:e.group=='Cardio'?2:1,seconds=['tread','bike','rower'].includes(id)?900:id=='march'?300:s==2?workSecs(week):0;
  current={id,s,sets:s==1?2:s==2&&seconds<60?2:1,reps:seconds?seconds>=60?seconds/60+' min':seconds+' sec':e.reps,rest:seconds>=60?0:s==2?60-seconds:e.rest,seconds};navigationBar();workout();window.scrollTo(0,0)
 }
 function workout(){
  let opt='';
  $('body').innerHTML=opt+`<div class="grid"><div id="rail" class="desktop">${rail()}</div>
- <div><div class="mobileLine spread"><div>${solo?'<h1>'+ex[current.id].group+'</h1>':summary()}</div><div class="row miniActions">${solo?'':'<button class="btn prep" onclick="pick(0)" aria-label="Open warm-up">'+icon('Flame')+'<span>Warm-up</span></button>'}<button class="btn" onclick="drawer()">${icon('List')} ${solo?'Exercises':'Session'}</button></div></div><article class="panel"><div class="stage" id="stage"></div><div id="content"></div></article></div></div>`;
+ <div><div class="mobileLine spread"><div>${solo?'<h1>'+ex[current.id].group+'</h1>':summary()}</div><div class="row miniActions">${solo?'':'<button class="btn prep" onclick="startWorkout()" aria-label="Start workout">'+icon('Play')+'<span>Start</span></button>'}<button class="btn" onclick="drawer()">${icon('List')} ${solo?'Exercises':'Session'}</button></div></div><article class="panel"><div class="stage" id="stage"></div><div id="content"></div></article></div></div>`;
  player()
 }
 function player(){
  let e=ex[current.id],s=current.s,plant=solo?e.group:sections[s],primary=current.label=='Recovery'?'Recovery':s==0||s==3||e.group=='Cardio'?plant:e.group;
- if(mode!='rep')playing=rememberPlay;
+ if(mode!='rep')playing=rememberPlay;showAssist=true;
  $('stage').innerHTML=studioLayout(e);
  $('stage').classList.toggle('compact',false);
  tab=0;
  const prev=idx>0,next=idx<plan.items.length-1;
  const moves=solo?`<button class="btn" onclick="page('library')">Library</button>`:`<div class="row navMoves">${s==1?'<button class="btn swap" aria-label="Swap exercise" title="Swap exercise" onclick="swapMenu()">'+icon('ArrowLeftRight')+'Swap</button>':''}${prev?iconBtn('ChevronLeft','pick(idx-1)','Previous exercise','ico'):''}<button class="btn primary" aria-label="${next?'Next exercise':'Finish session'}" onclick="${next?'pick(idx+1)':'finish()'}">${next?'Next':'Finish'}${icon(next?'ChevronRight':'Check')}</button></div>`;
  let stats=(ic,title,value)=>`<div class="stat"><span class="row">${icon(ic)}${title}</span><b>${value}</b></div>`;
- let tempo=e.phases.map(p=>p.time+'s').join(e.phases.length>2?'/':' / '),timed=current.seconds>0,circuit=s==2&&current.seconds<60&&!solo;
+ let tempo=pose(e.id).hold?'Hold':e.phases.map(p=>p.time+'s').join(e.phases.length>2?'/':' / '),timed=current.seconds>0,circuit=s==2&&current.seconds<60&&!solo;
  let rest=current.rest?`<button class="row" onclick="startTimer(${current.rest},'Rest')" title="Start rest timer">${current.rest}s ${icon('Timer')}</button>`:'—';
  let tip='';
- if(!solo&&s==0)tip=current.seconds?'Start easy. Build to a brisk, conversational pace.':current.label?'Use very light resistance. Stop long before fatigue.':'Move slowly through a comfortable range. Keep this easy.';
- if(!solo&&s==3)tip='Gradually slow down for at least five minutes. Keep breathing easily. Continue until you feel settled.';
- if(circuit)tip=plan.group.find(g=>g.s==2).desc;
- if(s==1&&e.equip.toLowerCase().includes('barbell')&&['bbbench','pausebench','bbincline','bbclose','bbtri','bbsquat'].includes(e.id))tip=e.id=='bbsquat'?'Set rack safeties and rehearse with a coach. The animation shows the working rep only.':e.id=='bbtri'?'Use a light bar with a spotter. Switch to a pushdown when alone.':'Use a spotter and correctly set rack safeties. The demo shows the working rep after lift-off.';
- if(s==1&&['bbcurl','reversecurl','cablecurl'].includes(e.id))tip=(e.id=='reversecurl'?'Palms down · Overhand grip.':'Palms up · Underhand grip.')+' Keep your wrists in line with your forearms.';
+  if(circuit)tip=plan.group.find(g=>g.s==2).desc;
+ if(s==1&&['bbbench','pausebench','bbincline','bbclose','bbtri','bbsquat','frontsq'].includes(e.id))tip='Set the rack safeties first. Training alone? Swap to dumbbells or a machine.';
  let title=`<div class="spread titleline"><div class="mainTitle"><h2>${e.name}</h2><p>${coach[e.id].setup}</p></div>${moves}</div>`;
- $('content').innerHTML=title+
+ const tones=k=>pose(e.id).stretch?stretchTone:coach[e.id].help.includes(k)?helpTone:partTone[coach[e.id].main.length<3?coach[e.id].main.indexOf(k):0];
+ const zones=`<div class="zones">${[...coach[e.id].main,...coach[e.id].help].map(k=>`<span><i style="background:${tones(k)}"></i>${namesOf[k]}</span>`).join('')}</div>`;
+ $('content').innerHTML='<div class="trainer" id="trainer" hidden></div>'+title+zones+rightWrong(e.id)+
  `<div class="stats">${stats('Layers',circuit?'Rounds':'Sets',current.sets)}${stats('Repeat2',timed?'Time':'Reps',current.reps)}${stats('Timer',circuit?'Easy':'Rest',rest)}${stats('Gauge','Tempo',timed?current.s==3||current.s==0||current.label=='Recovery'?'Easy':'Steady':tempo)}</div>
- ${timed?`<div class="row" style="margin:14px 0;flex-wrap:wrap"><button class="btn black" id="timed" onclick="${circuit?'startCircuit()':"startTimer("+current.seconds+",'"+(current.label||'Exercise').replaceAll("'","")+"')"}">${icon('Play')} ${circuit?'Start 8 min circuit':'Start '+current.reps+' timer'}</button></div>`:''}
- ${tip?'<div class="notice">'+tip+((circuit&&!interval&&chosen.name!='Cardio')?'<div class="levelpicker">Intensity '+levelSelect()+'</div>':'')+'</div>':''}
- <div class="tabs" id="tabs"></div><div class="notes" id="notes"></div>
+ ${timed&&(circuit||solo)?`<div class="row" style="margin:14px 0;flex-wrap:wrap"><button class="btn black" id="timed" onclick="${circuit?'startCircuit()':"startTimer("+current.seconds+",'"+(current.label||'Exercise').replaceAll("'","")+"')"}">${icon('Play')} ${circuit?'Start 8 min circuit':'Start '+current.reps+' timer'}</button></div>`:''}
+ ${tip?'<div class="notice">'+tip+((circuit&&!interval&&chosen.name!='Conditioning')?'<div class="levelpicker">'+levelSelect()+'</div>':'')+'</div>':''}
+ <details class="help"><summary>Need more help?</summary><div class="tabs" id="tabs"></div><div class="notes" id="notes"></div>
  <div class="source">${demoLink(e.ref)}${!solo&&s==1?'<button class="link row" onclick="pick(0)">'+icon('Flame')+' Start warm-up</button>':''}
- ${!solo?'<button class="link row" onclick="whyDay()">'+icon('Info')+' Session plan</button>':''}</div>`;
- setTab(0);initMotion()
+ ${!solo?'<button class="link row" onclick="whyDay()">'+icon('Info')+' Session plan</button>':''}</div></details>`;
+ setTab(0);initMotion();trainer()
 }
-const prepareTips={
+const prepareTips={Stretch:'Only stretch warm muscles. Mild pull, never pain.','Warm-up':'Move slowly and make each rep a little bigger.',
  Chest:'Use easy chest openers, then 6 slow presses or flyes through a comfortable range with very light resistance.',
- Lats:'Use 8 light band rows, then 6 easy reps of your first pull. Feel the shoulder blades move without rocking.',
+ Back:'Use 8 light band rows, then 6 easy reps of your first pull. Feel the shoulder blades move without rocking.',
  Shoulders:'Start with 8 standing arm slides. Rehearse the lift without weights before the first set.',
  Biceps:'Gently bend and straighten the elbows 8 times. Try 6 easy curls with the planned grip.',
  Triceps:'Gently bend and straighten the elbows 8 times. Rehearse 6 extensions with very light resistance.',
@@ -1849,10 +2318,98 @@ function setTab(t){
  e.steps.map((s,i)=>`<div class="step"><b>${i+1}</b><p>${s}</p></div>`).join('')+`<div class="warn">${icon('TriangleAlert')}<p><b>Watch for this.</b> ${e.risk}</p></div>`,
  `<h3>Tempo at normal speed</h3>${e.phases.map(p=>`<div class="step"><b>${icon('Wind')}</b><p><strong>${p.title} · ${p.time} s</strong> &nbsp; ${p.breath=='Breathe'?'Keep breathing gently':p.breath}.</p></div>`).join('')}<p>${e.group=='Cardio'?'The animation shows a sample rhythm. Breathe naturally across several steps. At moderate effort, you can talk but singing would be difficult.':'Move smoothly and avoid holding your breath. The times are guides. Even at half-speed playback, use the listed seconds when you train.'}</p>`,
  `<h3>${e.equip}</h3><p>${e.tip}</p>${prepareTips[e.group]?'<h3>Before this lift</h3><p>'+prepareTips[e.group]+'</p>':''}<h3>Make it easier</h3><p>${e.easy}</p>`,
- `<h3>${e.target}</h3><p>${e.why}</p><p class="sub">Orange marks the training emphasis. Tap Target and show helpers to see supporting areas in gold. These are approximate surface landmarks. Deeper muscles, such as the soleus, are shown by region.</p>${!solo?'<h3>Why this session works</h3><p>'+whyText()+'</p>':''}`
+ `<h3>${e.target}</h3><p>${e.why}</p><p class="sub">Orange and pink are the main muscles. Gold muscles assist. Blue is being stretched. Areas are approximate.</p>${!solo?'<h3>Why this session works</h3><p>'+whyText()+'</p>':''}`
  ][t]
 }
-function finish(){stopCircuit();modal('Workout complete',`<p>Give the muscles you trained time to recover. Check for overlap before choosing another routine. For example, a chest session also trains your triceps.</p><button class="btn primary" onclick="browse()">Browse workouts</button>`)}
+function finish(){
+ const sets=run.sets,volume=Math.round(run.volume);run.on=false;stayAwake(false);stopCircuit();run.phase='ready';trainer();
+ modal('Workout complete',`${sets?`<p><strong>${sets} sets${volume?' · '+volume.toLocaleString()+' kg lifted':''}</strong></p>`:''}<p>Give these muscles about 48 hours before training them hard again.</p><button class="btn primary" onclick="progress()">See progress</button><button class="btn" onclick="coachPick()">What next?</button>`)
+}
+// Guided workout: start, count, log, rest, next. The page also works without it.
+const run={on:false,phase:'ready',set:1,end:0,left:0,paused:false,half:false,done:{},voice:store.read('voice',true),lock:null,sets:0,volume:0};
+const today=()=>new Date().toLocaleDateString('en-CA');
+function say(text){if(!run.on||!run.voice||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replaceAll('·',',').replaceAll('–',' to '));u.rate=1.05;speechSynthesis.speak(u)}
+async function stayAwake(on){
+ if(!on){run.lock?.release();run.lock=null;return}
+ try{run.lock=await navigator.wakeLock?.request('screen')}catch{run.lock=null}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&run.on)stayAwake(true)});
+function lastLog(id){const list=(history[id]||[]).filter(d=>d.d!=today());return list[list.length-1]}
+function todayLog(id){return (history[id]||[]).find(d=>d.d==today())}
+const topRep=reps=>+(String(reps).match(/(\d+)(?:–(\d+))?/)?.slice(1).filter(Boolean).pop()||10);
+const usesLoad=id=>ex[id].group!='Stretch'&&!/^(Mat|Bodyweight|Standing|Fixed)/.test(ex[id].equip)&&!['pushup','inclpush','split','bentcalf','kneeraise','rollout'].includes(id);
+function advice(item){
+ const last=lastLog(item.id);if(!last)return usesLoad(item.id)?'First time: pick a weight you could lift 2–3 more times.':'';
+ const best=last.sets.map(([w,r])=>`${w?w+' kg × ':''}${r}`).join(', '),leg=ex[item.id].group=='Legs';
+ const ready=last.sets.length>=min(item.sets,2)&&last.sets.every(([,r])=>r>=topRep(item.reps));
+ // assistance machines work backwards: less help is progress
+ const next=item.id=='pullup'?'Use less assistance today.':`Go up ${leg?5:2.5} kg today.`;
+ return `Last time: ${best}. ${easyWeek(week)?'Easy week: go about 20% lighter.':ready?next:usesLoad(item.id)?'Same weight, try for one more rep.':'Try for one more rep.'}`
+}
+function startWorkout(){run.on=true;run.done={};run.sets=run.volume=0;stayAwake(true);pick(0);say(sessionName()+'. '+ex[current.id].name);$('stage').scrollIntoView({block:'start'})}
+function endWorkout(){run.on=false;run.phase='ready';window.speechSynthesis?.cancel();stayAwake(false);trainer()}
+function toggleVoice(){run.voice=!run.voice;store.write('voice',run.voice);if(!run.voice)window.speechSynthesis?.cancel();trainer()}
+function resetRun(){run.phase='ready';run.set=(todayLog(current?.id)?.sets.length||0)%max(1,current?.sets||1)+1;run.left=0;run.paused=false}
+function countdown(phase,secs){run.phase=phase;run.left=secs;run.end=Date.now()+secs*1000;run.paused=false;run.half=false;trainer()}
+function beginSet(){
+ const e=ex[current.id];
+ if(current.seconds){countdown('timed',current.seconds);say(`${e.name}. ${coach[e.id].cues[0]}`)}
+ else{run.phase='set';run.rep=0;say(`Set ${run.set}. ${coach[e.id].cues[0]}`);trainer()}
+ playing=true;previous=0;videoTime=0;setPlaying()
+}
+function finishSet(){
+ const item=current,rep=$('logReps'),kg=$('logKg');
+ if(item.s==1&&rep){
+  const r=+rep.value||0,w=kg?+kg.value||0:0,list=history[item.id]??=[];let day=todayLog(item.id);
+  if(!day){day={d:today(),sets:[]};list.push(day);if(list.length>40)list.shift()}
+  if(r){day.sets.push([w,r]);store.write('log',history);run.sets++;run.volume+=w*r}
+ }
+ if(run.set<item.sets){run.set++;countdown('rest',item.rest);say('Rest '+item.rest+' seconds')}
+ else completeItem()
+}
+function completeItem(){
+ run.done[idx]=true;const next=plan.items[idx+1];
+ if(!next){finish();return}
+ const rest=current.s==1?current.rest:0;
+ pick(idx+1);
+ if(rest&&current.s==1){countdown('rest',rest)}
+ say((rest?'Rest. ':'')+'Next, '+ex[current.id].name+'. '+coach[current.id].setup);updateRail()
+}
+function skipRest(){run.phase='ready';beginSet()}
+function pauseRun(){run.paused=!run.paused;if(!run.paused)run.end=Date.now()+run.left*1000;trainer()}
+function tickRun(){
+ if(!['rest','timed'].includes(run.phase)||run.paused)return;
+ const left=max(0,Math.ceil((run.end-Date.now())/1000));if(left==run.left)return;run.left=left;
+ const spot=$('runLeft');if(spot)spot.textContent=dur(left);
+ if(run.phase=='timed'&&!run.half&&String(current.reps).includes('side')&&left<=current.seconds/2&&left){run.half=true;say('Switch sides');trainer()}
+ if(left<=3&&left>0)say(String(left));
+ if(left)return;
+ navigator.vibrate?.(200);
+ if(run.phase=='rest'){run.phase='ready';say(`Set ${run.set}. Go when ready.`);trainer()}
+ else if(!run.on){run.phase='ready';trainer()}
+ else completeItem()
+}
+// the voice counts reps in time with the animation
+function countRep(n){if(run.phase!='set'||!run.on||n<=run.rep)return;run.rep=n;if(n<=topRep(current.reps)&&!current.reps.includes('steps'))say(String(n))}
+function trainer(){
+ const box=$('trainer');if(!box||!current)return;
+ const item=current,s=item.s,e=ex[item.id],circuit=s==2&&item.seconds<60;
+ box.hidden=circuit||solo;if(box.hidden)return;
+ const dots=item.sets>1?`<span class="dots" aria-hidden="true">${Array.from({length:item.sets},(_,n)=>`<i class="${n+1<run.set||run.done[idx]?'full':n+1==run.set?'now':''}"></i>`).join('')}</span>`:'';
+ const old=lastLog(item.id)?.sets,mine=todayLog(item.id)?.sets,guess=mine?.[mine.length-1]||old?.[min(run.set-1,old.length-1)];
+ const inputs=s==1&&!solo?`${usesLoad(item.id)?`<label><input id="logKg" type="number" inputmode="decimal" min="0" step="0.5" value="${guess?.[0]||''}" placeholder="–"><small>kg</small></label>`:''}<label><input id="logReps" type="number" inputmode="numeric" min="0" value="${topRep(item.reps)}"><small>${/sec/.test(item.reps)?'sec':/steps/.test(item.reps)?'steps':'reps'}</small></label>`:'';
+ let main='',action='';
+ if(run.phase=='rest'){main=`<div><small>Rest · then set ${run.set} of ${item.sets}</small><strong id="runLeft">${dur(run.left)}</strong></div>`;action=`<button class="btn black" onclick="skipRest()">Skip rest</button>`}
+ else if(run.phase=='timed'){main=`<div><small>${String(item.reps).includes('side')?(run.half?'Second side':'First side'):e.name}</small><strong id="runLeft">${dur(run.left)}</strong></div>`;action=`<button class="btn" onclick="pauseRun()">${run.paused?'Resume':'Pause'}</button>`}
+ else if(run.phase=='set'){main=`<div><small>Set ${run.set} of ${item.sets}</small><strong>${item.reps}</strong></div>${inputs}`;action=`<button class="btn primary" onclick="finishSet()">${icon('Check')} Done</button>`}
+ else{main=`<div><small>${s==1?`Set ${run.set} of ${item.sets}`:item.label||sections[s]}</small><strong>${item.reps}</strong></div>`;action=`<button class="btn primary" onclick="beginSet()">${icon('Play')} ${s==1?'Start set':'Start'}</button>`}
+ const hint=s==1?advice(item):'';
+ box.innerHTML=`<div class="runrow">${main}${dots}${action}</div>${hint?`<p>${hint}</p>`:''}<div class="runfoot"><span class="bar"><i style="width:${100*idx/max(1,plan.items.length-1)}%"></i></span>${run.on?`<button class="link" onclick="toggleVoice()" aria-pressed="${run.voice}">Voice ${run.voice?'on':'off'}</button><button class="link" onclick="endWorkout()">End</button>`:`<button class="link" onclick="startWorkout()">Start full workout from warm-up</button>`}</div>`
+}
+function progress(){
+ const rows=Object.entries(history).filter(([id,l])=>ex[id]&&l.length).sort((a,b)=>b[1].at(-1).d.localeCompare(a[1].at(-1).d));
+ modal('Your progress',`<p>Saved only in this browser on this device. Clearing browser data deletes it.</p>${rows.map(([id,l])=>{const best=d=>d.sets.reduce((a,b)=>b[0]*(1+b[1]/30)>a[0]*(1+a[1]/30)?b:a),show=([w,r])=>w?w+' kg × '+r:r+' reps';return `<div class="logline"><b>${ex[id].name}</b><span>${show(best(l[0]))}${l.length>1?' → <strong>'+show(best(l.at(-1)))+'</strong>':''}</span><small>${l.length} session${l.length>1?'s':''} · ${l.at(-1).d}</small></div>`}).join('')||'<p>Nothing yet. Tap Start set, then Done, and your sets appear here.</p>'}${rows.length?`<button class="link" onclick="if(confirm('Delete all saved sets from this device?')){for(const k in history)delete history[k];store.write('log',history);progress()}">Delete my history</button>`:''}`)
+}
 let timer={left:90,end:0,title:'Rest',run:false,active:false},interval=null;
 function startTimer(sec,label='Rest'){
  if(interval)cancelCircuit();timer={left:sec,end:Date.now()+sec*1000,title:label||'Exercise',run:true,active:true};showTimer()
@@ -1869,7 +2426,8 @@ function clock(){
  let txt=timer.active?timer.left?dur(timer.left):'Done':'Timer';
  if(b.dataset.last!==txt){b.dataset.last=txt;b.classList.toggle('running',timer.active);b.innerHTML=icon('Timer')+txt}
  if($('count')){$('count').textContent=dur(timer.left);$('timerTitle').textContent=timer.left?timer.title:'Time’s up';$('run').textContent=timer.run?'Pause':timer.left?'Start':'Restart'}
- if(interval&&interval.run)advance()
+ if(interval&&interval.run)advance();
+ tickRun()
 }
 function startCircuit(){
  if(interval){cancelCircuit();return}
@@ -1885,14 +2443,15 @@ function advance(){
  let c=interval;if(!c)return;
  if(c.run)c.elapsed=Date.now()-c.start;
  let seconds=Math.floor(c.elapsed/1000),n=Math.floor(seconds/60),sec=seconds%60,s=workSecs(week),easy=sec>=s,step=n*2+Number(easy);
- if(n>=8){stopCircuit();pick(plan.items.length-1);$('stage').scrollIntoView({block:'start'});return}
+ if(n>=8){stopCircuit();for(const e of plan.items)if(e.s==2)run.done[e.pos]=true;pick(plan.items.findIndex(e=>e.s==3));$('stage').scrollIntoView({block:'start'});return}
  let entries=plan.group.find(g=>g.s==2).entries,pos=entries[n%4].pos;
  if(step!=c.index){
  c.index=step;pick(pos,true);
- if(easy){current={...plan.items[0],seconds:60-s,reps:(60-s)+' sec',s:2,label:'Recovery',sets:2};player();$('content').querySelector('.notice').textContent='Easy march. Keep breathing and prepare for the next move.'}
+ say(easy?'Easy walk':ex[entries[n%4].id].name);
+ if(easy){current={id:'march',pos:pos,seconds:60-s,reps:(60-s)+' sec',s:2,label:'Recovery',sets:2};player();$('content').querySelector('.notice').textContent='Walk it out and breathe. Next move is coming.'}
  $('timed').innerHTML=icon('Square')+' Stop circuit';
  }
- let label=easy?'Easy march':ex[entries[n%4].id].name,next=easy?(n==7?'Cool-down':ex[entries[(n+1)%4].id].name):'Easy march';
+ let label=easy?'Easy walk':ex[entries[n%4].id].name,next=easy?(n==7?'Stretch':ex[entries[(n+1)%4].id].name):'Easy walk';
  const block=$('interval');block.className='show';
  const key=step+'-'+c.run;if(block.dataset.key!=key||!$('remain')){
  block.dataset.key=key;block.innerHTML=`<b id="remain"></b><div>${c.run?label:'Paused'}<span>Round ${n<4?1:2}/2 · Next · ${next}</span></div>${iconBtn(c.run?'Pause':'Play','toggleCircuit()',c.run?'Pause circuit':'Resume circuit','ctl')}${iconBtn('X','cancelCircuit()','End circuit','ctl')}`
@@ -1902,7 +2461,8 @@ function advance(){
 function cancelCircuit(){stopCircuit();pick(idx)}
 setInterval(clock,250);
 
-const families=['All','Barbell','Chest','Legs','Shoulders','Lats','Biceps','Triceps','Core','Cardio','Warm-up'];
+const families=['All','Barbell','Dumbbell','Machine','Cable','Chest','Back','Shoulders','Legs','Biceps','Triceps','Core','Cardio','Warm-up','Stretch'];
+const kit={Barbell:/barbell|ez bar/i,Dumbbell:/dumbbell/i,Machine:/machine|leg press|pulldown|leg curl|45°/i,Cable:/cable|pulley/i};
 function library(){
  $('body').innerHTML=`<div class="heading spread"><div><h1>Exercise library</h1><p>${Object.keys(ex).length} movements · Select one to see its technique.</p></div><label class="search row">${icon('Search')}<input type="search" aria-label="Search exercises" placeholder="Exercise, muscle or equipment" id="search" oninput="query=this.value;cards()"></label></div><div id="filters" class="filters"></div><div id="mix"></div><div class="library" id="library"></div>`;
  $('search').value=query;cards()
@@ -1910,45 +2470,31 @@ function library(){
 function choose(f){filter=f;query='';$('search').value='';cards()}
 function cards(){
  $('filters').innerHTML=families.map(f=>`<button class="chip ${filter==f?'on':''}" aria-pressed="${filter==f}" onclick="choose('${f}')">${f}</button>`).join('');
- const visible=Object.values(ex).filter(e=>(filter=='All'||filter==e.group||filter=='Barbell'&&e.equip.toLowerCase().includes('barbell'))&&[e.name,e.group,e.equip,e.target,e.why,getTargets(e.id),coach[e.id].hand,coach[e.id].label].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+ const visible=Object.values(ex).filter(e=>(filter=='All'||filter==e.group||kit[filter]?.test(e.equip))&&[e.name,e.group,e.equip,e.target,e.why,getTargets(e.id),coach[e.id].hand,coach[e.id].label].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
  let mix='';
- let key=filter=='Lats'?'Lats & back':filter;
+ let key={Barbell:'Barbell only',Dumbbell:'Dumbbells only',Machine:'Machines only',Cardio:'Conditioning'}[filter]||filter;
  if(collection[key]){
-   mix=`<div class="choices"><div class="spread"><h3>${key+' workouts'}</h3>${filter=='Cardio'?levelSelect():''}</div><p>${filter=='Cardio'?'Floor intervals use '+workSecs(week)+' seconds of work and '+(60-workSecs(week))+' seconds of easy marching.':filter=='Barbell'?'Choose a routine below or open a single lift. The exercise demos show working reps. Rehearse rack setup, spotting and re-racking with a coach.':prepareTips[filter]||''}</p>
-   <div class="gallerybar">${collection[key].map((w,i)=>`<button class="btn" onclick="selectPlan('${key}',${i},true,week)">${w.label}</button>`).join('')}</div></div>`
+   mix=`<div class="choices"><div class="spread"><h3>${key+' workouts'}</h3></div><p>${prepareTips[filter]||''}</p>
+   <div class="gallerybar">${collection[key].map((w,i)=>`<button class="btn" onclick="selectPlan('${key}',${i})">${w.label}</button>`).join('')}</div></div>`
  }
  $('mix').innerHTML=mix;
  $('library').innerHTML=visible.map(e=>`<button class="libcard" onclick="explore('${e.id}')"><span class="art" data-id="${e.id}"></span><span>${e.name}</span><small class="sub">${e.equip}</small></button>`).join('')||'<p>No matching movement. <button class="link" onclick="choose(&quot;All&quot;)">Clear filters</button></p>';
  if(window.libObserver)window.libObserver.disconnect();const obs=window.libObserver=new IntersectionObserver((entries,o)=>{for(let ent of entries)if(ent.isIntersecting){let el=ent.target;el.innerHTML=thumb(el.dataset.id,true);o.unobserve(el)}},{rootMargin:'140px'});document.querySelectorAll('.art').forEach(node=>obs.observe(node))
 }
 const fitCopy=`<p><strong>Strength and conditioning</strong></p><p>Use your proportions to adjust the equipment. Your height alone cannot predict a seat notch or stride length. Check the “Your setup” tab on each move.</p><p>Choose stable equipment rated for you and any added load. Use shoes with a secure, comfortable fit. Bodyweight can be plenty of resistance.</p><p>Stop for sharp pain, new swelling, dizziness or unusual shortness of breath. Seek urgent medical help for chest pain, fainting or severe trouble breathing.</p>`;
-function personal(){modal('Your setup',fitCopy)}
 function guide(){
  const block=(ic,h,p)=>`<section class="guideBlock"><h2 class="row">${icon(ic)} ${h}</h2>${p}</section>`;
- $('body').innerHTML=`<div class="heading"><h1>Plan guide</h1><p>Choose one workout per visit. Use the upper/lower rotation if you want a balanced four-session week.</p></div>
+ $('body').innerHTML=`<div class="heading"><h1>Plan guide</h1><p>Train four days, eat enough protein, sleep, and add a little each week.</p></div>
  <div class="guidegrid">${
- block('CalendarDays','Choose your workout',`<button class="btn primary" onclick="coachPick()">Coach picks</button><p>Choose a muscle, push or pull, a full-body compound routine, or an upper/lower session. Each variation is a complete workout. The time includes rest and equipment changes. Standalone cardio is shorter.</p>
- <div class="guidemenu">${['Chest','Legs','Lats & back','Shoulders','Biceps','Triceps','Arms','Core','Push','Pull','Compound','Barbell','Cardio'].map(f=>`<button class="btn" onclick="selectPlan('${f}')">${f}</button>`).join('')}</div>
- <p style="margin-top:18px"><strong>Plan for overlap.</strong> Chest, shoulders and triceps share pressing work. Back and biceps share pulling. Deadlifts also train legs. Avoid training the same muscles hard on consecutive days. Allow longer if still sore.</p>`)
+ block('CalendarDays','Your 12 weeks',`${blocks.map((b,i)=>`<p><strong>Weeks ${i*4+1}–${i*4+4} · ${b.name}</strong><br>${b.main[0]} × ${b.main[1]} on the big lifts. ${b.note}</p>`).join('')}<p>Weeks 4, 8 and 12 are easy weeks.</p><button class="btn primary" onclick="openPlan()" style="margin-top:14px">Open my week</button>`)
  }${
- block('Layers','Optional four-week rotation',`<p>For four visits a week, try the upper and lower sessions below with rest between repeated muscle groups. For example, train Monday, Tuesday, Thursday and Saturday. Select a week to vary the exercises.</p>
- <div class="levelpicker">${menuSelect('Rotation week',weekNames.map((a,i)=>[i,'Week '+(i+1)]),rotationWeek,'rotationWeek=+this.value;guide()','CalendarDays')}</div>
- <p style="margin:12px 0">${prompts[rotationWeek]}</p>
- ${rotations.map(f=>`<button class="line" onclick="selectPlan('${f}',rotationWeek,true)"><b>${f}</b><span class="sub">${collection[f][rotationWeek].label}</span>${buildSession(collection[f][rotationWeek],rotationWeek).minutes} min ${icon('ChevronRight')}</button>`).join('')}
- <p>Use the remaining days for recovery or easy cardio. Badminton can count toward weekly activity.</p>`)
+ block('Dumbbell','How to get stronger',`<p><strong>1.</strong> Pick a weight that leaves 1–3 good reps in reserve.</p><p><strong>2.</strong> Add reps until every set reaches the top of the range.</p><p><strong>3.</strong> Then add 2.5 kg for upper body or 5 kg for legs, and start again at the bottom of the range.</p><p>Muscle grows because the demand keeps rising in small steps. This is called progressive overload.</p>`)
  }${
- block('Layers','How to progress',weekNames.map((n,i)=>`<p><strong>Week ${i+1} · ${n}</strong><br>${prompts[i]}</p>`).join('')+`<p>Repeat a week if needed. Improve one thing at a time, such as a smoother return, one more good rep or a small increase in resistance.</p>`)
+ block('Activity','Fat loss',`<p>Lifting keeps your muscle. Food decides whether you lose fat. A small daily calorie deficit works better than a crash diet.</p><p>Build up to 150 minutes a week of easy cardio such as brisk walking or cycling. You cannot choose where the fat comes off first.</p>`)
  }${
- block('Dumbbell','At the gym',`<p><strong>Before you lift.</strong> Choose Warm-up in the session list. Start with five easy minutes, use the movement drills, then rehearse the first lift with very light resistance. Add a light set before any unfamiliar lift.</p>
- <p><strong>Read the prescription.</strong> 3 × 8–10 means three sets of eight to ten good reps. For “/ side”, finish both sides before resting. Tap the rest time to start a countdown. Take longer if breathing or control has not recovered.</p>
- <p><strong>Take your time.</strong> The listed seconds follow the phases on the Breathing tab. Lower first when starting a squat or press from the top. Never force a speed, range or breath hold. Stop when form deteriorates.</p>
- <p><strong>Finish gently.</strong> Slow down over five minutes. Optional gentle stretches can follow while warm. Breathe normally and hold for 10–30 seconds without bouncing.</p>`)
+ block('Settings2','Fit and safety',fitCopy+`<p>Set the rack safeties and have a spotter for heavy barbell presses, or use a machine. The animation is a simplified model. It cannot check your own form.</p>`)
  }${
- block('Activity','Cardio and fat loss',`<p>Work gradually toward at least 150 minutes of moderate aerobic activity per week, or 75 vigorous minutes, or an equivalent mix. Count the minutes at that intensity. Brief gym finishers alone leave a gap.</p><p>For example, five 30-minute brisk walks add up to 150 minutes. Count other moderate activity toward that total. You should be able to talk, with singing difficult.</p><p>Strength training helps maintain muscle. Fat loss depends on your overall energy balance over time. Training one area cannot choose where fat comes off.</p><p><strong>Floor progression</strong> · Two rounds of four moves. Each minute includes an easy march. Only progress while you can keep a steady rhythm.</p><div class="row" style="margin-top:12px">${[0,1,2,3].map(i=>`<button class="chip" onclick="selectPlan(&quot;Cardio&quot;,0,false,${i})">Level ${i+1} · ${workSecs(i)}s / ${60-workSecs(i)}s</button>`).join('')}</div>`)
- }${
- block('Settings2','Fit and safety',fitCopy+`<p>Ask a trainer to check unfamiliar lifts. Use a light training bar, secure the plates and set the rack safeties. Have a competent spotter for bench work. Use a machine alternative if that setup is unavailable. Never copy a depicted load. The animation is a simplified model. Its highlights show approximate areas and cannot evaluate your form.</p>`)
- }${
- block('BookOpen','Using this guide',`<p>Use All workouts to browse. Tap Swap to replace a movement during this visit. The selection resets when you open a new workout. Drag a demonstration to rotate it, or tap a camera angle. Pause and move the slider to inspect a position. Tap 1× for slower playback. Tap Form check to freeze a key position. The dots mark landmarks on the example. Tap Target or Grip for a rotatable close-up. Double tap to zoom. While zoomed, use Rotate to look around the detail or Pan to reposition it. The teal line traces one moving joint or hand. Teal in a grip close-up marks the thumbs. Grip views show orientation with illustrative handles and spacing. Use the setup cue to choose your actual width. The timers are visual, so keep the page visible.</p><p>The saved HTML includes the animations and exercise cues. Open the downloaded file in a browser that runs JavaScript. Reference links need internet. Some demonstrations use a related grip or machine.</p><p>The suggested workouts and interval timings are coaching suggestions. The sources below cover training principles and exercise technique.</p>
+ block('BookOpen','Using this page',`<p>Drag the figure to turn it and pinch to zoom. Labels switch between muscles and posture every two reps. Tap Labels to keep one.</p><p>Tap Start full workout to be guided from warm-up to stretches. Your sets are saved only in this browser.</p><p>The workouts are coaching suggestions. Sources for training principles and technique:</p>
  <div class="source">${[['acsm','ACSM · Resistance training'],['mayo','Mayo Clinic · Lifting technique'],['aha','American Heart Association · Warm-up and cooldown'],['cdc','CDC · Activity and weight'],['talk','CDC · Talk test'],['mayoVideos','Mayo Clinic · Exercise videos'],['ace','ACE · Exercise library'],['nsca','NSCA · Safety and spotting (PDF)'],['pec','Chest regions and bench angle'],['emg','Interpreting muscle signals']].map(([key,title])=>ext(links[key],title)).join('')}</div>`)
  }</div>`
 }
@@ -1956,7 +2502,7 @@ function guide(){
 
 // The main view, muscle atlas and hand detail use the same renderer.
 let markers=null,canvas=null,ctx,cam,angle,pitch,videoTime=0,speed=1,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,lastTime=0,previous=0,phaseTitle='',firstView=0,redraw=true;
-let dragPan=false,mode='rep',mag=1,panX=0,panY=0,showAssist=false,showTrail=true,detailMesh,detailPose,trailSet=null,restoreRep,rememberPlay;
+let dragPan=false,mode='rep',mag=1,panX=0,panY=0,showAssist=true,showTrail=true,detailMesh,detailPose,trailSet=null,restoreRep,rememberPlay;
 const viewCache={},getTargets=(id,extra=false)=>coach[id][extra?'help':'main'].map(k=>namesOf[k]).join(' · ');
 function snapshotArt(id,type){
  const key=id+'-'+type;
@@ -1990,13 +2536,14 @@ function positions(){
  if(mode=='grip'&&!isStance(b.grip))return [['Grip',detailPose.turn,detailPose.p],['Flip',detailPose.turn,-detailPose.p],['Side',-104,18],['Front',0,18]];
  if(mode=='check')return [['Check',detailPose.turn,detailPose.p],['Front',0,7],['Side',detailPose.turn>0?90:-90,7],['Top',0,85]];
  if(mode=='muscle')return [['Target',detailPose.turn,detailPose.p],['Front',0,5],['Side',-90,6],['Back',180,6]];
- let top=matIds.includes(id),ang=id=='legpress'?64:top?49:8;
+ let top=matIds.includes(id)||coach[id].grip=='floor',ang=id=='legpress'?64:top?49:8;
  const first=mode=='rep'?viewpoint(id):[detailPose.turn,detailPose.p];
  return [['Best',...first],['Front',0,ang],['Side',-90,5],[top||id=='legpress'?'Top':'Back',top||id=='legpress'?0:180,top||id=='legpress'?86:9]]
 }
 function drawAngles(){
- $('anglebar').innerHTML=positions().map(([title],j)=>`<button class="ac" aria-pressed="${firstView==j}" onclick="preset(${j})">${title}</button>`).join('')+(mode=='rep'&&ex[current.id].group!='Cardio'?`<button class="ac pathbtn" title="Show movement path" onclick="toggleTrail()" aria-pressed="${showTrail}">${icon('Move3d')} Path</button>`:'')
+ $('anglebar').innerHTML=positions().map(([title],j)=>`<button class="ac" aria-pressed="${firstView==j}" onclick="preset(${j})">${title}</button>`).join('')+(mode=='rep'&&ex[current.id].group!='Cardio'?`<button class="ac pathbtn" title="Show movement path" onclick="toggleTrail()" aria-pressed="${showTrail}">${icon('Move3d')} Path</button>`:'')+(mode=='rep'?`<button class="ac overlaybtn" onclick="nextOverlay()" aria-pressed="${overlay!='off'}" title="Change what the labels show">${icon(overlay=='off'?'EyeOff':'Eye')} ${{auto:'Labels',muscle:'Muscles',form:'Posture',off:'No labels'}[overlay]}</button>`:'')
 }
+function nextOverlay(){const o=['auto','muscle','form','off'];overlay=o[(o.indexOf(overlay)+1)%4];drawAngles();redraw=true}
 function toggleTrail(){showTrail=!showTrail;drawAngles();redraw=true}
 function preset(j){
  firstView=j;let v=positions()[j];angle=v[1];pitch=v[2];panX=panY=0;drawAngles();setCam()
@@ -2023,7 +2570,7 @@ function refreshDetail(){
  let id=current.id,b=coach[id],m=mode=='muscle',standing=isStance(b.grip);
  if(mode=='check'){
   let stop=makeStop(id);detailMesh=stop.mesh;detailPose=stop.pose;markers=stop.pts;
-  $('closeNotes').innerHTML=`<b>${checks[id].headline}</b><span>${checks[id].tip}</span>`;
+  $('closeNotes').innerHTML=`<b>${checkOf(id).headline}</b><span>${checkOf(id).tip}</span>`;
   return
  }
  detailMesh=m?atlasModel(id,!showAssist):gripModel(id);
@@ -2044,7 +2591,7 @@ function panelMode(key){
  $('viewtag').textContent=ex[id].name;
  if(!moving){refreshDetail();resetView()}
  else if(restoreRep){[angle,pitch,mag,panX,panY,firstView]=restoreRep;playing=rememberPlay;setPlaying();drawAngles()}
- canvas.setAttribute('aria-label',moving?'Rotatable demonstration of '+ex[id].name:key=='check'?'Form checkpoint. '+checks[id].headline:key=='muscle'?'Muscle detail. '+getTargets(id):'Setup detail. '+coach[id].label);
+ canvas.setAttribute('aria-label',moving?'Rotatable demonstration of '+ex[id].name:key=='check'?'Form checkpoint. '+checkOf(id).headline:key=='muscle'?'Muscle detail. '+getTargets(id):'Setup detail. '+coach[id].label);
  sizeModel();previous=0;drawMotion()
 }
 function initMotion(){
@@ -2078,7 +2625,7 @@ function initMotion(){
  };
  canvas.onlostpointercapture=canvas.onpointercancel=e=>{fingers.delete(e.pointerId);start=null};
  canvas.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();angle+=e.key=='ArrowRight'?15:e.key=='ArrowLeft'?-15:0;pitch=clamp(pitch+(e.key=='ArrowUp'?10:e.key=='ArrowDown'?-10:0),-75,88);firstView=-1;drawAngles();setCam()}if(e.key==' '&&mode=='rep'){e.preventDefault();togglePlay()}};
- const fromTop=['bbbench','pausebench','bbincline','bbclose','bbsquat','bbrdl','bbtri','chestfly','inclpush','pullover','overhead','dbsquat','dbsplit','bench','incline','closebench','press','rdl','hinge','squat','goblet','pause','split','legpress','skull','reach'].includes(current.id);
+ const fromTop=pose(current.id).top||['bbbench','pausebench','bbincline','bbclose','bbsquat','bbrdl','bbtri','chestfly','inclpush','pullover','overhead','dbsquat','dbsplit','bench','incline','closebench','press','rdl','hinge','squat','goblet','pause','split','legpress','skull','reach'].includes(current.id);
  if(fromTop)videoTime=ex[current.id].phases[0].time;
  drawMotion()
 }
@@ -2121,9 +2668,10 @@ function cadence(e,time){
  while(i<e.phases.length-1&&v>=e.phases[i].time){v-=e.phases[i].time;i++}
  let p=e.phases[i],f=v/p.time,s=f*f*(3-2*f),t;
  let bottom=['pause','pausebench','deadlift'].includes(e.id);
+ if(pose(e.id).hold){const q=local/total;return {i,t:(1-cos(2*Math.PI*q))/2,p,f,local,total,other:false,cue:coach[e.id].cues[i?1:0]}}
  if(bottom)t=i===0?s:i===1?1-s:0;
  else t=i===0?s:i===e.phases.length-1?1-s:1;
- if(['tread','bike'].includes(e.id))t=local/total;
+ if(['tread','bike'].includes(e.id)||pose(e.id).linear)t=local/total;
  return {i,t,p,f,local,total,other:Math.floor(time/total)%2===1,cue:coach[e.id].cues[i===0?0:(bottom?i===1:i===e.phases.length-1)?1:2]}
 }
 function drawMotion(){
@@ -2139,28 +2687,38 @@ function drawMotion(){
  let sc=$('scrub');sc.value=1000*local/total;sc.style.setProperty('--value',local/total*100+'%');
  let m=model(e.id,t,other,false,!showAssist);render(ctx,cam,m);
  if(showTrail)drawTrail(ctx,cam,e.id,t,other,m.joints);
+ const cycles=Math.floor(videoTime/total),show=overlayMode(cycles);
+ if(show!='off'&&mag<1.6)drawCallouts(ctx,cam,show=='form'?formCallouts(e.id,m,cam):muscleCallouts(e.id,m,cam),{id:e.id,show},show=='muscle'?forceSpots(e.id,m):[]);
+ if(show=='muscle')drawForces(ctx,cam,e.id,m,t);
+ countRep(cycles);
  redraw=false
 }
 page('work');clock();requestAnimationFrame(animate);
 
-function coachPick(last=0,round=0){
- const choices=['Fresh','Push','Pull','Legs','Upper','Full body','Badminton'];
- const groups=[
-  [['Upper A',0,'Push and pull together. A good starting point after a rest day.'],['Compound',2,'Cover the major movement patterns with dumbbells and one bench.'],['Chest',4,'Practise your incline press and upward fly with a light first set.'],['Upper B',0,'Work the upper chest, lats and rear shoulders together.']],
-  [['Legs',2,'Give pressing muscles a break. Use the supported leg machines.'],['Pull',0,'If your shoulders feel fresh, focus on your lats and biceps.'],['Lower B',0,'Pair single-leg practice with supported leg work.'],['Lower A',0,'Squat and hinge while your chest and triceps recover.']],
-  [['Push',2,'Use one bench for pressing. Keep your shoulders comfortable.'],['Legs',2,'Machines keep the demand on your back and grip low. Skip this if you just deadlifted.'],['Chest',0,'Press with a spotter. Keep a couple of good reps in reserve.'],['Push',3,'Try raised push-ups and a shoulder press without a barbell bench.']],
-  [['Upper A',0,'Use a supported press, seated row and pulldown while your legs recover.'],['Lats & back',6,'Keep the first pulls seated after a hard squat or hinge.'],['Chest',2,'Prioritise the chest press machine. Keep your feet comfortably planted.'],['Arms',1,'Stay with the bench and dumbbells while your legs recover.']],
-  [['Lower A',0,'Cover knees and hips, then finish with a short standing circuit.'],['Lower B',1,'Use the leg press first, followed by single-leg control.'],['Legs',2,'Use the supported machines if your arms or grip are still tired.'],['Lower B',2,'Train each leg through a split stance, then work the hips and trunk.']],
-  [['Cardio',3,'Keep it easy. If you still feel worn out, take a rest day.'],['Cardio',2,'Choose a gentle seated ride at a pace you can talk through.']],
-  [['Upper A',2,'Keep the first press supported and let your legs recover from court movement.'],['Lats & back',2,'Choose a cable session if your hitting shoulder feels comfortable.'],['Chest',2,'Start on the chest machine and keep enough energy for your next court session.'],['Upper A',1,'A neutral pull and horizontal press keep this session mostly upper body.']]
- ];
- let list=groups[last],show=list.slice(round*2,round*2+2);
- modal('Coach picks',`<div class="coachbox"><h3>What did you train last?</h3><div class="lastwork">${choices.map((s,i)=>`<button class="chip ${last==i?'on':''}" aria-pressed="${i==last}" onclick="coachPick(${i})">${s}</button>`).join('')}</div>
- <p>${last===5?'Recovery comes first. These are optional easy sessions.':last===6?'After court time, give your legs a break.':'Choose one for today. Start with the warm-up.'}</p>
- ${show.map(([key,j,why])=>{let c=collection[key][j],p=buildSession(c,0);return `<button class="recommend" onclick="selectPlan('${key}',${j},true,0)"><span class="thumb">${thumb(c.ids[0]||(j==2?'bike':'dig'))}</span><span><b>${key} · ${c.label}</b><small>${p.minutes} min · ${c.ids.length?c.ids.length+' exercises':'Easy pace'}</small><em>${why}</em></span></button>`}).join('')}
- <div class="spread">${list.length>2?`<button class="btn" onclick="coachPick(${last},${1-round})">${round?'First two':'Two more'}</button>`:''}<button class="link" onclick="browse()">All workouts</button></div>
- <p class="footnote">For your four gym visits, alternate upper and lower sessions. Keep two or three good reps in reserve. Choose rest if you’re still sore or unusually tired.</p></div>`)
+function coachPick(last=0){
+ const choices=['Rested','Push','Pull','Legs','Upper body','Full body','Court sport'];
+ const picks=[
+  [['Upper A','Start the week with a big press and row.'],['Lower A','Squat day while you are fresh.'],['Full body','Only one gym day free? Cover everything.']],
+  [['Pull','Chest and triceps rest while your back works.'],['Lower A','Upper body rests completely.'],['Legs','A full leg day.']],
+  [['Push','Back and biceps rest while you press.'],['Lower A','Grip gets a break. Skip if you deadlifted yesterday.'],['Legs','Machines keep your lower back fresh.']],
+  [['Upper A','Legs rest while you press and row.'],['Upper B','Legs rest while you pull and press.'],['Shoulders','Short and easy on the legs.']],
+  [['Lower A','Upper body rests while you squat.'],['Lower B','Hips and hamstrings.'],['Core','Shorter and easier to recover from.']],
+  [['Stretch','Everything worked yesterday. Recover today.'],['Conditioning','Easy cardio on the bike or treadmill.']],
+  [['Upper B','Legs rest after the court.'],['Back','Helps balance a hitting shoulder.'],['Stretch','If your legs feel heavy.']]
+ ][last];
+ const best=name=>name=='Legs'&&last==2?3:name=='Conditioning'&&last==5?5:split4[name]?Math.floor(week/4):0;
+ modal('What should I train?',`<div class="coachbox"><h3>What did you train last?</h3><div class="lastwork">${choices.map((s,i)=>`<button class="chip ${last==i?'on':''}" aria-pressed="${i==last}" onclick="coachPick(${i})">${s}</button>`).join('')}</div>
+ ${picks.map(([key,why])=>{const j=best(key),c=collection[key][j],p=buildSession(c,week);return `<button class="recommend" onclick="selectPlan('${key}',${j})"><span class="thumb">${thumb(sampleMove(c))}</span><span><b>${key} · ${c.label}</b><small>${p.minutes} min</small><em>${why}</em></span></button>`}).join('')}
+ <button class="link" onclick="browse()">See all workouts</button></div>`)
 }
+const sampleMove=c=>c.ids[0]||c.machine||c.stretches?.[0]||c.circuit?.split(' ')[0];
+function openPlan(){
+ const b=Math.floor(week/4);
+ modal('12-week plan',`<p>Four gym days a week. Add one or two easy cardio days.</p><div class="weeks">${Array.from({length:12},(_,w)=>`<button class="chip ${w==week?'on':''}" aria-pressed="${w==week}" onclick="setWeek(${w});openPlan()">${w+1}</button>`).join('')}</div>
+ <h3>${weekTitle(week)}</h3><p>${weekNote(week)}</p>
+ ${[['Mon','Upper A'],['Tue','Lower A'],['Wed',null],['Thu','Upper B'],['Fri','Lower B'],['Sat','Conditioning'],['Sun',null]].map(([d,n])=>n?`<button class="dayline" onclick="selectPlan('${n}',${n=='Conditioning'?0:b})"><small>${d}</small><b>${n}</b><span>${collection[n][n=='Conditioning'?0:b].label}</span>${icon('ChevronRight')}</button>`:`<div class="dayline rest"><small>${d}</small><b>Rest</b><span>Walk, stretch, sleep</span></div>`).join('')}`)
+}
+function setWeek(w){week=w;store.write('week',w);newWeek(w)}
 
 
 </script>
