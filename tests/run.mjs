@@ -89,7 +89,7 @@ suites.tracker=[phone,async({js,ok,load,snap})=>{
  ok('best lift',await best(id),'79 kg × 10');ok('best assisted pull-up is least help',await best('pullup'),'25 kg × 8');ok('best hold is longest',await best('plank'),'45 sec');
  await js("selectPlan('Chest',2)");await set(60,10);ok('old days are never dropped',await js(`liftLog.${id}.length`),51);
  ok('assistance not counted as lifted',await js("liftLog.pullup.push({d:today(),sets:[[30,10]]});todayTotals()"),{sets:2,volume:600});
- await js('progress()');await sleep(200);await snap('progress');
+ await js("progress('exercises')");await sleep(200);await snap('progress');
  ok('every lift opens',await js("(()=>{for(const k in liftLog){liftDetail(k);if(/NaN|undefined|Infinity/.test($('modal').innerHTML))return k}return 'ok'})()"),'ok');
  await js(`liftDetail('${id}')`);await sleep(200);await snap('trend');
  ok('chart tap shows the day',await js("(()=>{const s=document.querySelector('.trend svg'),r=s.getBoundingClientRect();s.dispatchEvent(new PointerEvent('pointerdown',{clientX:r.left+2,bubbles:true}));return $('trendPoint').textContent})()"),'1 Jan · 40');
@@ -105,6 +105,28 @@ suites.tracker=[phone,async({js,ok,load,snap})=>{
  ok('bad entries dropped',await js('[liftLog.dip,liftLog.nope]'),[[{d:'2026-01-03',sets:[[30,9]]}],null]);
  await load2('hello');ok('wrong file refused',await js('lastAlert'),'That file is not a FORM backup.');
  await js("Storage.prototype.setItem=()=>{throw Error('full')};saveLog()");ok('failed save is reported',(await js('lastAlert')).startsWith('This device could not save'));
+}];
+
+suites.resume=[phone,async({js,ok,load,snap})=>{
+ const quiet="window.confirm=()=>true;window.alert=m=>window.lastAlert=m";
+ const reopen=async()=>{await load();await js(quiet)},where='[chosen.name,chosen.label,ex[current.id].name,run.set,run.phase,run.on]';
+ await js("selectPlan('Chest',2);startWorkout();pick(plan.items.findIndex(e=>e.s==1));swapIn(1,swapsFor(chosen.ids[1]).find(id=>!plan.ids.includes(id)));pick(plan.items.findIndex(e=>e.s==1));beginSet();$('logKg').value=40;$('logReps').value=10;finishSet()");
+ const before=await js(where),end=await js('run.end'),ids=await js('plan.ids');await reopen();
+ ok('reopens on the same exercise, set and rest',await js(where),before);ok('rest timer kept its end time',await js('run.end'),end);ok('swapped exercise kept',await js('plan.ids'),ids);
+ ok('timer is counting',await js("/^0[01]:\\d\\d$/.test($('runLeft').textContent)&&run.left<=current.rest"));await snap('rest');
+ await js("const p=store.read('place');p.restEnd=Date.now()-1;Storage.prototype.setItem.call(localStorage,'form.place',JSON.stringify(p))");await reopen();
+ ok('rest that ran out is over',await js('[run.phase,run.set]'),['ready',2]);
+ await js('beginSet()');await reopen();ok('closed mid-set: set is ready to redo',await js('[run.phase,run.set]'),['ready',2]);
+ const broken=async(what,edit)=>{await js(`{const p=store.read('place');${edit};store.write('place',p)}`);await reopen();ok(what,await js('chosen.name'),'Upper A');await js("selectPlan('Chest',2)")};
+ await broken('old place is ignored','p.at-=5*3600e3');await broken('renamed workout is ignored',"p.label='gone'");await broken('removed exercise is ignored',"p.changes={0:'gone'}");
+ await js('finish()');await reopen();ok('finished workout does not reopen',await js('chosen.name'),'Upper A');
+ await js(`for(const k in liftLog)delete liftLog[k];const W='Chest · Heavy & <b>',R=chosen.name+' · '+chosen.label,A=chosen.ids[0],B=chosen.ids[1];Object.assign(liftLog,{
+  [B]:[{d:'2026-01-02',workout:R,sets:[[50,10]]},{d:'2026-01-09',workout:R,sets:[[45,10]]}],[A]:[{d:'2026-01-02',workout:R,sets:[[60,8]]},{d:'2026-01-09',workout:R,sets:[[60,8],[60,9]]}],
+  pullup:[{d:'2026-01-02',sets:[[40,8]]},{d:'2026-01-09',workout:R,sets:[[30,8]]}],dip:[{d:'2026-01-05',workout:W,sets:[[0,8]]}]});saveLog();progress()`);
+ ok('workouts listed newest first',await js("pastWorkouts().map(w=>[w.date,w.entries.length])"),[['2026-01-09',3],['2026-01-05',1],['2026-01-02',2],['2026-01-02',1]]);
+ await sleep(200);await snap('workouts');await js('workoutDetail(0)');await sleep(200);await snap('workout');
+ ok('compared with last time, in workout order',await js("[...document.querySelectorAll('#modal .change')].map(e=>e.textContent)"),['↑ Better','↓ Lower','↑ Better']);
+ ok('imported names stay plain text',await js("workoutDetail(1);[$('modalTitle').textContent,$('modalTitle').children.length]"),['Chest · Heavy & <b>',0]);
 }];
 
 const names=process.argv.slice(2).length?process.argv.slice(2):Object.keys(suites);let failed=0;
