@@ -274,7 +274,11 @@ nav{width:100%;order:3;height:43px;gap:0;justify-content:space-between;margin-to
 .rightwrong{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.rightwrong figure{margin:0;border-radius:12px;overflow:hidden;background:#2c343e}.rightwrong img{display:block;width:100%}.rightwrong figcaption{padding:9px 11px;font-size:.88rem;font-weight:700;color:#fff}.rightwrong .good{background:#17695f}.rightwrong .bad{background:#a33131}
 .weeks{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:14px 0 18px}.weeks .chip{padding:10px 0;text-align:center}
 .dayline{display:flex;width:100%;align-items:center;gap:12px;padding:13px 2px;border-top:1px solid var(--fine);text-align:left;font-size:.95rem}.dayline small{width:32px;color:var(--muted);font-weight:400}.dayline b{width:102px}.dayline span{flex:1;font-weight:400;color:var(--muted)}h3+p+.dayline{margin-top:14px}.dayline.rest b{color:var(--muted)}
-.logline{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 0;border-top:1px solid var(--fine)}.logline small{color:var(--muted)}.logline span{font-size:.94rem}#modal .logline:first-of-type{margin-top:14px}
+.logline{display:grid;grid-template-columns:1fr auto 18px;align-items:center;gap:2px 10px;padding:12px 0;border-top:1px solid var(--fine);width:100%;text-align:left;border-radius:0}.logline small{color:var(--muted);font-weight:400;grid-column:1/3}.logline svg{width:18px;color:var(--muted);grid-row:1/3;grid-column:3}.loghead{display:flex;justify-content:space-between;padding-right:28px;margin-bottom:6px}
+.setchips{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:10px}.setchips .chip{min-height:38px}.logday{border-top:1px solid var(--fine);padding:12px 0}.logday .setchips{margin-top:5px}.logday small,.bestline small{color:var(--muted)}
+.setedit{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}.setedit label{display:flex;align-items:center;gap:5px}.setedit input{width:74px;height:44px;border:1px solid #dcdee1;border-radius:9px;text-align:center;font:700 1rem var(--title)}.modalbody .setedit .btn{width:auto;margin:0}
+.bestline{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0}.bestline strong{font-size:1.35rem;letter-spacing:-.4px}
+.trend{margin:0 0 14px}.trend figcaption{display:flex;justify-content:space-between;gap:10px;font-size:.86rem;color:var(--muted)}.trend b{color:var(--ink);white-space:nowrap}.trend svg{display:block;width:100%;height:auto;touch-action:pan-y}.trend path{fill:none}.trend .base{stroke:var(--fine)}.trend .line{stroke:var(--fire);stroke-width:2;stroke-linejoin:round}.trend circle{fill:var(--fire);stroke:#fff;stroke-width:2}.trend circle.on{r:6px;fill:var(--ink)}.trend text{font:700 13px var(--title);fill:var(--ink)}.trend .when{font-weight:400;font-size:12px;fill:var(--muted)}
 .weekbtn{border-color:#ffd0be;background:#fff8f4}.railitem .tick{color:#1b8a5a}.railitem.finished{opacity:.62}
 .overlaybtn{min-width:0}.overlaybtn[aria-pressed=true]{border-color:#ffb38f;color:#ffd9c7;background:#51321f}
 #anglebar{flex-wrap:wrap}
@@ -2175,7 +2179,7 @@ function buildSession(chosen,w,substitutions={}){
 }
 
 // Saved in this browser only. Nothing is uploaded.
-const store={read(key,other){try{return JSON.parse(localStorage.getItem('form.'+key))??other}catch{return other}},write(key,v){try{localStorage.setItem('form.'+key,JSON.stringify(v))}catch{}}};
+const store={read(key,other){try{return JSON.parse(localStorage.getItem('form.'+key))??other}catch{return other}},write(key,v){try{localStorage.setItem('form.'+key,JSON.stringify(v));return true}catch{return false}}};
 let week=store.read('week',0);
 const liftLog={};Object.assign(liftLog,store.read('log',{}));
 let chosen=collection['Upper A'][Math.floor(week/4)],changes={},screen='work',plan=buildSession(chosen,week),idx=plan.items.findIndex(e=>e.s==1),expanded=[1],current=plan.items[idx],tab=0,filter='All',query='',solo=false;
@@ -2339,11 +2343,11 @@ function setTab(t){
  ][t]
 }
 function finish(){
- const sets=run.sets,volume=Math.round(run.volume);run.on=false;stayAwake(false);stopCircuit();run.phase='ready';trainer();
- modal('Workout complete',`${sets?`<p><strong>${sets} sets${volume?' · '+volume.toLocaleString()+' kg lifted':''}</strong></p>`:''}<p>Give these muscles about 48 hours before training them hard again.</p><button class="btn primary" onclick="progress()">See progress</button><button class="btn" onclick="coachPick()">What next?</button>`)
+ const {sets,volume}=todayTotals();run.on=false;stayAwake(false);stopCircuit();run.phase='ready';trainer();
+ modal('Workout complete',`${sets?`<p><strong>${sets} sets today${volume?' · '+volume.toLocaleString()+' kg lifted':''}</strong></p>`:''}<p>Give these muscles about 48 hours before training them hard again.</p><button class="btn primary" onclick="progress()">See progress</button><button class="btn" onclick="coachPick()">What next?</button>`)
 }
 // Guided workout: start, count, log, rest, next. The page also works without it.
-const run={on:false,phase:'ready',set:1,end:0,left:0,paused:false,half:false,done:{},voice:store.read('voice',true),lock:null,sets:0,volume:0};
+const run={on:false,phase:'ready',set:1,end:0,left:0,paused:false,half:false,done:{},voice:store.read('voice',true),lock:null};
 const today=()=>new Date().toLocaleDateString('en-CA');
 function say(text){if(!run.on||!run.voice||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replaceAll('·',',').replaceAll('–',' to '));u.rate=1.05;speechSynthesis.speak(u)}
 async function stayAwake(on){
@@ -2363,7 +2367,7 @@ function advice(item){
  const next=item.id=='pullup'?'Use less assistance today.':`Go up ${leg?5:2.5} kg today.`;
  return `Last time: ${best}. ${easyWeek(week)?'Easy week: go about 20% lighter.':ready?next:usesLoad(item.id)?'Same weight, try for one more rep.':'Try for one more rep.'}`
 }
-function startWorkout(){run.on=true;run.done={};run.sets=run.volume=0;stayAwake(true);pick(0);say(sessionName()+'. '+ex[current.id].name);$('stage').scrollIntoView({block:'start'})}
+function startWorkout(){run.on=true;run.done={};stayAwake(true);pick(0);say(sessionName()+'. '+ex[current.id].name);$('stage').scrollIntoView({block:'start'})}
 function endWorkout(){run.on=false;run.phase='ready';window.speechSynthesis?.cancel();stayAwake(false);trainer()}
 function toggleVoice(){run.voice=!run.voice;store.write('voice',run.voice);if(!run.voice)window.speechSynthesis?.cancel();trainer()}
 function resetRun(){run.phase='ready';run.set=(todayLog(current?.id)?.sets.length||0)%max(1,current?.sets||1)+1;run.left=0;run.paused=false}
@@ -2377,11 +2381,11 @@ function beginSet(){
 function finishSet(){
  const item=current,rep=$('logReps'),kg=$('logKg');
  if(item.s==1&&rep){
-  const r=+rep.value||0,w=kg?+kg.value||0:0;
+  const r=max(0,+rep.value||0),w=kg?max(0,+kg.value||0):0;
   if(r){
    const list=liftLog[item.id]??=[];let day=todayLog(item.id);
-   if(!day){day={d:today(),sets:[]};list.push(day);if(list.length>40)list.shift()}
-   day.sets.push([w,r]);store.write('log',liftLog);run.sets++;run.volume+=w*r
+   if(!day){day={d:today(),workout:chosen.name+' · '+chosen.label,sets:[]};list.push(day)}
+   day.sets.push([w,r]);saveLog()
   }
  }
  if(run.set<item.sets){run.set++;countdown('rest',item.rest);say('Rest '+item.rest+' seconds')}
@@ -2417,14 +2421,14 @@ function trainer(){
  box.hidden=circuit||solo;if(box.hidden)return;
  const dots=item.sets>1?`<span class="dots" aria-hidden="true">${Array.from({length:item.sets},(_,n)=>`<i class="${n+1<run.set||run.done[idx]?'full':n+1==run.set?'now':''}"></i>`).join('')}</span>`:'';
  const old=lastLog(item.id)?.sets,mine=todayLog(item.id)?.sets,guess=mine?.[mine.length-1]||old?.[min(run.set-1,old.length-1)];
- const inputs=s==1&&!solo?`${usesLoad(item.id)?`<label><input id="logKg" type="number" inputmode="decimal" min="0" step="0.5" value="${guess?.[0]||''}" placeholder="–"><small>kg</small></label>`:''}<label><input id="logReps" type="number" inputmode="numeric" min="0" value="${topRep(item.reps)}"><small>${/sec/.test(item.reps)?'sec':/steps/.test(item.reps)?'steps':'reps'}</small></label>`:'';
+ const inputs=s==1&&!solo?`${usesLoad(item.id)?`<label><input id="logKg" type="number" inputmode="decimal" min="0" step="0.5" value="${guess?.[0]||''}" placeholder="–"><small>kg</small></label>`:''}<label><input id="logReps" type="number" inputmode="numeric" min="0" value="${topRep(item.reps)}"><small>${repUnit(item.id)}</small></label>`:'';
  let main='',action='';
  if(run.phase=='rest'){main=`<div><small>Rest · then set ${run.set} of ${item.sets}</small><strong id="runLeft">${dur(run.left)}</strong></div>`;action=`<button class="btn black" onclick="skipRest()">Skip rest</button>`}
  else if(run.phase=='timed'){main=`<div><small>${String(item.reps).includes('side')?(run.half?'Second side':'First side'):e.name}</small><strong id="runLeft">${dur(run.left)}</strong></div>`;action=`<button class="btn" onclick="pauseRun()">${run.paused?'Resume':'Pause'}</button>`}
  else if(run.phase=='set'){main=`<div><small>Set ${run.set} of ${item.sets}</small><strong>${item.reps}</strong></div>${inputs}`;action=`<button class="btn primary" onclick="finishSet()">${icon('Check')} Done</button>`}
  else{main=`<div><small>${s==1?`Set ${run.set} of ${item.sets}`:item.label||sections[s]}</small><strong>${item.reps}</strong></div>`;action=`<button class="btn primary" onclick="beginSet()">${icon('Play')} ${s==1?'Start set':'Start'}</button>`}
  const hint=s==1?advice(item):'';
- box.innerHTML=`<div class="runrow">${main}${dots}${action}</div>${hint?`<p>${hint}</p>`:''}<div class="runfoot"><span class="bar"><i style="width:${100*idx/max(1,plan.items.length-1)}%"></i></span>${run.on?`<button class="link" onclick="toggleVoice()" aria-pressed="${run.voice}">Voice ${run.voice?'on':'off'}</button><button class="link" onclick="endWorkout()">End</button>`:`<button class="link" onclick="startWorkout()">Start full workout from warm-up</button>`}</div>`
+ box.innerHTML=`<div class="runrow">${main}${dots}${action}</div>${hint?`<p>${hint}</p>`:''}${s==1&&mine?`<div class="setchips"><small>Today</small>${setChips(item.id,todayLog(item.id))}</div>`:''}<div class="runfoot"><span class="bar"><i style="width:${100*idx/max(1,plan.items.length-1)}%"></i></span>${run.on?`<button class="link" onclick="toggleVoice()" aria-pressed="${run.voice}">Voice ${run.voice?'on':'off'}</button><button class="link" onclick="endWorkout()">End</button>`:`<button class="link" onclick="startWorkout()">Start full workout from warm-up</button>`}</div>`
 }
 navigator.storage?.persist?.();
 if(location.protocol.startsWith('http'))navigator.serviceWorker?.register('sw.js');
@@ -2439,7 +2443,7 @@ function readBackup(text){
  const number=v=>typeof v=='number'&&v>=0&&v<10000,log={};
  for(const [id,days] of Object.entries(data.log)){
   if(!Object.hasOwn(ex,id)||!Array.isArray(days))continue;
-  const good=days.filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d?.d)&&Array.isArray(d.sets)&&d.sets.length&&d.sets.every(x=>Array.isArray(x)&&x.length==2&&x.every(number))).map(({d,sets})=>({d,sets}));
+  const good=days.filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d?.d)&&Array.isArray(d.sets)&&d.sets.length&&d.sets.every(x=>Array.isArray(x)&&x.length==2&&x.every(number))).map(({d,workout,sets})=>({d,...(typeof workout=='string'&&{workout:workout.slice(0,80)}),sets}));
   if(good.length)log[id]=good
  }
  return {log,week:Number.isInteger(data.week)&&data.week>=0&&data.week<12?data.week:null}
@@ -2454,12 +2458,70 @@ async function importLog(file){
    if(same<0){own.push(day);added++}else if(day.sets.length>own[same].sets.length){own[same]=day;added++}}
   own.sort((a,b)=>a.d.localeCompare(b.d))
  }
- store.write('log',liftLog);if(firstUse&&backup.week!=null)setWeek(backup.week);
+ saveLog();if(firstUse&&backup.week!=null)setWeek(backup.week);
  progress();$('backupNote').textContent=added?`Added ${added} exercise day${added>1?'s':''}.`:'Nothing new in that file.'
+}
+function saveLog(){if(!store.write('log',liftLog))alert('This device could not save your sets. Export a backup now.')}
+const repUnit=id=>/sec/.test(ex[id].reps)?'sec':/steps/.test(ex[id].reps)?'steps':'reps';
+const showSet=(id,[w,r])=>(w?w+' kg × ':'')+r+(w&&repUnit(id)=='reps'?'':' '+repUnit(id));
+const showDay=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+function todayTotals(){
+ let sets=0,volume=0;
+ for(const id in liftLog){if(!ex[id])continue;for(const [w,r] of todayLog(id)?.sets||[]){sets++;if(id!='pullup'&&repUnit(id)=='reps')volume+=w*r}}
+ return {sets,volume:Math.round(volume)}
+}
+// what "stronger" means depends on the exercise, so each one is measured its own way
+function measure(id){
+ if(id=='pullup')return {title:'Help from the machine · kg, lower is better',value:([w])=>w,lower:true};
+ if(!liftLog[id].some(d=>d.sets.some(([w])=>w)))return {title:'Best set · '+repUnit(id),value:([,r])=>r};
+ if(repUnit(id)!='reps')return {title:'Weight · kg',value:([w])=>w};
+ // epley formula: turns weight and reps into one comparable number
+ return {title:'Estimated one-rep max · kg',value:([w,r])=>r>1?w*(1+r/30):w}
+}
+function bestSet(id,sets){
+ const {value,lower}=measure(id),gain=x=>lower?-value(x):value(x);
+ return sets.reduce((a,b)=>gain(b)>gain(a)||(gain(b)==gain(a)&&b[1]>a[1])?b:a)
+}
+const setChips=(id,day)=>day.sets.map((x,n)=>`<button class="chip" aria-label="Edit set ${n+1}: ${showSet(id,x)}" onclick="liftDetail('${id}','${day.d}',${n})">${showSet(id,x)}</button>`).join('');
+function trendChart(id){
+ const days=liftLog[id];if(days.length<2)return '<p class="sub">Your trend line starts after two days.</p>';
+ const {title,value}=measure(id),v=days.map(d=>value(bestSet(id,d.sets))),W=320,H=130,low=min(...v),span=max(...v)-low;
+ const time=days.map(d=>Date.parse(d.d)),x=i=>14+(W-28)*(time[i]-time[0])/(time.at(-1)-time[0]),y=n=>span?100-68*(n-low)/span:66;
+ const label=i=>`<text x="${i?W-4:4}" y="${y(v[i])-12}" text-anchor="${i?'end':'start'}">${+v[i].toFixed(1)}</text>`,last=v.length-1;
+ return `<figure class="trend"><figcaption><span>${title}</span><b id="trendPoint"></b></figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}: from ${+v[0].toFixed(1)} to ${+v[last].toFixed(1)}. Every set is listed below." onpointerdown="trendPick(event)" onpointermove="trendPick(event)"><path class="base" d="M4 112H${W-4}"/><path class="line" d="M${v.map((n,i)=>x(i)+' '+y(n)).join('L')}"/>${v.map((n,i)=>`<circle cx="${x(i)}" cy="${y(n)}" r="${v.length>15&&i&&i<last?0:4}" data-say="${showDay(days[i].d)} · ${+n.toFixed(1)}"/>`).join('')}${label(0)}${label(last)}<text class="when" x="4" y="127">${showDay(days[0].d)}</text><text class="when" x="${W-4}" y="127" text-anchor="end">${showDay(days[last].d)}</text></svg></figure>`
+}
+function trendPick(e){
+ const dots=[...e.currentTarget.querySelectorAll('circle')],far=c=>{const r=c.getBoundingClientRect();return Math.abs(r.x+r.width/2-e.clientX)};
+ const near=dots.reduce((a,b)=>far(b)<far(a)?b:a);dots.forEach(c=>c.classList.toggle('on',c==near));$('trendPoint').textContent=near.dataset.say
+}
+function liftDetail(id,date,n){
+ const days=liftLog[id];if(!days){progress();return}
+ const editor=day=>{const [w,r]=day.sets[n];return `<form class="setedit" onsubmit="event.preventDefault();changeSet('${id}','${date}',${n})">${w||usesLoad(id)?`<label><input id="editKg" type="number" inputmode="decimal" min="0" max="999" step="any" value="${w||''}" placeholder="–"><small>kg</small></label>`:''}<label><input id="editReps" type="number" inputmode="numeric" min="1" max="999" required value="${r}"><small>${repUnit(id)}</small></label><button class="btn primary">Save</button><button type="button" class="link" onclick="deleteSet('${id}','${date}',${n})">Delete set</button></form>`};
+ modal(ex[id].name,`<button class="link row" onclick="progress()">${icon('ChevronLeft')} All exercises</button><p class="bestline"><small>Best set</small><strong>${showSet(id,bestSet(id,days.flatMap(d=>d.sets)))}</strong></p>${trendChart(id)}<p class="sub">Tap a set to fix it.</p>${[...days].reverse().map(day=>`<div class="logday"><small>${showDay(day.d)}</small><div class="setchips">${setChips(id,day)}</div>${day.d==date?editor(day):''}</div>`).join('')}`);
+ if(date)document.querySelector('.setedit').scrollIntoView({block:'center'})
+}
+function changeSet(id,date,n){
+ liftLog[id].find(d=>d.d==date).sets[n]=[+$('editKg')?.value||0,+$('editReps').value];
+ saveLog();trainer();liftDetail(id)
+}
+function deleteSet(id,date,n){
+ if(!confirm('Delete this set?'))return;
+ const day=liftLog[id].find(d=>d.d==date);day.sets.splice(n,1);
+ if(!day.sets.length)liftLog[id]=liftLog[id].filter(d=>d!=day);
+ if(!liftLog[id].length)delete liftLog[id];
+ // removing a set from the exercise in progress means it still has to be done
+ if(date==today()&&id==current.id&&run.set>1)run.set--;
+ saveLog();trainer();liftDetail(id)
+}
+function deleteHistory(){
+ if(!confirm('Delete all saved sets from this device?'))return;
+ for(const id in liftLog)delete liftLog[id];
+ saveLog();resetRun();trainer();progress()
 }
 function progress(){
  const rows=Object.entries(liftLog).filter(([id,l])=>ex[id]&&l.length).sort((a,b)=>b[1].at(-1).d.localeCompare(a[1].at(-1).d));
- modal('Your progress',`<p>Saved only on this device. Export a backup now and then.</p><div class="backup">${rows.length?'<button class="btn" onclick="exportLog()">Export</button>':''}<label class="btn">Import<input type="file" accept=".json,application/json" onchange="importLog(this.files[0])"></label></div><p id="backupNote" role="status"></p>${rows.map(([id,l])=>{const best=d=>d.sets.reduce((a,b)=>b[0]*(1+b[1]/30)>a[0]*(1+a[1]/30)?b:a),show=([w,r])=>w?w+' kg × '+r:r+' reps';return `<div class="logline"><b>${ex[id].name}</b><span>${show(best(l[0]))}${l.length>1?' → <strong>'+show(best(l.at(-1)))+'</strong>':''}</span><small>${l.length} session${l.length>1?'s':''} · ${l.at(-1).d}</small></div>`}).join('')||'<p>Nothing yet. Tap Start set, then Done, and your sets appear here.</p>'}${rows.length?`<button class="link" onclick="if(confirm('Delete all saved sets from this device?')){for(const k in liftLog)delete liftLog[k];store.write('log',liftLog);progress()}">Delete my history</button>`:''}`)
+ const row=([id,l])=>{const first=showSet(id,bestSet(id,l[0].sets)),last=showSet(id,bestSet(id,l.at(-1).sets));return `<button class="logline" onclick="liftDetail('${id}')"><b>${ex[id].name}</b><strong>${showSet(id,bestSet(id,l.flatMap(d=>d.sets)))}</strong>${icon('ChevronRight')}<small>${l.length>1?first+' → '+last+' · ':''}${showDay(l.at(-1).d)}</small></button>`};
+ modal('Your progress',`<p>Saved only on this device. Export a backup now and then.</p><div class="backup">${rows.length?'<button class="btn" onclick="exportLog()">Export</button>':''}<label class="btn">Import<input type="file" accept=".json,application/json" onchange="importLog(this.files[0])"></label></div><p id="backupNote" role="status"></p>${rows.length?'<p class="sub loghead"><span>Exercise</span><span>Best set</span></p>'+rows.map(row).join('')+'<button class="link" onclick="deleteHistory()">Delete my history</button>':'<p>Nothing yet. Tap Start set, then Done, and your sets appear here.</p>'}`)
 }
 let timer={left:90,end:0,title:'Rest',run:false,active:false},interval=null;
 function startTimer(sec,label='Rest'){
